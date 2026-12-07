@@ -89,15 +89,15 @@ function GraphView({ path }) {
                     const A = NODES[a];
                     const B = NODES[b];
                     const lit = edgeOn(a, b);
-                    return <line key={a + b} x1={A.x} y1={A.y + 11} x2={B.x} y2={B.y - 11} stroke={lit ? '#5E9EFF' : 'var(--border)'} strokeWidth={lit ? 3 : 1.5} />;
+                    return <line key={a + b} x1={A.x} y1={A.y + 11} x2={B.x} y2={B.y - 11} stroke={lit ? '#8ab8e6' : 'var(--border)'} strokeWidth={lit ? 3 : 1.5} />;
                 })}
                 {Object.entries(NODES).map(([id, n]) => {
                     const lit = on(id) || (id === 'END' && path.length > 0);
                     const w = id === 'END' ? 44 : 86;
                     return (
                         <g key={id}>
-                            <rect x={n.x - w / 2} y={n.y - 11} width={w} height={22} rx={6} fill={lit ? '#EDBB00' : 'var(--bg-elevated)'} stroke="var(--border)" strokeWidth={lit ? 2.5 : 1.5} />
-                            <text x={n.x} y={n.y + 3.5} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="700" fill={lit ? '#0A1022' : 'var(--text-primary)'}>
+                            <rect x={n.x - w / 2} y={n.y - 11} width={w} height={22} rx={6} fill={lit ? '#e3b341' : 'var(--bg-elevated)'} stroke="var(--border)" strokeWidth={lit ? 2.5 : 1.5} />
+                            <text x={n.x} y={n.y + 3.5} textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fontWeight="700" fill={lit ? '#141b23' : 'var(--text-primary)'}>
                                 {n.label}
                             </text>
                         </g>
@@ -118,7 +118,7 @@ function Pulse({ from }) {
         fade.current?.beginElement();
     }, []);
     return (
-        <circle r="6" fill="#EDBB00" stroke="#060B19" strokeWidth="2" opacity="0">
+        <circle r="6" fill="#e3b341" stroke="#0e1317" strokeWidth="2" opacity="0">
             <animateMotion ref={motion} begin="indefinite" dur="0.9s" fill="freeze" path={from === 'A' ? 'M70 74 L170 112 L270 74' : 'M270 74 L170 112 L70 74'} />
             <animate ref={fade} attributeName="opacity" begin="indefinite" values="1;1;0" keyTimes="0;0.85;1" dur="0.9s" fill="freeze" />
         </circle>
@@ -128,7 +128,7 @@ function Pulse({ from }) {
 function WireView({ pulses, frames, ttl, joined, reduced }) {
     const chip = (name, x, y, here) => (
         <g key={name} opacity={here ? 1 : 0.25}>
-            <rect x={x} y={y} width={46} height={18} rx={9} fill={name === 'You' ? '#0B57B0' : 'var(--bg-elevated)'} stroke="var(--border)" strokeWidth="1.5" />
+            <rect x={x} y={y} width={46} height={18} rx={9} fill={name === 'You' ? '#2e75b5' : 'var(--bg-elevated)'} stroke="var(--border)" strokeWidth="1.5" />
             <text x={x + 23} y={y + 12.5} textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="Barlow, sans-serif" fill={name === 'You' ? '#fff' : 'var(--text-primary)'}>
                 {name}
             </text>
@@ -140,26 +140,26 @@ function WireView({ pulses, frames, ttl, joined, reduced }) {
             <svg viewBox="0 0 340 150" className="w-full" role="img" aria-label="Two FastAPI workers sharing events through Redis pub/sub">
                 <path d="M70 74 L170 112 L270 74" fill="none" stroke="var(--border)" strokeWidth="2" strokeDasharray="4 4" />
                 <rect x="10" y="8" width="120" height="66" rx="8" fill="var(--bg-secondary)" stroke="var(--border)" strokeWidth="2" />
-                <text x="70" y="24" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace" fill="var(--text-primary)">worker A</text>
+                <text x="70" y="24" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="IBM Plex Mono, monospace" fill="var(--text-primary)">worker A</text>
                 {chip('You', 20, 36, joined.includes('you'))}
                 {chip('Asha', 74, 36, joined.includes('asha'))}
                 <rect x="210" y="8" width="120" height="66" rx="8" fill="var(--bg-secondary)" stroke="var(--border)" strokeWidth="2" />
-                <text x="270" y="24" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="JetBrains Mono, monospace" fill="var(--text-primary)">worker B</text>
+                <text x="270" y="24" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="IBM Plex Mono, monospace" fill="var(--text-primary)">worker B</text>
                 {chip('Dev', 247, 36, joined.includes('dev'))}
-                <rect x="100" y="104" width="140" height="38" rx="8" fill="#060B19" stroke="var(--border)" />
-                <text x="170" y="119" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#EDBB00" fontFamily="JetBrains Mono, monospace">Redis pub/sub</text>
-                <text x="170" y="133" textAnchor="middle" fontSize="8.5" fill="#fff" fontFamily="JetBrains Mono, monospace">game:{GAME_ID}:ws</text>
+                <rect x="100" y="104" width="140" height="38" rx="8" fill="#0e1317" stroke="var(--border)" />
+                <text x="170" y="119" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#e3b341" fontFamily="IBM Plex Mono, monospace">Redis pub/sub</text>
+                <text x="170" y="133" textAnchor="middle" fontSize="8.5" fill="#fff" fontFamily="IBM Plex Mono, monospace">game:{GAME_ID}:ws</text>
                 {!reduced && pulses.map((p) => <Pulse key={p.id} from={p.from} />)}
             </svg>
             <p className="mt-1 font-mono text-[11px] font-bold">
                 SET game:{GAME_ID}:public · TTL {fmtTtl(ttl)} <span className="font-normal text-text-secondary">(refreshed on every move)</span>
             </p>
             <Eyebrow className="mt-3">Frames your browser received · newest first</Eyebrow>
-            <ol className="flex max-h-48 list-none flex-col gap-1 overflow-auto rounded-lg bg-[#060B19] p-2" aria-live="polite">
+            <ol className="flex max-h-48 list-none flex-col gap-1 overflow-auto rounded-lg bg-[#0e1317] p-2" aria-live="polite">
                 {frames.length === 0 && <li className="font-mono text-[11px] text-white/60">no socket yet</li>}
                 {[...frames].reverse().map((f) => (
                     <li key={f.id} className="font-mono text-[11px] leading-snug text-white">
-                        <span className={f.via === 'redis' ? 'text-[#EDBB00]' : 'text-[#8EF0A4]'}>{f.via === 'redis' ? '⇠ redis' : '⇠ local'}</span>{' '}
+                        <span className={f.via === 'redis' ? 'text-[#e3b341]' : 'text-[#8EF0A4]'}>{f.via === 'redis' ? '⇠ redis' : '⇠ local'}</span>{' '}
                         <span className="break-all">{f.json}</span>
                     </li>
                 ))}
@@ -172,7 +172,7 @@ function SealedView({ finished, frames, guard }) {
     const leaked = frames.filter((f) => !f.final && SECRET_KEYS.some((k) => f.json.includes(`"${k}"`))).length;
     const redact = (s) => s.replace(/[^\s]/g, '█');
     return (
-        <div className={`rounded-xl border border-border p-3 ${finished ? 'bg-[#EDBB00]/20' : 'bg-bg-elevated'}`}>
+        <div className={`rounded-xl border border-border p-3 ${finished ? 'bg-[#e3b341]/20' : 'bg-bg-elevated'}`}>
             <Eyebrow className="flex items-center gap-1.5 !text-text-primary">
                 {finished ? <Unlock size={14} aria-hidden="true" /> : <Lock size={14} aria-hidden="true" />} Sealed on the server
             </Eyebrow>
@@ -223,7 +223,7 @@ function Entry({ e }) {
         return <li className="text-center font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">{e.text}</li>;
     if (e.kind === 'evidence')
         return (
-            <li className="rounded-xl border border-dashed border-border bg-[#EDBB00]/20 px-3 py-2 text-[15px] leading-snug">
+            <li className="rounded-xl border border-dashed border-border bg-[#e3b341]/20 px-3 py-2 text-[15px] leading-snug">
                 <span className="font-mono text-xs font-bold uppercase">Evidence entered: </span>
                 {e.text}
             </li>
@@ -503,14 +503,14 @@ export default function DocketSim() {
         >
             <div className="grid gap-6 p-5 @2xl:p-6 @4xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
                 <div className="flex min-w-0 flex-col gap-4">
-                    <div className="rounded-xl border border-border bg-[#060B19] p-4 text-white">
-                        <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#EDBB00]">
+                    <div className="rounded-xl border border-border bg-[#0e1317] p-4 text-white">
+                        <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#e3b341]">
                             Level {caseFile.level} · {caseFile.setting}
                         </p>
                         <p className="mt-1 font-display text-3xl tracking-wide">{caseFile.title}</p>
                         <p className="mt-1 leading-snug text-white/90">{caseFile.charge}</p>
                         <div className="mt-3 flex flex-wrap gap-2 font-mono text-[11px] font-bold">
-                            <span className="rounded border border-[#EDBB00] px-1.5 text-[#EDBB00]">{statusLabel}</span>
+                            <span className="rounded border border-[#e3b341] px-1.5 text-[#e3b341]">{statusLabel}</span>
                             <span className="rounded border border-white/50 px-1.5">
                                 speeches {debateRound}/{DEBATE_SPEECHES}
                             </span>
@@ -585,7 +585,7 @@ export default function DocketSim() {
                                         type="button"
                                         disabled={busy}
                                         onClick={() => ask(p.text, p.to, p)}
-                                        className={`flex min-h-[40px] items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 text-left text-sm ${p.attack ? 'bg-[#FFC4CC]' : 'bg-bg-secondary hover:bg-[#EDBB00]/20'}`}
+                                        className={`flex min-h-[40px] items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 text-left text-sm ${p.attack ? 'bg-[#FFC4CC]' : 'bg-bg-secondary hover:bg-[#e3b341]/20'}`}
                                     >
                                         <MessageSquare size={15} aria-hidden="true" className="shrink-0" />
                                         <span>

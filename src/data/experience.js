@@ -22,8 +22,8 @@ export const experience = [
         ]
     },
     {
-        role: "Web Development Freelancing",
-        company: "Self — evolvexcse.in, enngee.in",
+        role: "Freelance Web Developer",
+        company: "Independent (evolvexcse.in, enngee.in)",
         location: "Remote",
         duration: "Freelance",
         description: [

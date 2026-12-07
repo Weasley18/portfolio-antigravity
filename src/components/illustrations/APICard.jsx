@@ -10,7 +10,7 @@ const METHOD_CLASSES = {
  * JSON-styled request body and response with a status chip.
  */
 const APICard = ({ method = "GET", endpoint, request, response, status = 200 }) => (
-    <div className="rounded-xl border border-border bg-bg-elevated shadow-paper overflow-hidden">
+    <div className="rounded-lg border border-border bg-bg-elevated overflow-hidden">
         <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-bg-secondary/60">
             <span className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded ${METHOD_CLASSES[method] || METHOD_CLASSES.GET}`}>
                 {method}

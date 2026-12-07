@@ -1,9 +1,12 @@
 /**
- * The base card surface for project cards, contact tiles and similar blocks.
+ * The base card surface: hairline border, no shadow. Interactive cards get a
+ * border shift on hover, nothing that moves.
  */
-const NotebookCard = ({ children, className = "", as: Component = "div", ...rest }) => (
+const NotebookCard = ({ children, className = "", interactive = false, as: Component = "div", ...rest }) => (
     <Component
-        className={`group relative bg-bg-elevated border border-border rounded-2xl shadow-paper transition-all duration-300 hover:-translate-y-1 hover:border-accent-warm ${className}`}
+        className={`group relative rounded-lg border border-border bg-card ${
+            interactive ? "transition-colors duration-150 [@media(hover:hover)]:hover:border-link/60" : ""
+        } ${className}`}
         {...rest}
     >
         {children}

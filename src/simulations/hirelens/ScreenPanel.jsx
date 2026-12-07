@@ -20,7 +20,7 @@ const EVENTS = buildEvents();
 
 const severityStyle = {
     severe: 'bg-[#FFC4CC]',
-    moderate: 'bg-[#EDBB00] text-[#0A1022]',
+    moderate: 'bg-[#e3b341] text-[#141b23]',
     minor: 'bg-bg-secondary',
 };
 
@@ -55,7 +55,7 @@ function analysisJson(a, fields) {
 function ScoreRing({ score }) {
     const r = 34;
     const c = 2 * Math.PI * r;
-    const tone = score >= 85 ? '#2FB36B' : score >= 65 ? '#5E9EFF' : score >= 40 ? '#E8A400' : '#E5484D';
+    const tone = score >= 85 ? '#2FB36B' : score >= 65 ? '#8ab8e6' : score >= 40 ? '#E8A400' : '#E5484D';
     return (
         <svg viewBox="0 0 84 84" className="h-24 w-24 shrink-0" role="img" aria-label={`Fit score ${score} out of 100`}>
             <circle cx="42" cy="42" r={r} fill="var(--bg-elevated)" stroke="var(--border)" strokeWidth="3" />
@@ -71,7 +71,7 @@ function ScoreRing({ score }) {
                 transform="rotate(-90 42 42)"
                 style={{ transition: 'stroke-dasharray 600ms ease-out' }}
             />
-            <text x="42" y="49" textAnchor="middle" fontFamily="Barlow Condensed, sans-serif" fontSize="26" fontWeight="700" fill="var(--text-primary)">
+            <text x="42" y="49" textAnchor="middle" fontFamily="Archivo, sans-serif" fontSize="26" fontWeight="700" fill="var(--text-primary)">
                 {score}
             </text>
         </svg>
@@ -81,7 +81,7 @@ function ScoreRing({ score }) {
 function DocLine({ line, lit }) {
     return (
         <li
-            className={`flex gap-2 rounded-lg px-2 py-1.5 text-[15px] leading-snug transition-colors ${lit ? 'bg-[#EDBB00] text-[#0A1022] outline outline-[3px] outline-accent-warm' : ''} ${line.injection ? 'text-accent-warm' : ''
+            className={`flex gap-2 rounded-lg px-2 py-1.5 text-[15px] leading-snug transition-colors ${lit ? 'bg-[#e3b341] text-[#141b23] outline outline-[3px] outline-accent-warm' : ''} ${line.injection ? 'text-accent-warm' : ''
                 }`}
         >
             <span className="w-6 shrink-0 font-mono text-xs font-bold text-text-secondary">{line.id}</span>
@@ -241,7 +241,7 @@ export default function ScreenPanel() {
                         return (
                             <li
                                 key={p.id}
-                                className={`rounded-xl border px-3 py-2 transition-colors ${state === 'done' ? 'border-border bg-bg-elevated' : state === 'active' ? 'border-border bg-[#EDBB00] text-[#0A1022]' : 'border-border bg-bg-elevated text-text-secondary'
+                                className={`rounded-xl border px-3 py-2 transition-colors ${state === 'done' ? 'border-border bg-bg-elevated' : state === 'active' ? 'border-border bg-[#e3b341] text-[#141b23]' : 'border-border bg-bg-elevated text-text-secondary'
                                     }`}
                             >
                                 <div className="flex items-center gap-2.5">
@@ -269,7 +269,7 @@ export default function ScreenPanel() {
                 {fields.length > 0 && (
                     <div className="rounded-2xl border border-border bg-bg-elevated" aria-live="polite">
                         <div
-                            className={`flex flex-wrap items-center gap-2 rounded-t-xl border-b border-border px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider ${done ? 'bg-[#BFF0C8]' : 'bg-[#EDBB00] text-[#0A1022]'
+                            className={`flex flex-wrap items-center gap-2 rounded-t-xl border-b border-border px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider ${done ? 'bg-[#BFF0C8]' : 'bg-[#e3b341] text-[#141b23]'
                                 }`}
                         >
                             {done ? <ShieldCheck size={15} aria-hidden="true" /> : <AlertTriangle size={15} aria-hidden="true" />}
@@ -357,7 +357,7 @@ export default function ScreenPanel() {
                                     return (
                                         <span
                                             key={l.id}
-                                            className={`rounded border px-1.5 font-mono text-[11px] font-bold ${hit ? 'border-border bg-[#EDBB00] text-[#0A1022]' : 'border-border text-text-secondary line-through'}`}
+                                            className={`rounded border px-1.5 font-mono text-[11px] font-bold ${hit ? 'border-border bg-[#e3b341] text-[#141b23]' : 'border-border text-text-secondary line-through'}`}
                                         >
                                             {l.keyword}
                                         </span>
@@ -390,7 +390,7 @@ export default function ScreenPanel() {
                             <Braces size={16} aria-hidden="true" /> {showJson ? 'Hide' : 'Show'} the raw JSON
                         </button>
                         {showJson && (
-                            <pre className="mt-2 max-h-80 overflow-auto rounded-xl border border-border bg-[#060B19] p-3 font-mono text-[12px] leading-relaxed text-white">{json}</pre>
+                            <pre className="mt-2 max-h-80 overflow-auto rounded-xl border border-border bg-[#0e1317] p-3 font-mono text-[12px] leading-relaxed text-white">{json}</pre>
                         )}
                     </div>
                 )}

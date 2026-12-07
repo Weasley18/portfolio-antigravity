@@ -7,7 +7,7 @@ import { evalCases, evalChecks, fairness, harnessBugs } from './data';
 const ROW_GAP = 110;
 
 function Dot({ state }) {
-    const style = state === 'pass' ? 'bg-[#2FB36B]' : state === 'edge' ? 'bg-[#EDBB00] text-[#0A1022]' : 'bg-bg-elevated';
+    const style = state === 'pass' ? 'bg-[#2FB36B]' : state === 'edge' ? 'bg-[#e3b341] text-[#141b23]' : 'bg-bg-elevated';
     return <span className={`h-3.5 w-3.5 rounded-full border border-border ${style}`} aria-hidden="true" />;
 }
 
@@ -30,15 +30,15 @@ function BugCard({ bug }) {
                         type="button"
                         aria-pressed={fixed === v}
                         onClick={() => setFixed(v)}
-                        className={`min-h-[36px] flex-1 rounded-lg px-2 text-sm font-bold ${fixed === v ? 'bg-[#060B19] text-white' : 'bg-bg-elevated'}`}
+                        className={`min-h-[36px] flex-1 rounded-lg px-2 text-sm font-bold ${fixed === v ? 'bg-[#0e1317] text-white' : 'bg-bg-elevated'}`}
                     >
                         {label}
                     </button>
                 ))}
             </div>
-            <div className="rounded-lg border border-border bg-[#060B19] p-2.5 font-mono text-[12px] leading-relaxed text-white" aria-live="polite">
+            <div className="rounded-lg border border-border bg-[#0e1317] p-2.5 font-mono text-[12px] leading-relaxed text-white" aria-live="polite">
                 <span
-                    className={`mr-2 rounded px-1.5 font-bold ${out.verdict === 'PASS' ? 'bg-[#8EF0A4] text-text-primary' : out.verdict === 'CRASH' ? 'bg-garnet text-white text-white' : 'bg-[#EDBB00] text-[#0A1022] text-text-primary'}`}
+                    className={`mr-2 rounded px-1.5 font-bold ${out.verdict === 'PASS' ? 'bg-[#8EF0A4] text-text-primary' : out.verdict === 'CRASH' ? 'bg-garnet text-white text-white' : 'bg-[#e3b341] text-[#141b23] text-text-primary'}`}
                 >
                     {out.verdict}
                 </span>
@@ -102,7 +102,7 @@ export default function EvalPanel() {
                             const reached = rows > i;
                             const state = !reached ? 'idle' : c.flag ? 'flag' : 'pass';
                             return (
-                                <li key={c.id} className={`rounded-lg px-2 py-1 ${state === 'flag' ? 'bg-[#EDBB00]/20' : ''}`}>
+                                <li key={c.id} className={`rounded-lg px-2 py-1 ${state === 'flag' ? 'bg-[#e3b341]/20' : ''}`}>
                                     <div className="flex items-center gap-2">
                                         <span className="w-6 shrink-0 font-mono text-[11px] font-bold text-text-secondary">{String(i + 1).padStart(2, '0')}</span>
                                         <span className="min-w-0 flex-1 truncate text-sm" title={c.label}>
@@ -116,10 +116,10 @@ export default function EvalPanel() {
                                         </span>
                                         <span className="hidden w-14 shrink-0 text-right font-mono text-[11px] font-bold @lg:inline">{reached ? c.range || '' : ''}</span>
                                         <span
-                                            className={`w-12 shrink-0 rounded border text-center font-mono text-[10px] font-bold ${state === 'pass' ? 'border-border bg-[#BFF0C8]' : state === 'flag' ? 'border-border bg-[#EDBB00] text-[#0A1022]' : 'border-border text-text-secondary'
+                                            className={`w-12 shrink-0 rounded border text-center font-mono text-[10px] font-bold ${state === 'pass' ? 'border-border bg-[#BFF0C8]' : state === 'flag' ? 'border-border bg-[#e3b341] text-[#141b23]' : 'border-border text-text-secondary'
                                                 }`}
                                         >
-                                            {state === 'idle' ? '—' : state === 'pass' ? 'PASS' : 'FLAG'}
+                                            {state === 'idle' ? '·' : state === 'pass' ? 'PASS' : 'FLAG'}
                                         </span>
                                     </div>
                                 </li>
@@ -164,7 +164,7 @@ export default function EvalPanel() {
                     </div>
 
                     {done && (
-                        <div className="rounded-xl border border-border bg-[#EDBB00]/20 p-3" role="status">
+                        <div className="rounded-xl border border-border bg-[#e3b341]/20 p-3" role="status">
                             <Eyebrow className="!text-text-primary">Why three cases are flagged</Eyebrow>
                             <ul className="flex list-none flex-col gap-2 p-0 text-sm leading-snug">
                                 {flagged.map((c) => (

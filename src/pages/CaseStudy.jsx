@@ -9,7 +9,6 @@ import ResultsGrid from '../components/case-study/ResultsGrid';
 import CaseStudyNav from '../components/case-study/CaseStudyNav';
 import AnnotationText from '../components/ui/AnnotationText';
 import StickerTag from '../components/ui/StickerTag';
-import Tilt3D from '../components/ui/Tilt3D';
 import ProjectVideo from '../components/ui/ProjectVideo';
 import ArchitectureDiagram from '../components/illustrations/ArchitectureDiagram';
 import CodeWindow from '../components/illustrations/CodeWindow';
@@ -18,7 +17,7 @@ import DBSchemaDiagram from '../components/illustrations/DBSchemaDiagram';
 import APICard from '../components/illustrations/APICard';
 import PhoneFrame, { ChatBubble } from '../components/illustrations/PhoneFrame';
 import PlayCard from '../components/illustrations/PlayCard';
-import ExplodedView from '../components/three/ExplodedView';
+import LayerStack from '../components/illustrations/LayerStack';
 
 // Interactive simulations, each loaded only on its own page
 const SIMS = {
@@ -27,6 +26,10 @@ const SIMS = {
     secpipe: lazy(() => import('../simulations/SecPipeSim')),
     parafootball: lazy(() => import('../simulations/ParaFootballSim')),
 };
+
+// Stretch the last step so the hairline grid never ends on an empty cell
+const lastSpan = (n) =>
+    [n % 2 === 1 ? 'sm:col-span-2' : '', n % 3 === 1 ? 'lg:col-span-3' : n % 3 === 2 ? 'lg:col-span-2' : 'lg:col-span-1'].join(' ');
 
 // Every project that has a case study, in the order projects.js lists them
 const caseStudySlugs = projects.map((p) => p.slug).filter((slug) => slug && caseStudies[slug]);
@@ -86,10 +89,9 @@ const CaseStudy = () => {
     const num = (id) => sections.find((sec) => sec.id === id)?.n;
 
     return (
-        <div className="py-4 md:py-8">
+        <div className="pt-4 md:pt-8">
             <CaseStudyHero
                 title={study.title}
-                codename={study.codename}
                 tagline={study.tagline}
                 role={study.role}
                 timeline={study.timeline}
@@ -99,15 +101,15 @@ const CaseStudy = () => {
             />
 
             {/* Jump bar */}
-            <nav aria-label="On this page" className="mb-2 -mx-1 flex gap-2 overflow-x-auto pb-2">
+            <nav aria-label="On this page" className="sticky top-16 z-20 -mx-4 mb-2 flex gap-1 overflow-x-auto border-y border-border bg-bg/90 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 md:-mx-10 md:px-10">
                 {sections.map((sec) => (
                     <button
                         key={sec.id}
                         type="button"
                         onClick={() => document.getElementById(sec.id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })}
-                        className="shrink-0 rounded-full border border-border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-text-secondary hover:border-accent-warm hover:text-accent-warm transition-colors"
+                        className="shrink-0 rounded-md px-3 py-1.5 text-sm text-muted transition-colors hover:bg-surface hover:text-ink"
                     >
-                        <span className="text-accent-warm mr-1.5">{sec.n}</span>
+                        <span className="mr-1.5 font-mono text-xs text-accent tnum">{sec.n}</span>
                         {sec.label}
                     </button>
                 ))}
@@ -118,16 +120,16 @@ const CaseStudy = () => {
                 <div className={`grid gap-6 lg:gap-10 ${study.video ? 'lg:grid-cols-2' : ''} items-start`}>
                     <div>
                         {study.villain && (
-                            <p className="mb-4 rounded-xl border-l-2 border-accent-warm bg-bg-secondary px-4 py-3">
-                                <span className="block font-mono text-[10px] uppercase tracking-widest text-accent-warm mb-1">The opponent</span>
-                                <span className="font-display text-xl md:text-2xl font-bold uppercase tracking-tight leading-tight">{study.villain}</span>
+                            <p className="mb-5 border-l-2 border-accent pl-4 font-display text-xl font-medium leading-snug tracking-tight md:text-2xl">
+                                <span className="sr-only">The problem: </span>
+                                {study.villain}
                             </p>
                         )}
-                        <p className="text-[15px] md:text-base text-text-secondary leading-relaxed mb-6">{study.problem}</p>
+                        <p className="mb-8 max-w-prose leading-relaxed text-muted">{study.problem}</p>
                         <ResultsGrid results={study.results} compact />
                     </div>
                     {study.video && (
-                        <div id="watch" className="scroll-mt-28 lg:sticky lg:top-28">
+                        <div id="watch" className="scroll-mt-32 lg:sticky lg:top-32">
                             <ProjectVideo video={study.video} title={study.title} />
                         </div>
                     )}
@@ -135,54 +137,61 @@ const CaseStudy = () => {
             </CaseStudySection>
 
             <CaseStudySection id="how" index={num('how')} title="How it works">
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <ol className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
                     {study.approach.map((beat, i) => (
-                        <Tilt3D key={i} max={5} className="group rounded-2xl border border-border bg-bg-elevated p-5">
-                            <span className="kit-number absolute right-4 top-2 font-display font-extrabold text-5xl leading-none select-none" aria-hidden="true">
-                                {String(i + 1).padStart(2, '0')}
-                            </span>
-                            <h3 className="relative text-xl font-display font-bold uppercase tracking-tight leading-tight mb-2 pr-12">{beat.heading}</h3>
-                            <p className="relative text-sm text-text-secondary leading-relaxed">{beat.body}</p>
-                        </Tilt3D>
+                        <li key={i} className={`bg-card p-6 ${i === study.approach.length - 1 ? lastSpan(study.approach.length) : ''}`}>
+                            <p className="mb-3 font-mono text-xs text-accent tnum">{String(i + 1).padStart(2, '0')}</p>
+                            <h3 className="mb-2 font-display text-lg font-semibold leading-snug tracking-tight">{beat.heading}</h3>
+                            <p className="text-sm leading-relaxed text-muted">{beat.body}</p>
+                        </li>
                     ))}
-                </div>
+                </ol>
             </CaseStudySection>
 
             {hasArchitecture && (
-                <CaseStudySection id="architecture" index={num('architecture')} title="Architecture" aside={study.exploded ? 'Scroll: the casing opens and every part gets labelled.' : null}>
-                    {study.exploded ? (
-                        <ExplodedView parts={study.exploded.parts} caption={study.exploded.caption} />
-                    ) : (
-                        diagramRows && <ArchitectureDiagram rows={diagramRows} />
-                    )}
-                    {(study.architecture?.bullets || study.codeSnippet) && (
-                        <div className={`mt-6 grid gap-6 ${study.codeSnippet && study.architecture?.bullets ? 'lg:grid-cols-2' : ''} items-start`}>
-                            {study.architecture?.bullets && (
-                                <ul className="space-y-2.5">
-                                    {study.architecture.bullets.map((bullet, i) => (
-                                        <li key={i} className="flex items-start gap-3 text-sm text-text-secondary leading-relaxed">
-                                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent-cool flex-shrink-0" />
-                                            {bullet}
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                            {study.codeSnippet && <CodeWindow {...study.codeSnippet} />}
-                        </div>
-                    )}
-                    {(study.schema || study.apiCard) && (
-                        <div className="mt-6 grid md:grid-cols-2 gap-6">
-                            {study.schema && <DBSchemaDiagram tables={study.schema.tables} />}
-                            {study.apiCard && <APICard {...study.apiCard} />}
-                        </div>
-                    )}
+                <CaseStudySection id="architecture" index={num('architecture')} title="Architecture" aside={study.exploded ? 'Each row is one tier. Colour marks the role: blue for services, rose for the edge and stores, amber for queues.' : null}>
+                    {(() => {
+                        const diagram = study.exploded ? (
+                            <LayerStack parts={study.exploded.parts} caption={study.exploded.caption} />
+                        ) : (
+                            diagramRows && <ArchitectureDiagram rows={diagramRows} />
+                        );
+                        const bullets = study.architecture?.bullets;
+                        const extras = [
+                            study.schema && <DBSchemaDiagram key="schema" tables={study.schema.tables} />,
+                            study.apiCard && <APICard key="api" {...study.apiCard} />,
+                            study.codeSnippet && <CodeWindow key="code" {...study.codeSnippet} />,
+                        ].filter(Boolean);
+                        return (
+                            <>
+                                {(diagram || bullets) && (
+                                    <div className={`grid items-start gap-8 ${diagram && bullets ? 'lg:grid-cols-[1.25fr_1fr] lg:gap-10' : ''}`}>
+                                        {diagram}
+                                        {bullets && (
+                                            <ul className="space-y-3">
+                                                {bullets.map((bullet, i) => (
+                                                    <li key={i} className="flex items-start gap-3 leading-relaxed text-muted">
+                                                        <span className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
+                                                        {bullet}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                    </div>
+                                )}
+                                {extras.length > 0 && (
+                                    <div className={`mt-6 grid items-start gap-6 ${extras.length > 1 ? 'md:grid-cols-2' : ''}`}>{extras}</div>
+                                )}
+                            </>
+                        );
+                    })()}
                 </CaseStudySection>
             )}
 
             {Sim && (
                 <CaseStudySection id="try" index={num('try')} title="Try it yourself" aside={study.simIntro}>
                     <div className="@container">
-                        <Suspense fallback={<div className="panel h-96 animate-pulse" />}>
+                        <Suspense fallback={<div className="panel h-96" aria-busy="true" aria-label="Loading simulation" />}>
                             <Sim mission={{ links: { live: study.links.demo } }} />
                         </Suspense>
                     </div>
@@ -195,23 +204,23 @@ const CaseStudy = () => {
                         {study.incidents?.length > 0 && (
                             <div className={`grid gap-4 ${!study.runTable && study.incidents.length > 1 ? 'md:col-span-2 md:grid-cols-2' : ''}`}>
                                 {study.incidents.map((inc) => (
-                                    <Tilt3D key={inc.title} max={4} className="group rounded-2xl border border-border bg-bg-elevated p-5">
-                                        <div className="flex items-start gap-3 mb-2">
-                                            <AlertTriangle size={18} className="text-gold mt-0.5 shrink-0" aria-hidden="true" />
-                                            <h3 className="text-xl font-display font-bold uppercase tracking-tight leading-tight">{inc.title}</h3>
+                                    <div key={inc.title} className="rounded-lg border border-border bg-card p-6">
+                                        <div className="mb-2 flex items-start gap-3">
+                                            <AlertTriangle size={17} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
+                                            <h3 className="font-display text-lg font-semibold leading-snug tracking-tight">{inc.title}</h3>
                                         </div>
-                                        <p className="text-sm text-text-secondary leading-relaxed">{inc.body}</p>
-                                    </Tilt3D>
+                                        <p className="text-sm leading-relaxed text-muted">{inc.body}</p>
+                                    </div>
                                 ))}
                             </div>
                         )}
                         {study.runTable && (
-                            <div className="rounded-2xl border border-border bg-bg-elevated overflow-hidden">
-                                <p className="px-5 py-3 border-b border-border bg-bg-secondary font-mono text-[11px] uppercase tracking-widest text-accent-warm">{study.runTable.title}</p>
+                            <div className="overflow-hidden rounded-lg border border-border bg-card">
+                                <p className="border-b border-border bg-surface px-5 py-3 font-mono text-xs text-muted">{study.runTable.title}</p>
                                 <dl className="divide-y divide-border">
                                     {study.runTable.rows.map(([k, v]) => (
                                         <div key={k} className="px-5 py-3">
-                                            <dt className="font-display text-base font-bold uppercase tracking-tight mb-0.5">{k}</dt>
+                                            <dt className="mb-0.5 text-sm font-medium">{k}</dt>
                                             <dd className="text-sm text-text-secondary leading-relaxed">{v}</dd>
                                         </div>
                                     ))}
@@ -228,8 +237,8 @@ const CaseStudy = () => {
                         <ol className="space-y-4">
                             {study.lessons.map((l, i) => (
                                 <li key={i} className="flex gap-4">
-                                    <span className="font-display text-2xl font-extrabold text-gold leading-none w-6 shrink-0">{i + 1}</span>
-                                    <p className="text-text-secondary leading-relaxed">{l}</p>
+                                    <span className="w-6 shrink-0 pt-0.5 font-mono text-sm text-accent tnum">{String(i + 1).padStart(2, '0')}</span>
+                                    <p className="leading-relaxed">{l}</p>
                                 </li>
                             ))}
                         </ol>
@@ -237,8 +246,8 @@ const CaseStudy = () => {
                         study.annotation && <AnnotationText>{study.annotation.text}</AnnotationText>
                     )}
                     {study.stack && (
-                        <div className="rounded-2xl border border-border bg-bg-elevated p-5">
-                            <p className="font-mono text-[11px] uppercase tracking-widest text-text-secondary mb-3">Stack</p>
+                        <div className="rounded-lg border border-border bg-card p-5">
+                            <p className="mb-3 font-mono text-xs text-muted">Stack</p>
                             <div className="flex flex-wrap gap-2">
                                 {study.stack.map((tech) => (
                                     <StickerTag key={tech} tone="ink">

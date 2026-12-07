@@ -3,105 +3,96 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { education, personalInfo } from '../data';
 import { allSkills } from '../lib/skillUsage';
-import Tilt3D from '../components/ui/Tilt3D';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../lib/motion';
 import SectionHeading from '../components/ui/SectionHeading';
 import ResumeButton from '../components/ui/ResumeButton';
+import PillLink from '../components/ui/PillLink';
 
-const SKILL_COUNT = allSkills.length;
+const FACTS = [
+    ['Based in', personalInfo.location],
+    ['Studying', `${education[0].degree}, ${education[0].institution} (${education[0].year})`],
+    ['Focus', 'Backend systems, LLM tooling, application security'],
+    ['Looking for', 'Internships on backend or AI platform teams'],
+];
+
+const INDEX = [
+    { to: '/experience', title: 'Experience', body: 'Firedesk, IIT Roorkee and freelance work, with what each role shipped.' },
+    { to: '/achievements', title: 'Achievements', body: 'Two first places, LeetCode and CodeChef ratings, 10+ hackathons, certifications.' },
+    { to: '/extracurricular', title: 'Extracurricular', body: 'The Maverick 2025 pitch, workshops for 200+ students, MUNSoc organising.' },
+    { to: '/skills', title: 'Skills', body: `${allSkills.length} skills, each linked to the projects and roles that used it.` },
+];
 
 const About = () => {
-    const prefersReducedMotion = usePrefersReducedMotion();
+    const reduced = usePrefersReducedMotion();
 
     return (
-        <div className="py-8 md:py-12">
-            <motion.div
-                {...revealOnView(prefersReducedMotion)}
-                className="mb-20 md:mb-28 grid md:grid-cols-[1fr_auto] gap-10 md:gap-16 items-start"
-            >
-                <div className="max-w-3xl">
-                    <p className="font-mono text-xs uppercase tracking-widest text-accent-warm mb-4">Player profile</p>
-                    <h1 className="text-6xl sm:text-7xl md:text-8xl font-display font-extrabold uppercase tracking-tight leading-none mb-8">
-                        About me
+        <div className="pt-2 md:pt-4">
+            <motion.section {...revealOnView(reduced)} className="mb-14 grid items-start gap-10 md:mb-16 lg:grid-cols-[1fr_21rem] lg:gap-14">
+                <div>
+                    <p className="mb-3 font-mono text-sm text-muted">About</p>
+                    <h1 className="mb-6 font-display text-4xl font-semibold tracking-tight md:text-[2.75rem] md:leading-[1.1]">
+                        I like systems that explain themselves when they fail.
                     </h1>
-                    <p className="text-lg md:text-xl text-text-secondary font-light leading-relaxed mb-4">
-                        I&apos;m a final-year Computer Science (Cyber Security) student at RNSIT, Bengaluru, and I mostly
-                        build backend systems and AI tools. At Firedesk I shipped 10+ REST APIs with JWT and role-based
-                        access, owned PostgreSQL schemas for 10+ modules (cutting query latency by 40%), and built the
-                        shared component library that halved feature build time.
-                    </p>
-                    <p className="text-lg md:text-xl text-text-secondary font-light leading-relaxed">
-                        On my own I&apos;ve built an LLM résumé assessor with a tested eval harness, a multiplayer AI
-                        courtroom, a DevSecOps gate that fails closed, and, out of pure Kolkata para nostalgia, a
-                        street football game in three.js.
-                    </p>
+                    <div className="space-y-4 text-lg leading-relaxed text-muted">
+                        <p>
+                            I&apos;m a final-year Computer Science (Cyber Security) student at RNSIT, Bengaluru, and I mostly build
+                            backend systems and AI tools. At Firedesk I shipped 10+ REST APIs with JWT and role-based access, owned
+                            PostgreSQL schemas for 10+ modules (cutting query latency by 40%), and built the shared component library
+                            that halved feature build time.
+                        </p>
+                        <p>
+                            On my own I&apos;ve built an LLM résumé assessor with a tested eval harness, a multiplayer AI courtroom, and a
+                            DevSecOps gate that fails closed. And, out of Kolkata para nostalgia, a street football game in three.js.
+                        </p>
+                    </div>
+                    <div className="mt-7 flex flex-wrap gap-3">
+                        <PillLink to="/contact" variant="solid">
+                            Get in touch
+                        </PillLink>
+                        <ResumeButton variant="outline" />
+                    </div>
                 </div>
-                <div className="relative w-48 md:w-64 mx-auto md:mx-0">
-                    <div className="aspect-[3/4] rounded-2xl overflow-hidden border border-border bg-bg-secondary">
+
+                <aside className="grid gap-5 sm:grid-cols-[10rem_1fr] lg:grid-cols-1">
+                    <div className="mx-auto aspect-[4/5] w-48 overflow-hidden rounded-lg border border-border bg-surface sm:mx-0 sm:w-full lg:aspect-square">
                         <img
                             src={personalInfo.image}
-                            alt={personalInfo.name}
+                            alt="Portrait of Harsh Ringsia"
                             width="675"
-                            height="900"
+                            height="1200"
                             loading="eager"
                             decoding="async"
-                            className="w-full h-full object-cover"
+                            className="h-full w-full object-cover object-[50%_33%]"
                         />
                     </div>
-                    <div className="stripe-rule mt-3" aria-hidden="true" />
-                </div>
-            </motion.div>
-
-            {/* Dedicated pages, each with its own 3D scene */}
-            <section className="mb-20 md:mb-28 grid md:grid-cols-2 gap-5">
-                {[
-                    { to: '/experience', kicker: 'Career mode', title: 'Experience', body: 'Fly through every role, from IIT Roorkee to Firedesk, in a scroll-driven 3D path.', tone: 'bg-garnet' },
-                    { to: '/achievements', kicker: 'Trophy cabinet', title: 'Achievements', body: 'Two first places, contest ratings and 10+ hackathons on a 3D turntable, plus certifications.', tone: 'bg-gold' },
-                    { to: '/extracurricular', kicker: 'Off the pitch', title: 'Extra­curricular', body: 'The Maverick 2025 pitch, workshops for 200+ students, and MUNSoc organising.', tone: 'bg-blau' },
-                    { to: '/skills', kicker: 'The toolkit', title: 'Skills', body: `A 3D sphere of ${SKILL_COUNT} skills. Spin it, click one, and see exactly which project or role used it.`, tone: 'bg-garnet' },
-                ].map((c) => (
-                    <Link key={c.to} to={c.to} className="block">
-                        <Tilt3D max={7} className="group overflow-hidden rounded-3xl border border-border bg-[#060B19] p-7 md:p-9 text-[#EEF2FB] min-h-[15rem] flex flex-col justify-end">
-                            <span className={`absolute -right-16 -top-16 w-56 h-56 rounded-full blur-3xl opacity-50 ${c.tone}`} aria-hidden="true" />
-                            <p className="relative font-mono text-[11px] uppercase tracking-widest text-[#EDBB00] mb-2" style={{ transform: 'translateZ(30px)' }}>{c.kicker}</p>
-                            <h2 className="relative font-display text-5xl md:text-6xl font-extrabold uppercase tracking-tight leading-none mb-3" style={{ transform: 'translateZ(40px)' }}>
-                                {c.title}
-                            </h2>
-                            <p className="relative text-white/70 max-w-sm mb-4">{c.body}</p>
-                            <span className="relative inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#EDBB00]">
-                                Enter <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                            </span>
-                        </Tilt3D>
-                    </Link>
-                ))}
-            </section>
-
-            <section className="mb-20 md:mb-28">
-                <SectionHeading index="01" kicker="Education" title="Academy" />
-                <div className="grid gap-6">
-                    {education.map((edu, index) => (
-                        <motion.div
-                            key={edu.institution}
-                            {...revealOnView(prefersReducedMotion, { delay: index * 0.06 })}
-                            className="flex flex-col md:flex-row justify-between md:items-start gap-2 border-b border-border pb-6"
-                        >
-                            <div>
-                                <h3 className="text-2xl md:text-3xl font-display font-bold uppercase tracking-tight mb-1">{edu.institution}</h3>
-                                <p className="text-text-secondary">{edu.degree}</p>
+                    <dl className="divide-y divide-border rounded-lg border border-border bg-card">
+                        {FACTS.map(([k, v]) => (
+                            <div key={k} className="px-4 py-3">
+                                <dt className="mb-0.5 font-mono text-xs text-muted">{k}</dt>
+                                <dd className="text-sm leading-snug">{v}</dd>
                             </div>
-                            <div className="text-left md:text-right shrink-0">
-                                <p className="font-mono text-sm font-medium">{edu.year}</p>
-                                <p className="text-sm text-text-secondary">{edu.location}</p>
-                            </div>
-                        </motion.div>
+                        ))}
+                    </dl>
+                </aside>
+            </motion.section>
+
+            <section>
+                <SectionHeading kicker="More" title="The rest of the record" />
+                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {INDEX.map((c, i) => (
+                        <motion.li key={c.to} {...revealOnView(reduced, { delay: i * 0.04 })}>
+                            <Link to={c.to} className="group flex h-full flex-col rounded-lg border border-border bg-card p-5 transition-colors hover:border-link/60">
+                                <span className="mb-2 flex items-center justify-between font-display text-lg font-semibold tracking-tight">
+                                    <span className="transition-colors group-hover:text-link">{c.title}</span>
+                                    <ArrowRight size={16} aria-hidden="true" className="text-link transition-transform group-hover:translate-x-0.5" />
+                                </span>
+                                <span className="text-sm leading-relaxed text-muted">{c.body}</span>
+                            </Link>
+                        </motion.li>
                     ))}
-                </div>
+                </ul>
             </section>
-
-            <div className="text-center pt-4">
-                <ResumeButton variant="solid" />
-            </div>
         </div>
     );
 };

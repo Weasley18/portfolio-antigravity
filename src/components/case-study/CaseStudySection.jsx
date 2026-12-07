@@ -3,17 +3,17 @@ import usePrefersReducedMotion from "../../hooks/usePrefersReducedMotion";
 import { revealOnView } from "../../lib/motion";
 
 /**
- * A numbered section wrapper for a case study page: "01 — The Problem", etc.
+ * A numbered section of a case study page, e.g. "02 How it works".
  */
 const CaseStudySection = ({ index, title, aside, children, className = "", id }) => {
     const prefersReducedMotion = usePrefersReducedMotion();
 
     return (
-        <motion.section id={id} {...revealOnView(prefersReducedMotion)} className={`scroll-mt-28 py-8 md:py-10 border-t border-border ${className}`}>
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-5 md:mb-6">
-                <span className="font-mono text-xs text-accent-warm">{index}</span>
-                <h2 className="text-2xl md:text-4xl font-display font-bold uppercase tracking-tight">{title}</h2>
-                {aside && <p className="basis-full md:basis-auto md:ml-auto md:max-w-md text-sm text-text-secondary md:text-right">{aside}</p>}
+        <motion.section id={id} {...revealOnView(prefersReducedMotion)} className={`scroll-mt-24 border-t border-border py-10 md:py-12 ${className}`}>
+            <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                <span className="font-mono text-sm text-accent tnum">{index}</span>
+                <h2 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">{title}</h2>
+                {aside && <p className="basis-full text-sm leading-relaxed text-muted md:ml-auto md:max-w-md md:basis-auto md:text-right">{aside}</p>}
             </div>
             {children}
         </motion.section>

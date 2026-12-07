@@ -1,7 +1,7 @@
 // Rich case-study content, rendered at /work/:slug. The first four are the
-// flagship "Starting XI"; `exploded` drives the 3D exploded-view diagram.
+// flagship projects; `exploded` drives the layered architecture diagram.
 // Every stat in `results` traces back to a fact already stated in projects.js /
-// the resume — nothing here is invented.
+// the resume. Nothing here is invented.
 
 export const caseStudies = {
     hirelens: {
@@ -10,7 +10,7 @@ export const caseStudies = {
         codename: "Fair Screen",
         tagline: "An LLM résumé assessor that shows its working instead of skimming for keywords.",
         villain: "Keyword-skim hiring screens that can't explain a single decision.",
-        role: "Solo engineer — backend, AI & infra",
+        role: "Solo engineer: backend, AI and infra",
         timeline: "Sep – Nov 2026",
         stack: ["Python", "FastAPI", "Fastify", "BullMQ", "Redis", "pgvector", "Zod", "Docker Compose", "Caddy", "Oracle Cloud", "Playwright"],
         tags: ["AI/ML", "Backend"],
@@ -23,13 +23,13 @@ export const caseStudies = {
 
         hero: {
             type: "terminal",
-            title: "hirelens — eval + test summary",
+            title: "hirelens · eval + test summary",
             lines: [
                 { text: "# eval suite: 24 cases × 5 runs = 120", tone: "prompt" },
                 { text: "✓ 21/24 cases passed", tone: "pass" },
                 { text: "✓ prompt-injection cases: every attack resisted", tone: "pass" },
                 { text: "✓ fairness pairs within 5 pts (0.6 · 2.8 · 0.4)", tone: "pass" },
-                { text: "! 3 bugs found — in the harness, not the model", tone: "warn" },
+                { text: "! 3 bugs found, in the harness, not the model", tone: "warn" },
                 { text: "", tone: "plain" },
                 { text: "# CI", tone: "prompt" },
                 { text: "✓ 117 unit + integration tests", tone: "pass" },
@@ -217,7 +217,7 @@ export const caseStudies = {
             filename: "public_views.py (illustrative)",
             language: "python",
             lines: [
-                { text: "# guardrails are best-effort — this is not", tone: "comment" },
+                { text: "# guardrails are best-effort; this is not", tone: "comment" },
                 { text: "def public_state(case: CaseState) -> dict:", tone: "fn" },
                 { text: "    state = case.model_dump(include=PUBLIC_FIELDS)", tone: "plain" },
                 { text: "    if case.phase == \"finished\":", tone: "keyword" },
@@ -245,7 +245,7 @@ export const caseStudies = {
         codename: "Fail Closed",
         tagline: "Eighteen security scanners, one gate, and a PR verdict in under two minutes.",
         villain: "Eighteen scanner reports that nobody reads.",
-        role: "Solo engineer — security & platform",
+        role: "Solo engineer: security and platform",
         timeline: "September 2026",
         stack: ["Python", "Bash", "GitHub Actions", "AWS", "Terraform", "Kubernetes", "Helm", "Kyverno", "Semgrep", "OWASP ZAP", "Prometheus"],
         tags: ["Security", "Backend"],
@@ -258,7 +258,7 @@ export const caseStudies = {
 
         hero: {
             type: "terminal",
-            title: "secpipe — run 17 · vulnerable into main",
+            title: "secpipe · run 17 · vulnerable into main",
             lines: [
                 { text: "# PR opened → secrets · sast · sca · iac · build-scan", tone: "prompt" },
                 { text: "raw findings ............ 11,223", tone: "plain" },
@@ -359,7 +359,7 @@ export const caseStudies = {
         codename: "Street Legend",
         tagline: "Kolkata street football in the browser: 3D, 120 Hz physics, and zero asset files.",
         villain: "Forgetting what street football felt like.",
-        role: "Solo — game dev & game AI",
+        role: "Solo: game dev and game AI",
         timeline: "November 2026",
         stack: ["JavaScript", "three.js (WebGL)", "Web Audio API", "Procedural Generation"],
         tags: ["Game Dev", "Game AI"],
@@ -438,7 +438,7 @@ export const caseStudies = {
             ],
         },
 
-        problem: "A financial-empowerment platform needs auth, budgets, goals, advisor matching, and chat under one login — but also a chat experience that actually knows the user's numbers, an advisor voice that sounds like the real advisor, and anomaly/forecasting math that has no business running inside an LLM call.",
+        problem: "A financial-empowerment platform needs auth, budgets, goals, advisor matching, and chat under one login. It also needs a chat experience that actually knows the user's numbers, an advisor voice that sounds like the real advisor, and anomaly/forecasting math that has no business running inside an LLM call.",
 
         approach: [
             {
@@ -451,7 +451,7 @@ export const caseStudies = {
             },
             {
                 heading: "LLMs for language, math for math",
-                body: "Isolation Forest anomaly detection and Prophet cash-flow forecasting run in a dedicated Python/FastAPI microservice with automatic fallback to legacy heuristics — LLM calls stay reserved for language tasks only.",
+                body: "Isolation Forest anomaly detection and Prophet cash-flow forecasting run in a dedicated Python/FastAPI microservice with automatic fallback to legacy heuristics. LLM calls stay reserved for language tasks only.",
             },
             {
                 heading: "Speaking the user's language",
@@ -499,7 +499,7 @@ export const caseStudies = {
             "Use the LLM for language and plain maths for maths: anomaly detection and forecasting run in Python, with heuristics as a fallback.",
             "Ground chat in tools, not memory: the MCP layer fetches the user's real transactions, budgets and goals for every answer.",
         ],
-        annotation: { text: "LLM calls stay reserved for language — never for arithmetic" },
+        annotation: { text: "LLM calls stay reserved for language, never for arithmetic" },
     },
 
     dhenu: {
@@ -522,12 +522,12 @@ export const caseStudies = {
             ],
         },
 
-        problem: "Farmers needed multilingual guidance on indigenous cow breeding and conservation, but a hackathon timeline ruled out fine-tuning models or hosting a fleet of language-specific services — and any backend that stayed warm 24/7 would have burned the team's entire cloud budget.",
+        problem: "Farmers needed multilingual guidance on indigenous cow breeding and conservation, but a hackathon timeline ruled out fine-tuning models or hosting a fleet of language-specific services, and any backend that stayed warm 24/7 would have burned the team's entire cloud budget.",
 
         approach: [
             {
                 heading: "Two agents, one model",
-                body: "Two purpose-built conversational agents run on a single Vertex AI Gemini (gemini-2.0-flash-001) backend, split by role-specific prompt routing across 5 Indian languages — no fine-tuning, no separate hosted models per language.",
+                body: "Two purpose-built conversational agents run on a single Vertex AI Gemini (gemini-2.0-flash-001) backend, split by role-specific prompt routing across 5 Indian languages, with no fine-tuning and no separate hosted models per language.",
             },
             {
                 heading: "Skip the RAG pipeline",
@@ -554,7 +554,7 @@ export const caseStudies = {
             ],
             bullets: [
                 "Cloud Run's scale-to-zero means the backend costs nothing while no farmer is querying it.",
-                "Firestore handles realtime sync; Cloud SQL holds structured breeding/herd records — split by access pattern, not by default.",
+                "Firestore handles realtime sync; Cloud SQL holds structured breeding/herd records, split by access pattern rather than by default.",
                 "Auth and sync are delegated to Firebase; translation and TTS run on managed Google APIs instead of custom pipelines.",
             ],
         },
@@ -574,11 +574,11 @@ export const caseStudies = {
 
         results: [
             { value: "5", label: "Indian languages served through role-based prompt routing" },
-            { value: "0", label: "custom RAG pipeline — grounding handled by Gemini's search tool" },
+            { value: "0", label: "custom RAG pipeline: grounding handled by Gemini's search tool" },
             { value: "Scale-to-zero", label: "Cloud Run autoscaling keeps idle cost near zero" },
         ],
 
-        annotation: { text: "no fine-tuning, no per-language models — just better prompt routing" },
+        annotation: { text: "no fine-tuning, no per-language models, just better prompt routing" },
     },
 
     redretail: {
@@ -598,21 +598,21 @@ export const caseStudies = {
                 { text: "$ redretail scan --target target.example.com", tone: "prompt" },
                 { text: "[*] Loading payload library...", tone: "plain" },
                 { text: "[+] SQLi module: testing endpoints", tone: "plain" },
-                { text: "[PASS] /api/products?id= — no injection detected", tone: "pass" },
-                { text: "[WARN] /api/search?q= — reflected input, verify manually", tone: "warn" },
+                { text: "[PASS] /api/products?id= : no injection detected", tone: "pass" },
+                { text: "[WARN] /api/search?q= : reflected input, verify manually", tone: "warn" },
                 { text: "[+] XSS module: testing forms", tone: "plain" },
-                { text: "[WARN] /checkout — unescaped output in confirmation email", tone: "warn" },
+                { text: "[WARN] /checkout : unescaped output in confirmation email", tone: "warn" },
                 { text: "[*] Aggregating risk score...", tone: "plain" },
                 { text: "[DONE] report written to report.json", tone: "pass" },
             ],
         },
 
-        problem: "Manually testing every endpoint of an e-commerce site against common attack classes doesn't scale, and a pile of one-off scripts doesn't give a security team anything they can triage. It needed to be a framework, not a script — modular per attack class, fast across many endpoints, and it needed to end in a score, not a wall of logs.",
+        problem: "Manually testing every endpoint of an e-commerce site against common attack classes doesn't scale, and a pile of one-off scripts doesn't give a security team anything they can triage. It needed to be a framework, not a script: modular per attack class, fast across many endpoints, and it needed to end in a score, not a wall of logs.",
 
         approach: [
             {
                 heading: "Modular by attack class",
-                body: "A modular Python framework treats each vulnerability class — SQL injection, XSS, and others — as its own scanner module, drawing from a shared library of common attack payloads instead of duplicating logic per check.",
+                body: "A modular Python framework treats each vulnerability class (SQL injection, XSS and others) as its own scanner module, drawing from a shared library of common attack payloads instead of duplicating logic per check.",
             },
             {
                 heading: "Parallel, not sequential",

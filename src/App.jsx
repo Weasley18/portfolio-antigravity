@@ -1,4 +1,5 @@
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/layout/ScrollToTop';
 import Home from './pages/Home';
@@ -14,6 +15,7 @@ import NotFound from './pages/NotFound';
 
 function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <Router>
       <ScrollToTop />
       <Routes>
@@ -32,6 +34,7 @@ function App() {
         </Route>
       </Routes>
     </Router>
+    </MotionConfig>
   );
 }
 

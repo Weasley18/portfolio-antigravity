@@ -1,5 +1,5 @@
 // The grid source of truth. Flagship projects (isFlagship: true) are the
-// "Starting XI" on Home/Work. Any project with a `slug` also has a matching
+// featured rows on Home/Work. Any project with a `slug` also has a matching
 // entry in caseStudies.js for the full /work/:slug page.
 export const projects = [
     {

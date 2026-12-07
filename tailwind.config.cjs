@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+// Tokens live in src/index.css as CSS variables (light + dark), and the
+// contract for which may touch which is in .tastemaker/style-lock.md.
 module.exports = {
     content: [
         "./index.html",
@@ -8,39 +10,53 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Barlow', 'system-ui', 'sans-serif'],
-                display: ['"Barlow Condensed"', 'Barlow', 'sans-serif'],
-                mono: ['"JetBrains Mono"', 'monospace'],
+                sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                display: ['Archivo', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
             },
             colors: {
                 bg: {
-                    primary: 'var(--bg-primary)',
-                    secondary: 'var(--bg-secondary)',
-                    elevated: 'var(--bg-elevated)',
+                    DEFAULT: 'var(--bg)',
+                    primary: 'var(--bg)',
+                    secondary: 'var(--surface)',
+                    elevated: 'var(--card)',
+                },
+                surface: 'var(--surface)',
+                card: 'var(--card)',
+                ink: {
+                    DEFAULT: 'var(--text)',
+                    muted: 'var(--muted)',
                 },
                 text: {
-                    primary: 'var(--text-primary)',
-                    secondary: 'var(--text-secondary)',
+                    primary: 'var(--text)',
+                    secondary: 'var(--muted)',
                 },
-                ink: {
-                    DEFAULT: 'var(--text-primary)',
-                    muted: 'var(--text-secondary)',
-                },
+                muted: 'var(--muted)',
+                primary: 'var(--primary)',
+                'on-primary': 'var(--on-primary)',
+                link: 'var(--link)',
                 accent: {
-                    DEFAULT: 'var(--accent-warm)',
-                    warm: 'var(--accent-warm)',
-                    warmSoft: 'var(--accent-warm-soft)',
-                    cool: 'var(--accent-cool)',
-                    coolSoft: 'var(--accent-cool-soft)',
+                    DEFAULT: 'var(--accent)',
+                    // legacy names used inside the simulations
+                    warm: 'var(--link)',
+                    warmSoft: 'var(--tint)',
+                    cool: 'var(--accent)',
+                    coolSoft: 'var(--accent-tint)',
                 },
-                sage: 'var(--sage)',
-                gold: 'var(--gold)',
-                garnet: 'var(--fill-garnet)',
-                blau: 'var(--fill-blue)',
+                tint: 'var(--tint)',
+                ok: 'var(--ok)',
+                warn: 'var(--warn)',
+                sage: 'var(--ok)',
+                gold: 'var(--warn)',
+                garnet: 'var(--primary)',
+                blau: 'var(--primary)',
                 border: 'var(--border)',
             },
             boxShadow: {
-                paper: '0 1px 2px rgba(28,26,22,.04), 0 8px 24px var(--shadow-color)',
+                paper: '0 1px 2px var(--shadow-color)',
+            },
+            maxWidth: {
+                prose: '68ch',
             },
         },
     },

@@ -1,48 +1,75 @@
+/* tastemaker · macrostructure: Catalogue (home) + Editorial Index (inner pages) · mood: technical · page: portfolio
+ * arc: hook(H2 run-log) -> proof(P4 stat strip) -> work(F6 spec rows) -> how(experience ledger) -> close(C2 statement)
+ * nav: N2 balanced bar · hero: H2 split/left-bias/run-log · footer: Ft2 inline · section heads: S4 stacked eyebrow
+ * palette: generate_palette.py technical seed 11 (light + dark companion pair) · contrast: pass (matrix, both modes)
+ * critique: ShowTell 4 · Phil 4 · Hier 4 · Spec 5 · Restr 5 · Var 4 · ColorHarm 4 · MoodTone 4 · Type 4 · Spatial 4 · Pref 4 */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Light — matchday programme: paper white, blaugrana ink */
-  --bg-primary: #F3F5FA;
-  --bg-secondary: #E8ECF5;
-  --bg-elevated: #FFFFFF;
-  --text-primary: #0A1022;
-  --text-secondary: #4B5572;
-  --border: #D6DCEA;
-  --accent-warm: #A50044;
-  --accent-warm-soft: #F7E1EA;
-  --accent-cool: #004D98;
-  --accent-cool-soft: #DDE8F6;
-  --gold: #9A7400;
-  --sage: #1F7A50;
-  --fill-garnet: #A50044;
-  --fill-blue: #004D98;
-  --shadow-color: rgba(10, 16, 34, 0.08);
+  /* Light. Generated pair, seed 11. See .tastemaker/style-lock.md for the contract. */
+  --bg: #f8fbff;
+  --surface: #ebf2f9;
+  --card: #ffffff;
+  --text: #141b23;
+  --muted: #4f5b68;
+  --border: #dbe1e8;
+  --primary: #2e75b5;
+  --on-primary: #ffffff;
+  --link: #24629a;
+  --accent: #b35568;
+  --tint: rgba(46, 117, 181, 0.10);
+  --accent-tint: rgba(179, 85, 104, 0.10);
+  --ok: #1f7a50;
+  --warn: #8a6100;
+  --code-bg: #141b23;
+  --shadow-color: rgba(20, 27, 35, 0.06);
+
+  /* Legacy aliases, kept so the simulations pick up the new palette unchanged */
+  --bg-primary: var(--bg);
+  --bg-secondary: var(--surface);
+  --bg-elevated: var(--card);
+  --text-primary: var(--text);
+  --text-secondary: var(--muted);
+  --accent-warm: var(--link);
+  --accent-warm-soft: var(--tint);
+  --accent-cool: var(--accent);
+  --accent-cool-soft: var(--accent-tint);
+  --gold: var(--warn);
+  --sage: var(--ok);
+  --fill-garnet: var(--primary);
+  --fill-blue: var(--primary);
 }
 
 [data-theme='dark'] {
-  /* Dark — under the floodlights */
-  --bg-primary: #060A17;
-  --bg-secondary: #0B1224;
-  --bg-elevated: #0F1830;
-  --text-primary: #EEF2FB;
-  --text-secondary: #98A3C2;
-  --border: #1D2844;
-  --accent-warm: #F0467E;
-  --accent-warm-soft: rgba(240, 70, 126, 0.14);
-  --accent-cool: #5E9EFF;
-  --accent-cool-soft: rgba(94, 158, 255, 0.14);
-  --gold: #EDBB00;
-  --sage: #3FBF86;
-  --fill-garnet: #B0004A;
-  --fill-blue: #0B57B0;
-  --shadow-color: rgba(0, 0, 0, 0.5);
+  --bg: #0e1317;
+  --surface: #141a1f;
+  --card: #191e23;
+  --text: #e9f3fe;
+  --muted: #9aa7b4;
+  --border: #252a2f;
+  --primary: #3178b9;
+  --on-primary: #ffffff;
+  --link: #8ab8e6;
+  --accent: #df7c8e;
+  --tint: rgba(138, 184, 230, 0.10);
+  --accent-tint: rgba(223, 124, 142, 0.12);
+  --ok: #3fbf86;
+  --warn: #e3b341;
+  --code-bg: #0a0e11;
+  --shadow-color: rgba(0, 0, 0, 0.35);
 }
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-bg-primary text-text-primary transition-colors duration-300 font-sans overflow-x-hidden;
+    @apply bg-bg text-ink font-sans antialiased overflow-x-hidden;
+    font-feature-settings: 'ss01', 'ss02';
   }
 
   h1,
@@ -52,25 +79,26 @@
   h5,
   h6 {
     @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--tint);
   }
 }
 
-/* Blaugrana stripe — the one recurring motif. Used as a thin rule. */
-.stripe-rule {
-  height: 4px;
-  border-radius: 9999px;
-  background: repeating-linear-gradient(90deg,
-      var(--fill-blue) 0 14px,
-      var(--fill-garnet) 14px 28px);
-}
-
-/* Big outlined kit-number numerals on project cards */
-.kit-number {
-  -webkit-text-stroke: 1.5px var(--border);
-  color: transparent;
-}
-.group:hover .kit-number {
-  -webkit-text-stroke-color: var(--accent-warm);
+/* Tabular figures for every number that sits in a column */
+.tnum {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Blinking terminal cursor */
@@ -88,113 +116,88 @@
   }
 }
 
-/* Custom Scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
+  height: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  @apply bg-bg-primary;
+  background: var(--bg);
 }
-
 ::-webkit-scrollbar-thumb {
   background-color: var(--border);
   border-radius: 9999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background-color: var(--accent-warm);
-}
-
-/* Exploded-view labels (positioned per frame by src/three/exploded.js) */
-.xv-label {
-  position: absolute;
-  top: 0;
-  left: 0;
-  padding: 0 4px;
-  will-change: transform;
-}
-.xv-name {
-  display: block;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  line-height: 1.1;
-  color: var(--text-primary);
-}
-.xv-note {
-  display: block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  line-height: 1.35;
-  color: var(--text-secondary);
-}
-.xv-lines path {
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 1;
-  opacity: 0.8;
-}
-.xv-lines circle {
-  fill: var(--gold);
-}
-.xv-lines,
-.xv-label {
-  transition: opacity 0.2s linear;
-}
-
 /* Shared surface for simulations and players */
 .panel {
-  background: var(--bg-elevated);
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 1rem;
-  box-shadow: 0 1px 2px rgba(10, 16, 34, .04), 0 8px 24px var(--shadow-color);
-}
-.halftone-accent {
-  background-color: #0B57B0;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.16) 1.4px, transparent 1.7px),
-    linear-gradient(135deg, #0B57B0 0%, #062a5c 55%, #5b0028 100%);
-  background-size: 12px 12px, 100% 100%;
+  border-radius: 8px;
 }
 
 /* Buttons and chips used by the simulations */
-.btn {
+.btn,
+.btn-primary,
+.btn-ghost,
+.btn-pop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0 1.25rem;
-  border-radius: 9999px;
+  padding: 0 1.1rem;
+  border-radius: 6px;
   border: 1px solid transparent;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.95rem;
-  transition: transform .15s ease, filter .15s ease, background-color .15s ease, border-color .15s ease;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out, transform 0.1s ease-out;
   user-select: none;
 }
-.btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.1); }
-.btn:active:not(:disabled) { transform: translateY(1px); }
-.btn:disabled { opacity: .45; cursor: not-allowed; }
-.btn:focus-visible { outline: 2px solid var(--accent-warm); outline-offset: 2px; }
-.btn-primary { background: var(--fill-garnet); color: #fff; box-shadow: 0 6px 20px -6px rgba(176, 0, 74, .6); }
-.btn-pop { background: #EDBB00; color: #0A1022; box-shadow: 0 6px 20px -6px rgba(237, 187, 0, .55); }
-.btn-ghost { background: transparent; color: var(--text-primary); border-color: var(--border); }
-.btn-ghost:hover:not(:disabled) { border-color: var(--accent-warm); color: var(--accent-warm); filter: none; }
+:is(.btn, .btn-primary, .btn-ghost, .btn-pop):active:not(:disabled) { transform: translateY(1px); }
+:is(.btn, .btn-primary, .btn-ghost, .btn-pop):disabled { opacity: 0.45; cursor: not-allowed; }
+:is(.btn, .btn-primary, .btn-ghost, .btn-pop):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 88%, black); }
+  .btn-ghost:hover:not(:disabled) { border-color: var(--link); color: var(--link); }
+}
+.btn-pop { background: var(--warn); color: #141b23; }
+[data-theme='dark'] .btn-pop { color: #0e1317; }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
 .chip {
-  display: inline-flex; align-items: center; gap: .375rem;
-  padding: .3rem .7rem; border-radius: .5rem;
-  background: #060B19; color: #EEF2FB;
-  font-family: 'JetBrains Mono', monospace; font-size: .7rem; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  padding: 0.3rem 0.6rem; border-radius: 4px;
+  background: var(--code-bg); color: #e9f3fe;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.02em;
 }
 .tag {
   display: inline-flex; align-items: center;
-  padding: .2rem .6rem; border-radius: .375rem;
-  border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-primary);
-  font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 700;
+  padding: 0.2rem 0.55rem; border-radius: 4px;
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 500;
 }
-.board-wrap:fullscreen { display: flex; align-items: center; justify-content: center; border: 0; border-radius: 0; background: #050913; }
+.board-wrap:fullscreen { display: flex; align-items: center; justify-content: center; border: 0; border-radius: 0; background: #0a0e11; }
 .board-wrap:fullscreen canvas { width: min(100vw, calc(100vh * 2.2)); }
+
+/* Dark poster surface behind video and game "play" buttons */
+.halftone-accent {
+  background-color: #0e1317;
+  background-image:
+    radial-gradient(rgba(138, 184, 230, 0.14) 1px, transparent 1.4px),
+    linear-gradient(160deg, #141b23 0%, #0a0e11 100%);
+  background-size: 14px 14px, 100% 100%;
+}
+
+/* Reduced motion: keep state changes, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -26,10 +26,10 @@ function timeline(block) {
 function Box({ state, title, sub, children }) {
     const style = {
         idle: 'border-border bg-bg-elevated text-text-secondary',
-        running: 'border-border bg-[#EDBB00] text-[#0A1022] animate-pulse',
+        running: 'border-border bg-[#e3b341] text-[#141b23] animate-pulse',
         pass: 'border-border bg-[#BFF0C8]',
         found: 'border-border bg-[#FFC4CC]',
-        block: 'border-border bg-[#060B19] text-white',
+        block: 'border-border bg-[#0e1317] text-white',
         skipped: 'border-dashed border-border bg-bg-elevated text-text-secondary line-through decoration-2',
     }[state];
     return (
@@ -95,7 +95,7 @@ export default function PullRequestPanel() {
                         {flaws.map((f) => (
                             <li key={f.n}>
                                 <label className={`flex min-h-[40px] cursor-pointer items-start gap-2 rounded-lg border px-2 py-1.5 text-sm leading-snug ${selected.includes(f.n) ? 'border-border bg-bg-elevated' : 'border-border bg-bg-elevated text-text-secondary'}`}>
-                                    <input type="checkbox" checked={selected.includes(f.n)} onChange={() => toggle(f.n)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#0B57B0]" />
+                                    <input type="checkbox" checked={selected.includes(f.n)} onChange={() => toggle(f.n)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#2e75b5]" />
                                     <span className="w-6 shrink-0 font-mono text-xs font-bold">#{f.n}</span>
                                     <span>{f.label}</span>
                                 </label>
@@ -104,8 +104,8 @@ export default function PullRequestPanel() {
                     </ul>
                 </fieldset>
 
-                <div className="rounded-xl border border-border bg-[#060B19] p-3 text-white">
-                    <p className="mb-2 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#EDBB00]">
+                <div className="rounded-xl border border-border bg-[#0e1317] p-3 text-white">
+                    <p className="mb-2 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#e3b341]">
                         <GitPullRequest size={15} aria-hidden="true" /> {preset === 'main' ? 'main: nothing planted' : 'The diff'}
                     </p>
                     <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed">
@@ -181,7 +181,7 @@ export default function PullRequestPanel() {
                             {r.atGate1.map((f) => (
                                 <p key={f.n}>
                                     <span className="font-mono font-bold">#{f.n}</span> {f.label}
-                                    {f.severity && <span className="ml-1 rounded border border-border bg-[#EDBB00] text-[#0A1022] px-1 font-mono text-[10px] font-bold uppercase">{f.severity}</span>}
+                                    {f.severity && <span className="ml-1 rounded border border-border bg-[#e3b341] text-[#141b23] px-1 font-mono text-[10px] font-bold uppercase">{f.severity}</span>}
                                     <span className="block text-xs text-text-secondary">
                                         {f.tools.join(' · ')}
                                         {f.policy ? ` · ${f.policy}` : ''}

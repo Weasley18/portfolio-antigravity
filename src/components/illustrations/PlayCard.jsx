@@ -36,16 +36,16 @@ const PlayCard = ({ url }) => (
             <rect x="380" y="126" width="8" height="10" fill="#c8553d" />
             {/* Players: home in blaugrana, away in white */}
             {[[120, 90], [150, 150], [90, 130], [240, 70], [170, 110]].map(([x, y], i) => (
-                <circle key={`h${i}`} cx={x} cy={y} r="6" fill={i % 2 ? "#a50044" : "#0b57b0"} stroke="#fff" strokeWidth="1.5" />
+                <circle key={`h${i}`} cx={x} cy={y} r="6" fill={i % 2 ? "#b35568" : "#2e75b5"} stroke="#fff" strokeWidth="1.5" />
             ))}
             {[[260, 140], [300, 100], [230, 180], [320, 160]].map(([x, y], i) => (
-                <circle key={`a${i}`} cx={x} cy={y} r="6" fill="#eef2fb" stroke="#0a1022" strokeWidth="1.5" />
+                <circle key={`a${i}`} cx={x} cy={y} r="6" fill="#e9f3fe" stroke="#141b23" strokeWidth="1.5" />
             ))}
-            <circle cx="186" cy="114" r="3.5" fill="#edbb00" />
+            <circle cx="186" cy="114" r="3.5" fill="#e3b341" />
         </svg>
-        <div className="flex items-center justify-between gap-4 px-5 py-4 bg-[#050913] text-[#EEF2FB]">
-            <span className="font-display text-xl font-bold uppercase tracking-tight">Play it in your browser</span>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-[#EDBB00]">
+        <div className="flex items-center justify-between gap-4 px-5 py-4 bg-[#0a0e11] text-[#e9f3fe]">
+            <span className="font-display text-lg font-semibold tracking-tight">Play it in your browser</span>
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-[#e3b341]">
                 Kick off <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </span>
         </div>

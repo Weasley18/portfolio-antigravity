@@ -52,7 +52,7 @@ export default function DastPanel() {
                                 type="button"
                                 aria-pressed={modeId === m.id}
                                 onClick={() => pick(m.id)}
-                                className={`flex min-h-[48px] items-center gap-2 rounded-xl border border-border px-3 py-2 text-left font-bold ${modeId === m.id ? 'bg-blau text-white text-white' : m.id === 'before' ? 'bg-[#EDBB00] text-[#0A1022]' : 'bg-bg-elevated hover:bg-bg-secondary'}`}
+                                className={`flex min-h-[48px] items-center gap-2 rounded-xl border border-border px-3 py-2 text-left font-bold ${modeId === m.id ? 'bg-blau text-white text-white' : m.id === 'before' ? 'bg-[#e3b341] text-[#141b23]' : 'bg-bg-elevated hover:bg-bg-secondary'}`}
                             >
                                 {m.id !== 'healthy' && <Unplug size={17} aria-hidden="true" className="shrink-0" />}
                                 {m.label}
@@ -69,8 +69,8 @@ export default function DastPanel() {
                 <div className="rounded-xl border border-border bg-bg-elevated p-3">
                     <Eyebrow>ZAP → {mode.transport} → SecNotes ({mode.id === 'healthy' ? 'vulnerable build' : 'planted SQL injection inside'})</Eyebrow>
                     <div className="flex items-center gap-2">
-                        <span className="rounded-lg border border-border bg-[#060B19] px-2 py-1 font-mono text-xs font-bold text-[#EDBB00]">ZAP</span>
-                        <span className={`h-1 flex-1 rounded ${silent ? 'border-t border-dashed border-accent-warm bg-transparent' : 'bg-[#060B19]'}`} aria-hidden="true" />
+                        <span className="rounded-lg border border-border bg-[#0e1317] px-2 py-1 font-mono text-xs font-bold text-[#e3b341]">ZAP</span>
+                        <span className={`h-1 flex-1 rounded ${silent ? 'border-t border-dashed border-accent-warm bg-transparent' : 'bg-[#0e1317]'}`} aria-hidden="true" />
                         <span className={`rounded-lg border border-border px-2 py-1 font-mono text-xs font-bold ${silent ? 'bg-[#FFC4CC]' : 'bg-[#BFF0C8]'}`}>{silent ? 'no answer' : 'SecNotes'}</span>
                     </div>
                     <div className="mt-3 flex items-center gap-2">
@@ -81,7 +81,7 @@ export default function DastPanel() {
                     </div>
                 </div>
 
-                <ol className="flex min-h-[160px] list-none flex-col gap-1 rounded-xl border border-border bg-[#060B19] p-4" aria-live="polite" aria-label="CI log">
+                <ol className="flex min-h-[160px] list-none flex-col gap-1 rounded-xl border border-border bg-[#0e1317] p-4" aria-live="polite" aria-label="CI log">
                     {shown === 0 && <LogLine>$ scripts/ci/zap.sh … api</LogLine>}
                     {mode.log.slice(0, shown).map((l, i) => (
                         <LogLine key={i} tone={l.tone}>
