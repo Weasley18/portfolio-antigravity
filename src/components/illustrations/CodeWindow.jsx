@@ -7,19 +7,15 @@ const TONE_CLASSES = {
 };
 
 /**
- * An illustrative "code editor" window — traffic-light chrome + a filename
- * tab, body is a short, hand-authored, illustrative snippet (never lifted
+ * An illustrative code panel: a filename header, and a body that is a short, hand-authored, illustrative snippet (never lifted
  * verbatim from a private repo).
  */
 const CodeWindow = ({ filename, language, lines = [] }) => (
-    <div className="rounded-xl border border-border bg-bg-elevated shadow-paper overflow-hidden">
+    <div className="rounded-lg border border-border bg-bg-elevated overflow-hidden">
         <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-bg-secondary/60">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-warm/60" />
-            <span className="w-2.5 h-2.5 rounded-full bg-sage/60" />
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-cool/60" />
-            <span className="ml-3 font-mono text-xs text-text-secondary">{filename}</span>
+            <span className="font-mono text-xs text-text-secondary">{filename}</span>
             {language && (
-                <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-text-secondary/70">
+                <span className="ml-auto font-mono text-xs text-text-secondary">
                     {language}
                 </span>
             )}

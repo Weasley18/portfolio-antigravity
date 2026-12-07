@@ -1,15 +1,15 @@
 const TONE_CLASSES = {
-    warm: "bg-accent-warmSoft text-accent-warm border-transparent",
-    cool: "bg-accent-coolSoft text-accent-cool border-transparent",
-    ink: "bg-transparent text-text-secondary border-border",
+    warm: "border-transparent bg-tint text-link",
+    cool: "border-border bg-transparent text-muted",
+    ink: "border-border bg-transparent text-muted",
 };
 
 /**
- * A small tag chip for tech/category labels. `tone` picks the color pairing.
+ * A small tag for tech/category labels.
  */
 const StickerTag = ({ children, tone = "ink", className = "" }) => (
     <span
-        className={`inline-flex items-center whitespace-nowrap rounded-md border px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider ${TONE_CLASSES[tone] || TONE_CLASSES.ink} ${className}`}
+        className={`inline-flex items-center whitespace-nowrap rounded border px-2 py-0.5 font-mono text-xs ${TONE_CLASSES[tone] || TONE_CLASSES.ink} ${className}`}
     >
         {children}
     </span>

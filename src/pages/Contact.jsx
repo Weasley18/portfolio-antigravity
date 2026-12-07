@@ -1,69 +1,82 @@
 import { motion } from 'framer-motion';
-import { personalInfo } from '../data';
-import { Mail, Phone, Linkedin, Github, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, Phone, Linkedin, Github } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { personalInfo, projects, caseStudies } from '../data';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../lib/motion';
-import NotebookCard from '../components/ui/NotebookCard';
 import ResumeButton from '../components/ui/ResumeButton';
-import Tilt3D from '../components/ui/Tilt3D';
-import Football from '../components/three/Football';
 
-const ContactItem = ({ icon: Icon, label, value, href }) => (
-    <Tilt3D max={6} glare={false}>
-    <NotebookCard
-        as="a"
-        href={href}
-        target={href.startsWith('http') ? '_blank' : undefined}
-        rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-        className="flex items-center gap-4 md:gap-6 p-5 md:p-7 group min-w-0"
-    >
-        <div className="p-3 md:p-4 bg-accent-warmSoft text-accent-warm rounded-full group-hover:bg-garnet group-hover:text-white transition-colors duration-300 shrink-0">
-            <Icon className="size-5 md:size-6" />
-        </div>
-        <div className="min-w-0">
-            <p className="text-xs text-text-secondary mb-1 uppercase tracking-wider font-medium">{label}</p>
-            <p className="text-base md:text-xl font-semibold break-all group-hover:text-accent-warm transition-colors duration-300">{value}</p>
-        </div>
-    </NotebookCard>
-    </Tilt3D>
-);
+const CHANNELS = [
+    { Icon: Mail, label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}`, note: 'Best for anything hiring-related' },
+    { Icon: Linkedin, label: 'LinkedIn', value: 'linkedin.com/in/harshringsia', href: personalInfo.linkedin },
+    { Icon: Github, label: 'GitHub', value: 'github.com/Weasley18', href: personalInfo.github },
+    { Icon: Phone, label: 'Phone', value: personalInfo.phone, href: `tel:${personalInfo.phone.replace(/[^+\d]/g, '')}` },
+];
 
 const Contact = () => {
-    const prefersReducedMotion = usePrefersReducedMotion();
+    const reduced = usePrefersReducedMotion();
 
     return (
-        <div className="py-8 md:py-12">
-            <div className="mb-12 md:mb-16 grid md:grid-cols-[1fr_auto] items-center gap-8">
-            <motion.div {...revealOnView(prefersReducedMotion)} className="max-w-2xl">
-                <p className="font-mono text-xs uppercase tracking-widest text-accent-warm mb-4">Kick-off</p>
-                <h1 className="text-6xl sm:text-7xl md:text-8xl font-display font-extrabold uppercase tracking-tight leading-none mb-5">Get in touch</h1>
-                <p className="text-lg text-text-secondary font-light">
-                    Hiring, building something, or just want to talk football and backend systems? My inbox is open.
+        <div className="grid items-start gap-10 pt-2 md:pt-4 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+            <motion.header {...revealOnView(reduced)} className="lg:sticky lg:top-24">
+                <p className="mb-3 font-mono text-sm text-muted">Contact</p>
+                <h1 className="mb-5 font-display text-4xl font-semibold tracking-tight md:text-[2.75rem] md:leading-[1.1]">
+                    Hiring for a backend or AI role? Email is fastest.
+                </h1>
+                <p className="mb-7 text-lg leading-relaxed text-muted">
+                    I&apos;m in {personalInfo.location} and open to internships on backend and AI teams.
                 </p>
-            </motion.div>
-                <div className="relative mx-auto md:mx-0">
-                    <Football className="w-60 h-60 md:w-72 md:h-72" />
-                    <p className="text-center font-mono text-[10px] uppercase tracking-widest text-text-secondary -mt-2">Drag to spin · click to kick</p>
-                </div>
-            </div>
-
-            <motion.div {...revealOnView(prefersReducedMotion, { delay: 0.05 })} className="grid md:grid-cols-2 gap-6 mb-10">
-                <ContactItem icon={Mail} label="Email" value={personalInfo.email} href={`mailto:${personalInfo.email}`} />
-                <ContactItem icon={Phone} label="Phone" value={personalInfo.phone} href={`tel:${personalInfo.phone}`} />
-                <ContactItem icon={Linkedin} label="LinkedIn" value="linkedin.com/in/harshringsia" href={personalInfo.linkedin} />
-                <ContactItem icon={Github} label="GitHub" value="github.com/Weasley18" href={personalInfo.github} />
-            </motion.div>
-
-            <motion.div
-                {...revealOnView(prefersReducedMotion, { delay: 0.1 })}
-                className="flex flex-wrap items-center justify-between gap-6 pt-8 border-t border-border"
-            >
-                <div className="flex items-center gap-3 text-text-secondary">
-                    <MapPin size={20} />
-                    <p>{personalInfo.location}</p>
-                </div>
                 <ResumeButton variant="outline" />
-            </motion.div>
+            </motion.header>
+
+            <motion.ul {...revealOnView(reduced, { delay: 0.05 })} className="border-t border-border">
+                {CHANNELS.map(({ Icon, label, value, href, note }) => {
+                    const external = href.startsWith('http');
+                    return (
+                        <li key={label} className="border-b border-border">
+                            <a
+                                href={href}
+                                target={external ? '_blank' : undefined}
+                                rel={external ? 'noopener noreferrer' : undefined}
+                                className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-5"
+                            >
+                                <span className="grid h-10 w-10 place-items-center rounded-md border border-border text-muted transition-colors group-hover:border-link group-hover:text-link">
+                                    <Icon size={18} aria-hidden="true" />
+                                </span>
+                                <span className="min-w-0">
+                                    <span className="block font-mono text-xs text-muted">{label}</span>
+                                    <span className="block break-all font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-link md:text-xl">
+                                        {value}
+                                    </span>
+                                    {note && <span className="block text-sm text-muted">{note}</span>}
+                                </span>
+                                <ArrowUpRight size={18} aria-hidden="true" className="text-muted transition-colors group-hover:text-link" />
+                            </a>
+                        </li>
+                    );
+                })}
+            </motion.ul>
+
+            <motion.section {...revealOnView(reduced, { delay: 0.1 })} aria-labelledby="start-here" className="border-t border-border pt-8 lg:col-span-2">
+                <h2 id="start-here" className="mb-4 font-mono text-sm text-muted">
+                    Not ready to write? Start with a case study
+                </h2>
+                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {projects
+                        .filter((p) => p.isFlagship)
+                        .map((p) => (
+                            <li key={p.slug}>
+                                <Link to={`/work/${p.slug}`} className="group flex h-full flex-col rounded-lg border border-border bg-card p-5 transition-colors hover:border-link/60">
+                                    <span className="mb-1.5 flex items-center justify-between font-display text-lg font-semibold tracking-tight">
+                                        <span className="transition-colors group-hover:text-link">{p.title}</span>
+                                        <ArrowRight size={16} aria-hidden="true" className="text-link transition-transform group-hover:translate-x-0.5" />
+                                    </span>
+                                    <span className="text-sm leading-relaxed text-muted">{caseStudies[p.slug]?.tagline || p.summary}</span>
+                                </Link>
+                            </li>
+                        ))}
+                </ul>
+            </motion.section>
         </div>
     );
 };

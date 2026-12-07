@@ -8,7 +8,7 @@ const TONE_CLASSES = {
 
 const Node = ({ label, sublabel, tone = "ink" }) => (
     <div
-        className={`rounded-lg border px-3 md:px-4 py-2.5 md:py-3 text-center shadow-paper ${TONE_CLASSES[tone] || TONE_CLASSES.ink}`}
+        className={`rounded-lg border px-3 md:px-4 py-2.5 md:py-3 text-center ${TONE_CLASSES[tone] || TONE_CLASSES.ink}`}
     >
         <p className="font-mono text-xs md:text-sm font-medium leading-tight">{label}</p>
         {sublabel && <p className="mt-0.5 text-[10px] md:text-xs text-text-secondary leading-tight">{sublabel}</p>}
@@ -18,7 +18,7 @@ const Node = ({ label, sublabel, tone = "ink" }) => (
 /**
  * A row-based architecture/data-flow diagram: each row is a horizontal band
  * of nodes (a single node, or several for a fan-out), connected top-to-bottom
- * by an arrow. Deliberately avoids runtime DOM measurement — rows stack and
+ * by an arrow. Deliberately avoids runtime DOM measurement: rows stack and
  * wrap responsively via flexbox, no absolute-positioned SVG paths needed.
  */
 const ArchitectureDiagram = ({ rows = [] }) => (
@@ -36,7 +36,7 @@ const ArchitectureDiagram = ({ rows = [] }) => (
                     ))}
                 </div>
                 {row.fanLabel && (
-                    <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-gold">{row.fanLabel}</p>
+                    <p className="mt-2 font-mono text-xs text-muted">{row.fanLabel}</p>
                 )}
             </div>
         ))}

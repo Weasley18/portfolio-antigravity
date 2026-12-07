@@ -1,15 +1,5 @@
 import { skills, projects, caseStudies, experience } from '../data';
 
-// Category colours, shared by the 3D sphere and the chips
-export const CATEGORY_COLORS = {
-    'Languages & CS': '#EDBB00',
-    'Backend & APIs': '#F0467E',
-    'AI/ML & LLM Engineering': '#5E9EFF',
-    'Databases & Messaging': '#3FBF86',
-    'Cloud & DevOps': '#FF8A3D',
-    'Core CS': '#A9B4D0',
-};
-
 // Extra search terms for skills whose name isn't how they're written elsewhere
 const ALIASES = {
     'TypeScript/JavaScript': ['TypeScript', 'JavaScript', 'React'],
@@ -49,7 +39,7 @@ const sources = [
         }),
     ...experience.map((e) => ({
         kind: 'role',
-        title: `${e.role}, ${e.company.split(' (')[0].split(' —')[0]}`,
+        title: `${e.role}, ${e.company.split(' (')[0]}`,
         to: '/experience',
         text: [e.role, e.company, ...e.description].join(' \n ').toLowerCase(),
     })),

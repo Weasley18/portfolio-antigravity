@@ -75,7 +75,7 @@ function dedupe(findings, upto) {
         .map((k) => groups[k]);
 }
 
-const sevStyle = { critical: 'bg-garnet text-white text-white', high: 'bg-[#FFC4CC]', medium: 'bg-[#EDBB00] text-[#0A1022]', low: 'bg-bg-secondary' };
+const sevStyle = { critical: 'bg-garnet text-white text-white', high: 'bg-[#FFC4CC]', medium: 'bg-[#e3b341] text-[#141b23]', low: 'bg-bg-secondary' };
 
 export default function AggregatorPanel() {
     const [step, setStep] = useState(0);
@@ -103,7 +103,7 @@ export default function AggregatorPanel() {
                                 type="button"
                                 onClick={() => setStep(i)}
                                 aria-current={step === i ? 'step' : undefined}
-                                className={`w-full rounded-xl border px-3 py-2 text-left ${step === i ? 'border-border bg-[#EDBB00] text-[#0A1022]' : step > i ? 'border-border bg-bg-elevated' : 'border-border bg-bg-elevated text-text-secondary'}`}
+                                className={`w-full rounded-xl border px-3 py-2 text-left ${step === i ? 'border-border bg-[#e3b341] text-[#141b23]' : step > i ? 'border-border bg-bg-elevated' : 'border-border bg-bg-elevated text-text-secondary'}`}
                             >
                                 <span className="flex items-center gap-2 font-bold">
                                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-current font-mono text-[11px]">{i + 1}</span>
@@ -144,7 +144,7 @@ export default function AggregatorPanel() {
                                     <span className="font-mono text-[10px] font-bold uppercase text-text-secondary">{head.category}</span>
                                     <span className="min-w-0 text-sm font-bold">{head.pkg ? `${norm(head.pkg)}@5.3.1 · ${head.advisory}` : head.title}</span>
                                     {decided && (
-                                        <span className={`ml-auto rounded border border-border px-1.5 font-mono text-[10px] font-bold ${isBlocking ? 'bg-[#060B19] text-white' : 'bg-bg-secondary'}`}>
+                                        <span className={`ml-auto rounded border border-border px-1.5 font-mono text-[10px] font-bold ${isBlocking ? 'bg-[#0e1317] text-white' : 'bg-bg-secondary'}`}>
                                             {isBlocking ? (head.category === 'secret' ? 'BLOCK · secret' : `BLOCK · ≥ medium`) : 'WARN'}
                                         </span>
                                     )}
@@ -168,8 +168,8 @@ export default function AggregatorPanel() {
                     })}
                 </ul>
                 {decided && (
-                    <div className="rounded-2xl border border-border bg-[#060B19] p-4 text-white" role="status">
-                        <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#EDBB00]">secpipe gate · branch main · block_at_or_above: medium</p>
+                    <div className="rounded-2xl border border-border bg-[#0e1317] p-4 text-white" role="status">
+                        <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#e3b341]">secpipe gate · branch main · block_at_or_above: medium</p>
                         <p className="mt-1 font-display text-4xl tracking-wide">exit 1 · blocked</p>
                         <p className="mt-1 leading-snug text-white/85">
                             {blocking.length} of {groups.length} findings block. In the real run the same rules took 11,223 raw results to 7,516 unique (−33%).

@@ -1,37 +1,43 @@
-import { motion } from 'framer-motion';
-import { experience, milestones } from '../data';
-import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
-import { revealOnView } from '../lib/motion';
+import { experience, education } from '../data';
 import SectionHeading from '../components/ui/SectionHeading';
+import PageHeader from '../components/ui/PageHeader';
 import Timeline from '../components/ui/Timeline';
 import ResumeButton from '../components/ui/ResumeButton';
-import CareerFlight from '../components/three/CareerFlight';
 import CareerTabs from '../components/ui/CareerTabs';
 
 const Experience = () => {
-    const reduced = usePrefersReducedMotion();
     return (
-        <div className="py-6 md:py-10">
-            <motion.div {...revealOnView(reduced)} className="mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-                <div className="max-w-2xl">
-                    <p className="font-mono text-xs uppercase tracking-widest text-accent-warm mb-4">Career mode</p>
-                    <h1 className="text-6xl sm:text-7xl md:text-8xl font-display font-extrabold uppercase tracking-tight leading-none mb-5">Experience</h1>
-                    <p className="text-lg text-text-secondary font-light">
-                        From research at IIT Roorkee to shipping production APIs at Firedesk: every gate is a role. Scroll to fly through them,
-                        or pick one from the list.
-                    </p>
-                </div>
+        <div className="pt-2 md:pt-4">
+            <PageHeader
+                eyebrow="Experience"
+                title="From graph research at IIT Roorkee to production APIs at Firedesk."
+                lede="Three roles, newest first, with what each one shipped. Education is at the bottom."
+                className="!mb-0"
+            >
                 <CareerTabs />
-            </motion.div>
+            </PageHeader>
 
-            <CareerFlight milestones={milestones} />
+            {/* The tab row's rule doubles as the ledger's top rule */}
+            <Timeline items={experience} topRule={false} />
 
-            <section className="pt-16 md:pt-24">
-                <SectionHeading index="02" kicker="The detail" title="Match report" />
-                <Timeline items={experience} />
+            <section className="pt-14 md:pt-16">
+                <SectionHeading kicker="Education" title="Where I studied" />
+                <ul className="border-t border-border">
+                    {education.map((edu) => (
+                        <li key={edu.institution} className="grid gap-2 border-b border-border py-6 md:grid-cols-[13rem_1fr] md:gap-10">
+                            <p className="font-mono text-sm text-muted tnum">{edu.year}</p>
+                            <div>
+                                <h3 className="font-display text-lg font-semibold tracking-tight">{edu.institution}</h3>
+                                <p className="text-muted">
+                                    {edu.degree} · {edu.location}
+                                </p>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
             </section>
 
-            <div className="text-center pt-16">
+            <div className="pt-8">
                 <ResumeButton variant="solid" />
             </div>
         </div>

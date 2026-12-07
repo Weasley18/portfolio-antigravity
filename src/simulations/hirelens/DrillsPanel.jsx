@@ -120,7 +120,7 @@ export default function DrillsPanel() {
                     </div>
                 )}
 
-                <ol className="flex min-h-[176px] list-none flex-col gap-1 rounded-xl border border-border bg-[#060B19] p-4" aria-live="polite" aria-label="Worker log">
+                <ol className="flex min-h-[176px] list-none flex-col gap-1 rounded-xl border border-border bg-[#0e1317] p-4" aria-live="polite" aria-label="Worker log">
                     {shown === 0 && <LogLine>$ waiting for the drill…</LogLine>}
                     {drill.log.slice(0, shown).map((l, i) => (
                         <LogLine key={i} t={l.t} tone={l.tone}>

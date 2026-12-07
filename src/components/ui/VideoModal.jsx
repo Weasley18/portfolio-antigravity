@@ -22,27 +22,26 @@ const VideoModal = ({ link, title, onClose }) => {
         <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#050913]/85 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0a0e11]/85 backdrop-blur-sm p-4"
             onClick={onClose}
             role="dialog"
             aria-modal="true"
             aria-label={title}
         >
             <motion.div
-                initial={{ scale: 0.9, rotateX: 18, opacity: 0 }}
-                animate={{ scale: 1, rotateX: 0, opacity: 1 }}
-                transition={{ type: 'spring', stiffness: 220, damping: 22 }}
-                style={{ transformPerspective: 1200 }}
+                initial={{ scale: 0.97, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
                 className="relative w-full max-w-5xl"
                 onClick={(e) => e.stopPropagation()}
             >
-                <div className="flex items-center justify-between mb-3 text-[#EEF2FB]">
-                    <p className="font-display text-2xl font-bold uppercase tracking-tight">{title}</p>
-                    <button type="button" onClick={onClose} aria-label="Close video" className="p-2 rounded-full hover:bg-white/10" autoFocus>
+                <div className="flex items-center justify-between mb-3 text-[#e9f3fe]">
+                    <p className="font-display text-xl font-semibold tracking-tight">{title}</p>
+                    <button type="button" onClick={onClose} aria-label="Close video" className="p-2 rounded-md hover:bg-white/10" autoFocus>
                         <X size={22} />
                     </button>
                 </div>
-                <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black">
+                <div className="relative aspect-video rounded-lg overflow-hidden border border-white/10 bg-black">
                     <iframe
                         className="absolute inset-0 h-full w-full"
                         src={src}

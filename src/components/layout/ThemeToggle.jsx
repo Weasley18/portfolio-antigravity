@@ -1,38 +1,38 @@
 import { useState, useEffect } from 'react';
 import { Sun, Moon } from 'lucide-react';
-import { motion } from 'framer-motion';
+
+const readTheme = () =>
+    typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 
 const ThemeToggle = () => {
-    const [theme, setTheme] = useState(() => {
-        if (typeof window !== 'undefined') {
-            return localStorage.getItem('theme') || 'dark';
-        }
-        return 'dark';
-    });
+    // index.html sets the attribute before paint, so start from that
+    const [theme, setTheme] = useState(readTheme);
 
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('theme', theme);
     }, [theme]);
 
     const toggleTheme = () => {
-        const newTheme = theme === 'light' ? 'dark' : 'light';
-        setTheme(newTheme);
+        const next = theme === 'light' ? 'dark' : 'light';
+        setTheme(next);
+        try {
+            localStorage.setItem('theme', next);
+        } catch {
+            // storage blocked: the toggle still works for this visit
+        }
     };
+
+    const label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
 
     return (
         <button
+            type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-accent-warmSoft hover:text-accent-warm transition-colors relative overflow-hidden"
-            aria-label="Toggle Theme"
+            className="grid h-9 w-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-ink"
+            aria-label={label}
+            title={label}
         >
-            <motion.div
-                initial={false}
-                animate={{ rotate: theme === 'light' ? 0 : 180 }}
-                transition={{ duration: 0.3 }}
-            >
-                {theme === 'light' ? <Sun size={22} /> : <Moon size={22} />}
-            </motion.div>
+            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
         </button>
     );
 };

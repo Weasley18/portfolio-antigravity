@@ -8,7 +8,7 @@ import { embedUrl } from '../../lib/embedUrl';
 // the name in `video.file` (for example public/videos/hirelens.mp4). The page
 // checks for it and plays it with the browser's own player. Until that file
 // exists, the Google Drive or YouTube link in `video.embed` plays inline via
-// the provider's embeddable player — no redirect off the site.
+// the provider's embeddable player, with no redirect off the site.
 
 const base = import.meta.env.BASE_URL;
 const asset = (name) => (name ? `${base}videos/${name}` : null);
@@ -41,7 +41,7 @@ export default function ProjectVideo({ video, title }) {
 
     return (
         <div className="panel overflow-hidden">
-            <div className="relative aspect-video w-full bg-[#060B19]">
+            <div className="relative aspect-video w-full bg-[#0e1317]">
                 {playing && source === 'site' && (
                     <video
                         className="absolute inset-0 h-full w-full bg-black"
@@ -73,13 +73,12 @@ export default function ProjectVideo({ video, title }) {
                         className="group halftone-accent absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-white"
                     >
                         <span className="relative flex h-14 w-14 md:h-16 md:w-16 items-center justify-center">
-                            <span className="absolute inset-0 rounded-full bg-[#EDBB00]/30 animate-ping" aria-hidden="true" />
-                            <span className="relative flex h-full w-full items-center justify-center rounded-full bg-[#EDBB00] text-[#0A1022] shadow-[0_0_40px_rgba(237,187,0,0.45)] transition-transform duration-300 group-hover:scale-110">
+                            <span className="relative flex h-full w-full items-center justify-center rounded-full bg-[#3178b9] text-white transition-colors duration-150 group-hover:bg-[#2b6aa4]">
                                 <Play size={26} className="translate-x-0.5" fill="currentColor" aria-hidden="true" />
                             </span>
                         </span>
-                        <span className="font-display text-xl md:text-2xl font-bold uppercase tracking-tight">{label}</span>
-                        <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-white/70">
+                        <span className="font-display text-lg md:text-xl font-semibold tracking-tight">{label}</span>
+                        <span className="inline-flex items-center gap-2 font-mono text-xs text-white/70">
                             <Film size={13} aria-hidden="true" /> {source === 'checking' ? 'Loading…' : 'Plays right here'}
                         </span>
                     </button>
