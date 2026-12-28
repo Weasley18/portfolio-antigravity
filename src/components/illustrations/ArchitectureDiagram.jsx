@@ -1,8 +1,8 @@
 import { ChevronDown } from "lucide-react";
 
 const TONE_CLASSES = {
-    warm: "border-accent-warm/50 bg-accent-warmSoft text-accent-warm",
-    cool: "border-accent-cool/50 bg-accent-coolSoft text-accent-cool",
+    warm: "border-accent-warm/50 bg-accent-warmSoft text-ink",
+    cool: "border-accent-cool/50 bg-accent-coolSoft text-ink",
     ink: "border-border bg-bg-elevated text-ink",
 };
 

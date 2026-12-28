@@ -15,7 +15,7 @@ const TerminalWindow = ({ title, lines = [] }) => (
         <div className="flex items-center gap-2 px-4 py-3 border-b border-[#252a2f]">
             <span className="font-mono text-xs text-[#9aa7b4] truncate">{title}</span>
         </div>
-        <pre className="px-4 md:px-5 py-4 overflow-x-auto text-[13px] md:text-sm leading-relaxed font-mono">
+        <pre tabIndex={0} role="region" aria-label={title} className="px-4 md:px-5 py-4 overflow-x-auto text-[13px] md:text-sm leading-relaxed font-mono">
             {lines.map((line, i) => (
                 <div key={i} className={TONE_CLASSES[line.tone] || TONE_CLASSES.plain}>
                     {line.text || " "}

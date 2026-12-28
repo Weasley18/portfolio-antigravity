@@ -14,13 +14,13 @@ const CaseStudyHero = ({ title, tagline, role, timeline, tags = [], links = {}, 
             </Link>
 
             <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-                <div>
+                <div className="min-w-0">
                     <div className="mb-5 flex flex-wrap gap-1.5">
                         {tags.map((tag) => (
                             <StickerTag key={tag}>{tag}</StickerTag>
                         ))}
                     </div>
-                    <h1 className="mb-4 font-display text-4xl font-semibold tracking-tight md:text-6xl">{title}</h1>
+                    <h1 data-morph style={{ viewTransitionName: "project-title" }} className="mb-4 w-fit font-display text-4xl font-semibold tracking-tight md:text-6xl">{title}</h1>
                     <p className="mb-6 max-w-xl text-lg leading-relaxed text-muted md:text-xl">{tagline}</p>
 
                     <dl className="mb-6 grid max-w-md grid-cols-2 gap-6 border-t border-border pt-5">
@@ -62,7 +62,7 @@ const CaseStudyHero = ({ title, tagline, role, timeline, tags = [], links = {}, 
                     )}
                 </div>
 
-                <div className="w-full max-w-xl lg:ml-auto">{illustration}</div>
+                <div className="w-full min-w-0 max-w-xl lg:ml-auto">{illustration}</div>
             </div>
         </header>
     );

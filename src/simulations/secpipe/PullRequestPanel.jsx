@@ -108,7 +108,7 @@ export default function PullRequestPanel() {
                     <p className="mb-2 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#e3b341]">
                         <GitPullRequest size={15} aria-hidden="true" /> {preset === 'main' ? 'main: nothing planted' : 'The diff'}
                     </p>
-                    <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed">
+                    <pre tabIndex={0} role="region" aria-label="The diff" className="max-h-48 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed">
                         {r.picked.length
                             ? r.picked.map((f) => `# flaw #${f.n}\n${f.code.split('\n').map((l) => `+ ${l}`).join('\n')}`).join('\n')
                             : '  (the hardened SecNotes app, as merged)'}

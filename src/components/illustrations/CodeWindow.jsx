@@ -20,7 +20,7 @@ const CodeWindow = ({ filename, language, lines = [] }) => (
                 </span>
             )}
         </div>
-        <pre className="px-4 md:px-5 py-4 overflow-x-auto text-[13px] md:text-sm leading-relaxed font-mono">
+        <pre tabIndex={0} role="region" aria-label={filename} className="px-4 md:px-5 py-4 overflow-x-auto text-[13px] md:text-sm leading-relaxed font-mono">
             {lines.map((line, i) => (
                 <div key={i} className={TONE_CLASSES[line.tone] || TONE_CLASSES.plain}>
                     {line.text || " "}

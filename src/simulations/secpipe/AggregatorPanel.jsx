@@ -93,7 +93,7 @@ export default function AggregatorPanel() {
         <div className="grid gap-6 p-5 @2xl:p-6 @4xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
             <div className="flex min-w-0 flex-col gap-3">
                 <p className="leading-relaxed">
-                    Eighteen scanners produce eighteen reports in eighteen formats. The aggregator turns them into one list and one decision. Step through it with ten raw
+                    Every scanner writes its own report in its own format. The aggregator turns them into one list and one decision. Step through it with ten raw
                     findings shaped like the real ones.
                 </p>
                 <ol className="flex list-none flex-col gap-1.5 p-0">

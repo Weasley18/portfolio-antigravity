@@ -155,7 +155,7 @@ function WireView({ pulses, frames, ttl, joined, reduced }) {
                 SET game:{GAME_ID}:public · TTL {fmtTtl(ttl)} <span className="font-normal text-text-secondary">(refreshed on every move)</span>
             </p>
             <Eyebrow className="mt-3">Frames your browser received · newest first</Eyebrow>
-            <ol className="flex max-h-48 list-none flex-col gap-1 overflow-auto rounded-lg bg-[#0e1317] p-2" aria-live="polite">
+            <ol tabIndex={0} aria-label="Frames your browser received" className="flex max-h-48 list-none flex-col gap-1 overflow-auto rounded-lg bg-[#0e1317] p-2" aria-live="polite">
                 {frames.length === 0 && <li className="font-mono text-[11px] text-white/60">no socket yet</li>}
                 {[...frames].reverse().map((f) => (
                     <li key={f.id} className="font-mono text-[11px] leading-snug text-white">
