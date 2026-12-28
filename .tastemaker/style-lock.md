@@ -92,6 +92,15 @@ Quiet, exact, technical, credible.
 - Reduced motion: `usePrefersReducedMotion` at call sites, `MotionConfig reducedMotion="user"`, and a global CSS guard.
 - Verified by: audit_motion.py 2026-12-01 (only MEDIUM findings, from the hook pattern the scanner can't see).
 
+## Interactive layer (2026-12-28)
+- Direction: the page itself behaves like the systems it describes. It can be queried (terminal, palette), tested (`/fit`), argued with (`/trial`) and broken (architecture).
+- Same palette, type, radii and hairlines. No new colours or fonts. Fonts are self-hosted.
+- Result states: OK for evidence, Warn for partial, Accent for none. Always with a word and an icon, never colour alone.
+- Accent text sits on card or bg, never on surface in light mode (it fails 4.5:1 there).
+- Anything scripted or recorded says so on screen.
+- Entrance motion plays on in-app navigation only. Prerendered pages arrive complete.
+- The penalty game (404 and `/play`) is a small canvas drawing, loaded on click. It is the one place football belongs outside its own case study.
+
 ## Do not
 - No uppercase condensed display type, kit numbers, stripe rules, or football/Avengers metaphors in copy.
 - No 3D tilt on cards, no decorative three.js scenes.

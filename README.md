@@ -1,31 +1,60 @@
-# Portfolio Antigravity
+# harshringsia.me
 
-A personal portfolio website built with React and Vite.
+My portfolio: React and Vite, prerendered to plain HTML, hosted on GitHub Pages.
 
-## Local Development
+The idea behind it is a line from the About page: "I like systems that explain themselves when they fail." So the site can be queried, tested, argued with and broken.
 
-- Install dependencies: `npm install`
-- Start dev server: `npm run dev`
-- Build production bundle: `npm run build`
-- Preview production build: `npm run preview`
-- Run lint checks: `npm run lint`
+| Where | What |
+|---|---|
+| Home | The results log is a working terminal. Type `help`, or press `/`. |
+| `/fit` | Paste a job description and get evidence for and against me. A lookup, in the browser. |
+| `/trial` | A scripted courtroom: two counsel, real exhibits, your vote. |
+| `/work/*` | Case studies with a reading-depth switch, architecture you can break, and simulations. |
+| Anywhere | `Ctrl/Cmd+K` searches pages, projects and skills. |
+| 404 | Take a penalty. |
 
-## CI/CD
+## Run it
 
-The project uses GitHub Actions workflow at `.github/workflows/ci-cd.yml`.
+```sh
+npm install
+npm run dev        # http://localhost:5173, no prerendering
+npm run build      # dist/, prerendered
+npm run preview    # serves dist/ the way GitHub Pages does
+```
 
-- `pull_request` to `main`: runs CI checks (`npm ci`, `npm run lint`, `npm run build`)
-- `push` to `main`: runs CI checks, then deploys to GitHub Pages if checks pass
-- Deployment target is the Vite output directory: `dist`
-- Custom domain is preserved through `public/CNAME`
+## Check it
 
-## Required GitHub Settings
+```sh
+npm run lint
+npm test                # unit tests: fit check, terminal, trial, game, FinSaathi rules
+npm run build && npm run check   # links, #sections, metadata, first-load size
+npm run test:e2e        # browser tests and accessibility scans, against dist/
+```
 
-- In repository settings, set Pages source to `GitHub Actions`
+Set `CHROME_PATH` to use a browser Playwright didn't install.
 
-## Troubleshooting
+## Change it
 
-- If deploy does not start, verify the push was to `main` (deploy is gated to that branch)
-- If CI fails on install, rerun after lockfile sync (`package-lock.json` committed)
-- If Pages deployment fails, check workflow permissions include `pages: write` and `id-token: write`
-- If custom domain is missing, confirm `public/CNAME` exists and contains your domain
+- **A claim about me:** edit `src/data/evidence.js`. The terminal, fit check, trial and skills page all read from it. Every claim needs a source, and the build check fails if that page or section doesn't exist.
+- **A project:** add it to `src/data/projects.js`. For a full page, give it a `slug` and an entry in `src/data/caseStudies.js`. Its page, sitemap entry and palette item follow.
+- **What breaks in a diagram:** `src/data/failures.js`. Only add behaviour the project really has.
+- **Words the fit check understands:** `src/lib/fit/dictionary.js`.
+- **The trial script:** `src/data/trial.js`. Tests check that every factual line cites evidence.
+- **Link-preview images:** run `npm run og` after changing a tagline, and commit `public/og`.
+- **A demo video on the site itself:** put it in `public/videos/` under the name in the case study's `video.file`.
+
+Design rules are in `.tastemaker/style-lock.md`.
+
+## How it ships
+
+`.github/workflows/ci-cd.yml` runs on every pull request, and deploys from `main`.
+
+1. **ci** lints, tests, builds, checks links and size, and runs the browser tests.
+2. **gate** runs [SecPipe](https://github.com/Weasley18/SecPipe) on this repository: Gitleaks over the full history, Semgrep, OSV-Scanner, Checkov and zizmor, then SecPipe's own aggregator and policy.
+3. **build** and **deploy** run on `main` only if both pass. The build writes `deploy.json` from the gate's real output, which is the line in the footer. No file, no line.
+
+If the gate blocks, the previous version stays up. To roll back, revert the commit on `main`.
+
+SecPipe's reusable workflow can't be called directly, because it always builds a container and expects Python files. To support a site like this it would need to skip `build-scan`, `publish` and `deploy-dast` when there is no Dockerfile, skip Bandit when there is no Python, and let `sca.sh` read a `package-lock.json`. Until then, `scripts/ci/secpipe-web.sh` covers those last two with SecPipe's own helpers.
+
+In the repository settings, Pages must use "GitHub Actions" as its source. The custom domain comes from `public/CNAME`.
