@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# build and test output
+.ssr
+out
+reports
+test-results
+playwright-report
+.secpipe*

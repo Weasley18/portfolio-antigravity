@@ -1,56 +1,63 @@
 /** @type {import('tailwindcss').Config} */
 // Tokens live in src/index.css as CSS variables (light + dark), and the
 // contract for which may touch which is in .tastemaker/style-lock.md.
+
+// Lets opacity modifiers such as bg-bg/85 work with the CSS-variable tokens
+const token = (name) => `color-mix(in srgb, var(${name}) calc(<alpha-value> * 100%), transparent)`;
+
 module.exports = {
     content: [
         "./index.html",
         "./src/**/*.{js,ts,jsx,tsx}",
+        // Regular expressions in these files look like Tailwind classes
+        "!./src/lib/fit/**",
+        "!./src/simulations/finsaathi/parseSms.js",
     ],
     darkMode: ['class', '[data-theme="dark"]'],
     theme: {
         extend: {
             fontFamily: {
                 sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
-                display: ['Archivo', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                display: ['"Archivo Variable"', 'Archivo', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
                 mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
             },
             colors: {
                 bg: {
-                    DEFAULT: 'var(--bg)',
-                    primary: 'var(--bg)',
-                    secondary: 'var(--surface)',
-                    elevated: 'var(--card)',
+                    DEFAULT: token('--bg'),
+                    primary: token('--bg'),
+                    secondary: token('--surface'),
+                    elevated: token('--card'),
                 },
-                surface: 'var(--surface)',
-                card: 'var(--card)',
+                surface: token('--surface'),
+                card: token('--card'),
                 ink: {
-                    DEFAULT: 'var(--text)',
-                    muted: 'var(--muted)',
+                    DEFAULT: token('--text'),
+                    muted: token('--muted'),
                 },
                 text: {
-                    primary: 'var(--text)',
-                    secondary: 'var(--muted)',
+                    primary: token('--text'),
+                    secondary: token('--muted'),
                 },
-                muted: 'var(--muted)',
-                primary: 'var(--primary)',
+                muted: token('--muted'),
+                primary: token('--primary'),
                 'on-primary': 'var(--on-primary)',
-                link: 'var(--link)',
+                link: token('--link'),
                 accent: {
-                    DEFAULT: 'var(--accent)',
+                    DEFAULT: token('--accent'),
                     // legacy names used inside the simulations
-                    warm: 'var(--link)',
+                    warm: token('--link'),
                     warmSoft: 'var(--tint)',
-                    cool: 'var(--accent)',
+                    cool: token('--accent'),
                     coolSoft: 'var(--accent-tint)',
                 },
                 tint: 'var(--tint)',
-                ok: 'var(--ok)',
-                warn: 'var(--warn)',
-                sage: 'var(--ok)',
-                gold: 'var(--warn)',
-                garnet: 'var(--primary)',
-                blau: 'var(--primary)',
-                border: 'var(--border)',
+                ok: token('--ok'),
+                warn: token('--warn'),
+                sage: token('--ok'),
+                gold: token('--warn'),
+                garnet: token('--primary'),
+                blau: token('--primary'),
+                border: token('--border'),
             },
             boxShadow: {
                 paper: '0 1px 2px var(--shadow-color)',
