@@ -1,5 +1,5 @@
 import { FileDown } from "lucide-react";
-import { personalInfo } from "../../data";
+import { personalInfo } from "../../data/personalInfo";
 import { buttonClass } from "../../lib/buttonClass";
 
 const ResumeButton = ({ variant = "outline", size = "md", className = "" }) => (

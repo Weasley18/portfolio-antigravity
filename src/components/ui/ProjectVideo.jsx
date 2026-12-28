@@ -1,42 +1,25 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Play, Film } from 'lucide-react';
 import { embedUrl } from '../../lib/embedUrl';
 
 // A project's demo video, played on the page.
 //
 // To host a video on the site itself, drop the file into public/videos/ with
-// the name in `video.file` (for example public/videos/hirelens.mp4). The page
-// checks for it and plays it with the browser's own player. Until that file
-// exists, the Google Drive or YouTube link in `video.embed` plays inline via
-// the provider's embeddable player, with no redirect off the site.
+// the name in `video.file` (for example public/videos/hirelens.mp4). The build
+// notices it (LOCAL_VIDEOS in vite.config.js) and plays it with the browser's
+// own player. Until then, the Google Drive or YouTube link in `video.embed`
+// plays inline via the provider's player, with no redirect off the site.
 
 const base = import.meta.env.BASE_URL;
 const asset = (name) => (name ? `${base}videos/${name}` : null);
 
-
 export default function ProjectVideo({ video, title }) {
-    const fileUrl = asset(video?.file);
-    const embed = embedUrl(video?.embed);
-    const [local, setLocal] = useState(fileUrl ? 'checking' : 'missing');
+    const [broken, setBroken] = useState(false);
     const [playing, setPlaying] = useState(false);
-
-    useEffect(() => {
-        if (!fileUrl) return undefined;
-        const ctrl = new AbortController();
-        fetch(fileUrl, { method: 'HEAD', signal: ctrl.signal })
-            .then((r) => {
-                const type = r.headers.get('content-type') || '';
-                setLocal(r.ok && (type.startsWith('video/') || type === 'application/octet-stream') ? 'ok' : 'missing');
-            })
-            .catch((e) => {
-                if (e.name !== 'AbortError') setLocal('missing');
-            });
-        return () => ctrl.abort();
-    }, [fileUrl]);
-
-    if (!video || (!fileUrl && !embed)) return null;
-    const source = local === 'ok' ? 'site' : local === 'missing' ? (embed ? 'embed' : 'none') : 'checking';
-    if (source === 'none') return null;
+    const fileUrl = video && LOCAL_VIDEOS.includes(video.file) && !broken ? asset(video.file) : null;
+    const embed = embedUrl(video?.embed);
+    if (!fileUrl && !embed) return null;
+    const source = fileUrl ? 'site' : 'embed';
     const label = video.title || `${title} demo`;
 
     return (
@@ -51,7 +34,7 @@ export default function ProjectVideo({ video, title }) {
                         autoPlay
                         playsInline
                         preload="metadata"
-                        onError={() => setLocal('missing')}
+                        onError={() => setBroken(true)}
                     />
                 )}
                 {playing && source === 'embed' && (
@@ -68,8 +51,6 @@ export default function ProjectVideo({ video, title }) {
                     <button
                         type="button"
                         onClick={() => setPlaying(true)}
-                        disabled={source === 'checking'}
-                        aria-label={`Play ${label}`}
                         className="group halftone-accent absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-white"
                     >
                         <span className="relative flex h-14 w-14 md:h-16 md:w-16 items-center justify-center">
@@ -77,9 +58,12 @@ export default function ProjectVideo({ video, title }) {
                                 <Play size={26} className="translate-x-0.5" fill="currentColor" aria-hidden="true" />
                             </span>
                         </span>
-                        <span className="font-display text-lg md:text-xl font-semibold tracking-tight">{label}</span>
+                        <span className="font-display text-lg md:text-xl font-semibold tracking-tight">
+                            <span className="sr-only">Play </span>
+                            {label}
+                        </span>
                         <span className="inline-flex items-center gap-2 font-mono text-xs text-white/70">
-                            <Film size={13} aria-hidden="true" /> {source === 'checking' ? 'Loading…' : 'Plays right here'}
+                            <Film size={13} aria-hidden="true" /> Plays right here
                         </span>
                     </button>
                 )}

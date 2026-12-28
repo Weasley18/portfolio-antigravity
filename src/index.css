@@ -201,3 +201,47 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Reading depth on case studies. index.html sets html[data-depth] before first
+   paint. Only applies with JavaScript on, so nothing is ever unreachable. */
+html.js[data-depth='30s'] [data-min='5min'],
+html.js[data-depth='30s'] [data-min='full'],
+html.js[data-depth='5min'] [data-min='full'] {
+  display: none;
+}
+html:not(.js) .js-only {
+  display: none;
+}
+
+/* Focus moves to the page heading after navigation; it isn't a control */
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+dialog {
+  color: inherit;
+}
+
+@media print {
+  :root,
+  [data-theme='dark'] {
+    --bg: #fff;
+    --surface: #fff;
+    --card: #fff;
+    --text: #000;
+    --muted: #333;
+    --border: #bbb;
+  }
+  header.fixed,
+  footer,
+  dialog {
+    display: none !important;
+  }
+  main {
+    padding-top: 0 !important;
+  }
+  html.js [data-min] {
+    display: revert !important;
+  }
+}

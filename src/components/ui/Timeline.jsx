@@ -14,8 +14,9 @@ const Timeline = ({ items, topRule = true }) => {
             {items.map((item, index) => (
                 <motion.li
                     key={item.company}
+                    id={item.id}
                     {...revealOnView(prefersReducedMotion, { delay: index * 0.04 })}
-                    className="grid gap-3 border-b border-border py-6 md:grid-cols-[13rem_1fr] md:gap-10 md:py-7"
+                    className="grid scroll-mt-24 gap-3 border-b border-border py-6 md:grid-cols-[13rem_1fr] md:gap-10 md:py-7"
                 >
                     <div>
                         <p className="font-mono text-sm text-muted tnum">{item.duration}</p>

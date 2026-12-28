@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail } from 'lucide-react';
-import { personalInfo } from '../../data';
+import { personalInfo } from '../../data/personalInfo';
+import DeployProof from './DeployProof';
 
 const SOCIAL = [
     { href: personalInfo.github, label: 'GitHub', Icon: Github },
@@ -11,7 +12,7 @@ const Footer = () => (
     <footer className="relative z-10 mt-16 border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 md:px-10">
             <p>
-                © {new Date().getFullYear()} Harsh Ringsia · Bengaluru, India
+                © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Harsh Ringsia · Bengaluru, India
             </p>
             <ul className="flex items-center gap-1">
                 {SOCIAL.map(({ href, label, Icon }) => (
@@ -29,6 +30,7 @@ const Footer = () => (
                 ))}
             </ul>
         </div>
+        <DeployProof />
     </footer>
 );
 

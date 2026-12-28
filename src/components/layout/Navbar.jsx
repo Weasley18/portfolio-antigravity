@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import PaletteButton from '../palette/PaletteButton';
 import ResumeButton from '../ui/ResumeButton';
 import Mark from '../ui/Mark';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
@@ -13,12 +14,15 @@ const LINKS = [
     { path: '/skills', label: 'Skills' },
     { path: '/about', label: 'About' },
     { path: '/contact', label: 'Contact' },
+    { path: '/fit', label: 'Fit check' },
 ];
 
 // The phone menu has room to list the career pages separately
 const MOBILE_LINKS = [
     { path: '/', label: 'Home' },
     { path: '/work', label: 'Work' },
+    { path: '/fit', label: 'Do I fit your role?' },
+    { path: '/trial', label: 'Harsh on trial' },
     { path: '/experience', label: 'Experience' },
     { path: '/achievements', label: 'Achievements' },
     { path: '/extracurricular', label: 'Extracurricular' },
@@ -71,6 +75,11 @@ const Navbar = () => {
         >
             <a
                 href="#main"
+                onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('main')?.focus();
+                    document.getElementById('main')?.scrollIntoView();
+                }}
                 className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm"
             >
                 Skip to content
@@ -82,7 +91,7 @@ const Navbar = () => {
                 </Link>
 
                 <div className="flex items-center gap-1 md:gap-2">
-                    <ul className="mr-2 hidden items-center gap-1 lg:flex">
+                    <ul className="mr-2 hidden items-center gap-0.5 lg:flex xl:gap-1">
                         {LINKS.map((link) => {
                             const active = isActive(link.path, link.also);
                             return (
@@ -102,6 +111,7 @@ const Navbar = () => {
                         })}
                     </ul>
                     <ResumeButton variant="outline" size="sm" className="hidden lg:inline-flex" />
+                    <PaletteButton />
                     <ThemeToggle />
                     <button
                         type="button"
@@ -124,7 +134,7 @@ const Navbar = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={reduced ? undefined : { opacity: 0, y: -6 }}
                         transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-                        className="border-t border-border bg-bg lg:hidden"
+                        className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-bg lg:hidden"
                     >
                         <ul className="mx-auto flex max-w-6xl flex-col px-4 py-3 sm:px-6">
                             {MOBILE_LINKS.map((link) => {
