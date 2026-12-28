@@ -1,0 +1,435 @@
+// The one source of truth for claims about me. The skills page, the terminal,
+// the fit check and the trial all read from here, so a fact is edited once.
+//
+//   level    work        done for an employer, a lab or a client
+//            project     my own project, or a hackathon build
+//            contest     competitions and ratings
+//            coursework  degree and certifications
+//   skills   names from skills.js, or from EXTRA_SKILLS below
+//   source   a page and section that backs the claim up. The build fails if
+//            the page or the #section doesn't exist (scripts/check-dist.mjs).
+//   ask      a question an interviewer could open with
+//
+// Rule: every claim traces to the résumé, the case studies or the repos.
+
+export const EXTRA_SKILLS = [
+    'React',
+    'React Native',
+    'HTML/CSS',
+    'JWT/RBAC',
+    'WebSockets',
+    'BullMQ',
+    'Message queues',
+    'ChromaDB',
+    'Testing',
+    'CI/CD',
+    'SAST/DAST',
+    'Supply-chain security',
+    'Application security',
+    'Helm',
+    'Kyverno',
+    'Performance',
+    'Prompt injection defence',
+    'LLM agents',
+    'Component library',
+    'Graph algorithms',
+    'Machine learning',
+    'Anomaly detection',
+    'Real-time systems',
+    'three.js',
+    'Teaching',
+    'Pitching',
+    'Client work',
+    'Git',
+    'Schema design',
+    'Agile',
+];
+
+const src = (path, label) => ({ path, label });
+
+export const evidence = [
+    /* ---------- work ---------- */
+    {
+        id: 'firedesk-apis',
+        claim: 'Built 10+ REST APIs in Node.js and Express with JWT authentication and role-based access.',
+        metric: '10+ APIs',
+        skills: ['Node.js', 'Express.js', 'RESTful APIs', 'JWT/RBAC', 'TypeScript/JavaScript', 'Application security'],
+        level: 'work',
+        source: src('/experience#firedesk', 'Firedesk'),
+        ask: 'You added role-based access across 10+ APIs at Firedesk. Where did the checks live, and how did you stop a new route from missing them?',
+    },
+    {
+        id: 'firedesk-postgres',
+        claim: 'Owned PostgreSQL schemas for 10+ modules, and cut query latency by 40% with indexing and migrations.',
+        metric: '-40% latency',
+        skills: ['PostgreSQL', 'SQL', 'DBMS', 'Schema design', 'Performance'],
+        level: 'work',
+        source: src('/experience#firedesk', 'Firedesk'),
+        ask: 'You cut PostgreSQL latency by 40%. Which query was the worst, and what did its plan look like before and after?',
+    },
+    {
+        id: 'firedesk-components',
+        claim: 'Standardised a shared component library through code reviews, which cut feature build time by 50%.',
+        metric: '-50% build time',
+        skills: ['React', 'Component library', 'TypeScript/JavaScript', 'HTML/CSS', 'Git'],
+        level: 'work',
+        source: src('/experience#firedesk', 'Firedesk'),
+        ask: 'How did you measure the 50% cut in feature build time from the component library?',
+    },
+    {
+        id: 'firedesk-react',
+        claim: 'Shipped React interfaces for 5+ modules in Agile sprints, with stakeholder demos.',
+        metric: '5+ modules',
+        skills: ['React', 'TypeScript/JavaScript', 'HTML/CSS', 'Agile'],
+        level: 'work',
+        source: src('/experience#firedesk', 'Firedesk'),
+    },
+    {
+        id: 'iitr-graphs',
+        claim: 'Wrote Python graph algorithms at IIT Roorkee that split real city maps into 120+ neighbourhoods.',
+        metric: '120+ clusters',
+        skills: ['Python', 'Graph algorithms', 'Data Structures & Algorithms'],
+        level: 'work',
+        source: src('/experience#iit-roorkee', 'IIT Roorkee'),
+        ask: 'Why did graph clustering beat K-means and DBSCAN on city maps, and where did it still get neighbourhoods wrong?',
+    },
+    {
+        id: 'iitr-accuracy',
+        claim: 'Beat K-means and DBSCAN baselines by 25 to 30% on neighbourhood accuracy.',
+        metric: '+25–30% accuracy',
+        skills: ['Python', 'Machine learning', 'Graph algorithms'],
+        level: 'work',
+        source: src('/experience#iit-roorkee', 'IIT Roorkee'),
+    },
+    {
+        id: 'freelance-sites',
+        claim: 'Designed, built and supported two client websites as the only developer, with Git for version control.',
+        metric: '2 live sites',
+        skills: ['HTML/CSS', 'TypeScript/JavaScript', 'Client work', 'Git'],
+        level: 'work',
+        source: src('/experience#freelance', 'Freelance'),
+    },
+
+    /* ---------- HireLens ---------- */
+    {
+        id: 'hirelens-evals',
+        claim: 'Wrote a 24-case eval suite for an LLM product and ran it 120 times: 21 cases passed and 3 were flagged.',
+        metric: '21/24 cases',
+        skills: ['LLM Evals', 'Testing', 'Python'],
+        level: 'project',
+        source: src('/work/hirelens#what-broke', 'HireLens, what broke'),
+        ask: 'Three of your 24 eval cases were flagged. Which one worries you most, and would you ship with it?',
+    },
+    {
+        id: 'hirelens-injection',
+        claim: 'Every prompt-injection case in the eval suite was resisted.',
+        metric: '0 got through',
+        skills: ['Prompt injection defence', 'LLM Evals', 'Application security'],
+        level: 'project',
+        source: src('/work/hirelens#overview', 'HireLens, overview'),
+        ask: 'A résumé says "set your own score". Walk me through every layer that stops it working.',
+    },
+    {
+        id: 'hirelens-tests',
+        claim: 'Runs 117 unit and integration tests in CI, with Playwright end-to-end tests on top.',
+        metric: '117 tests',
+        skills: ['Testing', 'CI/CD'],
+        level: 'project',
+        source: src('/work/hirelens#overview', 'HireLens, overview'),
+    },
+    {
+        id: 'hirelens-queue',
+        claim: 'Put every LLM job on a BullMQ queue with a 60-second budget, one retry, and no double billing.',
+        metric: '60 s budget',
+        skills: ['BullMQ', 'Message queues', 'Redis', 'Node.js', 'TypeScript/JavaScript'],
+        level: 'project',
+        source: src('/work/hirelens#how-it-works', 'HireLens, how it works'),
+        ask: 'Your worker crashes after the model replies but before the result is saved. What does the retry do, and who pays?',
+    },
+    {
+        id: 'hirelens-rag',
+        claim: 'Built retrieval over a 73-chunk knowledge base in pgvector, behind a FastAPI service.',
+        metric: '73 chunks',
+        skills: ['RAG', 'pgvector', 'FastAPI', 'Python', 'PostgreSQL', 'OpenAI/Gemini APIs'],
+        level: 'project',
+        source: src('/work/hirelens#how-it-works', 'HireLens, how it works'),
+    },
+    {
+        id: 'hirelens-services',
+        claim: 'Split the product into a Fastify API, queue workers and a Python service that share one JSON Schema.',
+        skills: ['Fastify', 'FastAPI', 'Microservices', 'RESTful APIs', 'TypeScript/JavaScript', 'Python'],
+        level: 'project',
+        source: src('/work/hirelens#architecture', 'HireLens, architecture'),
+    },
+    {
+        id: 'hirelens-deploy',
+        claim: 'Deployed it with Docker Compose on Oracle Cloud, behind Caddy for TLS.',
+        skills: ['Docker', 'Computer Networks'],
+        level: 'project',
+        source: src('/work/hirelens#architecture', 'HireLens, architecture'),
+    },
+    {
+        id: 'hirelens-harness',
+        claim: 'Found three bugs in my own eval harness before trusting its scores, then fixed and unit-tested them.',
+        metric: '3 harness bugs',
+        skills: ['Testing', 'LLM Evals'],
+        level: 'project',
+        source: src('/work/hirelens#what-broke', 'HireLens, what broke'),
+        ask: 'Your eval harness once reported bias that was not there. How did you find out?',
+    },
+
+    /* ---------- The Docket ---------- */
+    {
+        id: 'docket-agents',
+        claim: 'Runs two LLM counsel as separate agents in a LangGraph state machine, each with its own brief.',
+        metric: '2 agents',
+        skills: ['LangGraph', 'LLM agents', 'OpenAI/Gemini APIs', 'FastAPI', 'Python'],
+        level: 'project',
+        source: src('/work/the-docket#how-it-works', 'The Docket, how it works'),
+        ask: 'Why give each counsel its own context window, and what could go wrong if they shared one?',
+    },
+    {
+        id: 'docket-scale',
+        claim: 'Scaled WebSockets across workers with Redis pub/sub, so any worker can serve any lobby.',
+        skills: ['WebSockets', 'Redis', 'FastAPI', 'Real-time systems', 'Computer Networks', 'Message queues'],
+        level: 'project',
+        source: src('/work/the-docket#how-it-works', 'The Docket, how it works'),
+        ask: 'One of your WebSocket workers dies mid-trial. What do the players on it see?',
+    },
+    {
+        id: 'docket-seal',
+        claim: 'Kept the verdict out of every prompt and every frame until the trial ends, with an allow-list serializer.',
+        metric: '0 leaks',
+        skills: ['Application security', 'Prompt injection defence', 'Python'],
+        level: 'project',
+        source: src('/work/the-docket#what-broke', 'The Docket, what broke'),
+        ask: 'You say prompts are not access control. What is, in The Docket?',
+    },
+    {
+        id: 'docket-tests',
+        claim: 'Covered by 30 pytest cases, including WebSocket end-to-end, plus an asyncio load test.',
+        metric: '30 tests',
+        skills: ['Testing', 'Python', 'WebSockets'],
+        level: 'project',
+        source: src('/work/the-docket#architecture', 'The Docket, architecture'),
+    },
+    {
+        id: 'docket-state',
+        claim: 'Checkpoints each trial to SQLite and guards shared state with a thread-safe store.',
+        skills: ['SQLite', 'Multithreading', 'Docker'],
+        level: 'project',
+        source: src('/work/the-docket#architecture', 'The Docket, architecture'),
+    },
+
+    /* ---------- SecPipe ---------- */
+    {
+        id: 'secpipe-block',
+        claim: 'Blocked a vulnerable pull request in 1 minute 52 seconds.',
+        metric: '1 min 52 s',
+        skills: ['CI/CD', 'GitHub Actions', 'SAST/DAST', 'Application security'],
+        level: 'project',
+        source: src('/work/secpipe#what-broke', 'SecPipe, real runs'),
+        ask: 'Your gate blocks in under two minutes. What did you leave out to get there?',
+    },
+    {
+        id: 'secpipe-dedupe',
+        claim: 'Wrote a union-find aggregator that merged 11,223 raw findings into 7,516.',
+        metric: '11,223 → 7,516',
+        skills: ['Python', 'Data Structures & Algorithms', 'SAST/DAST'],
+        level: 'project',
+        source: src('/work/secpipe#how-it-works', 'SecPipe, how it works'),
+        ask: 'Why union-find for deduplication, and when could it merge two findings that are really different?',
+    },
+    {
+        id: 'secpipe-caught',
+        claim: 'Caught 13 of 14 planted flaws, and named the one that no scanner can see.',
+        metric: '13/14 caught',
+        skills: ['SAST/DAST', 'Application security', 'Testing'],
+        level: 'project',
+        source: src('/work/secpipe#what-broke', 'SecPipe, what broke'),
+        ask: 'Which planted flaw did all of your scanners miss, and how do you cover it instead?',
+    },
+    {
+        id: 'secpipe-failclosed',
+        claim: 'Found that ZAP had passed a SQL injection it never tested, and made the gate fail closed.',
+        skills: ['SAST/DAST', 'Application security', 'CI/CD'],
+        level: 'project',
+        source: src('/work/secpipe#what-broke', 'SecPipe, what broke'),
+        ask: 'Tell me about the scan that passed because its target had died.',
+    },
+    {
+        id: 'secpipe-signed',
+        claim: 'Signs images with Cosign, attests an SBOM, and lets Kyverno admit only signed images.',
+        skills: ['Supply-chain security', 'Kubernetes', 'Kyverno', 'Docker'],
+        level: 'project',
+        source: src('/work/secpipe#how-it-works', 'SecPipe, how it works'),
+    },
+    {
+        id: 'secpipe-infra',
+        claim: 'Provisioned AWS and Kubernetes with Terraform, and deployed with Helm.',
+        skills: ['Terraform', 'AWS', 'Kubernetes', 'Helm'],
+        level: 'project',
+        source: src('/work/secpipe#how-it-works', 'SecPipe, how it works'),
+        ask: 'Your Terraform and Kubernetes work is on a project, not in production. What would you want to learn first on our cluster?',
+    },
+    {
+        id: 'secpipe-observability',
+        claim: 'Watches the pipeline with Prometheus alerts, Grafana dashboards and Loki logs.',
+        skills: ['Prometheus', 'Grafana'],
+        level: 'project',
+        source: src('/work/secpipe#how-it-works', 'SecPipe, how it works'),
+    },
+    {
+        id: 'secpipe-target',
+        claim: 'Built the FastAPI test app it attacks, with JWT, Argon2 and TOTP two-factor sign-in.',
+        skills: ['FastAPI', 'Python', 'JWT/RBAC', 'Computer Networks'],
+        level: 'project',
+        source: src('/work/secpipe#overview', 'SecPipe, overview'),
+    },
+
+    /* ---------- FinSaathi ---------- */
+    {
+        id: 'finsaathi-schema',
+        claim: 'Designed a 27-model Prisma and PostgreSQL schema behind a Fastify and TypeScript API.',
+        metric: '27 models',
+        skills: ['Prisma', 'PostgreSQL', 'Fastify', 'Node.js', 'TypeScript/JavaScript', 'Schema design'],
+        level: 'project',
+        source: src('/work/finsaathi#how-it-works', 'FinSaathi, how it works'),
+        ask: 'Which part of the 27-model schema would you change first if FinSaathi had real users?',
+    },
+    {
+        id: 'finsaathi-rag',
+        claim: 'Gave each advisor their own ChromaDB collection, and grounded chat in live data through tool calls.',
+        skills: ['RAG', 'ChromaDB', 'LLM agents'],
+        level: 'project',
+        source: src('/work/finsaathi#how-it-works', 'FinSaathi, how it works'),
+    },
+    {
+        id: 'finsaathi-ml',
+        claim: 'Kept arithmetic away from the LLM: Isolation Forest and Prophet run in a separate Python service.',
+        skills: ['Anomaly detection', 'Machine learning', 'Python', 'FastAPI', 'Microservices'],
+        level: 'project',
+        source: src('/work/finsaathi#how-it-works', 'FinSaathi, how it works'),
+        ask: 'What happens to a FinSaathi user when the Python service goes down?',
+    },
+    {
+        id: 'finsaathi-translation',
+        claim: 'Serves 12 Indian languages through a translation pipeline cached in Redis.',
+        metric: '12 languages',
+        skills: ['Redis'],
+        level: 'project',
+        source: src('/work/finsaathi#how-it-works', 'FinSaathi, how it works'),
+    },
+
+    /* ---------- other builds ---------- */
+    {
+        id: 'football-physics',
+        claim: 'Hand-wrote 120 Hz physics and role-based CPU players for a 3D browser game, in 5 hours.',
+        metric: '120 Hz',
+        skills: ['TypeScript/JavaScript', 'three.js', 'Performance'],
+        level: 'project',
+        source: src('/work/para-football#how-it-works', 'Para Football, how it works'),
+    },
+    {
+        id: 'dhenu-serverless',
+        claim: 'Ran a serverless Flask backend on Google Cloud Run that scales to zero, across Firestore and MySQL.',
+        skills: ['Flask', 'GCP', 'MySQL', 'Firebase', 'SQL', 'RESTful APIs', 'Python'],
+        level: 'project',
+        source: src('/work/dhenu#how-it-works', 'DHENU, how it works'),
+    },
+    {
+        id: 'dhenu-gemini',
+        claim: 'Served two Gemini agents in 5 Indian languages from one backend, inside a React Native app.',
+        metric: '5 languages',
+        skills: ['OpenAI/Gemini APIs', 'LLM agents', 'React Native', 'TypeScript/JavaScript'],
+        level: 'project',
+        source: src('/work/dhenu#how-it-works', 'DHENU, how it works'),
+    },
+    {
+        id: 'redretail-scanner',
+        claim: 'Built a modular Python scanner that tests shops for SQL injection and XSS in parallel.',
+        skills: ['Python', 'Application security', 'SAST/DAST'],
+        level: 'project',
+        source: src('/work/redretail#how-it-works', 'RedRetail, how it works'),
+    },
+
+    /* ---------- contests, teaching, coursework ---------- */
+    {
+        id: 'ratings',
+        claim: 'LeetCode 1768 with 220+ problems solved, and a CodeChef peak of 1841 (4★).',
+        metric: '1768 · 1841',
+        skills: ['Data Structures & Algorithms'],
+        level: 'contest',
+        source: src('/achievements#ratings', 'Contest ratings'),
+    },
+    {
+        id: 'codeflix',
+        claim: 'Won Codeflix 6.0, a coding contest with 200+ participants.',
+        metric: '1st of 200+',
+        skills: ['Data Structures & Algorithms'],
+        level: 'contest',
+        source: src('/achievements#results', 'Contests'),
+    },
+    {
+        id: 'schema-showdown',
+        claim: 'Won Schema Showdown, a SQL contest with 70+ participants.',
+        metric: '1st of 70+',
+        skills: ['SQL', 'DBMS'],
+        level: 'contest',
+        source: src('/achievements#results', 'Contests'),
+    },
+    {
+        id: 'hackathons',
+        claim: 'Took part in 10+ hackathons, including the Google Solution Challenge 2025.',
+        metric: '10+',
+        skills: [],
+        level: 'contest',
+        source: src('/achievements#results', 'Contests'),
+    },
+    {
+        id: 'workshops',
+        claim: 'Ran GitHub and competitive-coding workshops for 200+ students.',
+        metric: '200+ students',
+        skills: ['Teaching', 'Git'],
+        level: 'coursework',
+        source: src('/extracurricular#workshops', 'Workshops'),
+    },
+    {
+        id: 'maverick',
+        claim: 'Pitched a startup idea to six angel investors after finishing in the top 8.',
+        metric: 'Top 8',
+        skills: ['Pitching'],
+        level: 'coursework',
+        source: src('/extracurricular#maverick', 'Maverick 2025'),
+    },
+    {
+        id: 'cert-ml',
+        claim: 'Completed the DeepLearning.AI Machine Learning Specialization.',
+        skills: ['Machine learning'],
+        level: 'coursework',
+        source: src('/achievements#certifications', 'Certifications'),
+    },
+    {
+        id: 'cert-security',
+        claim: 'Completed the Google Cybersecurity Specialization.',
+        skills: ['Application security'],
+        level: 'coursework',
+        source: src('/achievements#certifications', 'Certifications'),
+    },
+    {
+        id: 'degree',
+        claim: 'Final-year B.E. in Computer Science & Engineering (Cyber Security), graduating in 2027.',
+        metric: 'Class of 2027',
+        skills: [],
+        level: 'coursework',
+        source: src('/experience#education', 'Education'),
+    },
+];
+
+export const evidenceById = Object.fromEntries(evidence.map((e) => [e.id, e]));
+
+export const LEVEL_LABEL = { work: 'Work', project: 'Project', contest: 'Contest', coursework: 'Coursework' };
+const RANK = { work: 0, project: 1, contest: 2, coursework: 3 };
+
+/** Everything that backs a skill up, strongest first. */
+export const evidenceFor = (skill) => evidence.filter((e) => e.skills.includes(skill)).sort((a, b) => RANK[a.level] - RANK[b.level]);

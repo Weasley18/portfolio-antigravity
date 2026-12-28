@@ -1,13 +1,13 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { skills } from '../data';
-import { allSkills } from '../lib/skillUsage';
+import { skills } from '../data/skills';
+import { allSkills, provenSkills, unprovenSkills } from '../lib/skillUsage';
+import useHydrated from '../lib/useHydrated';
 import PageHeader from '../components/ui/PageHeader';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../lib/motion';
 
-const usedCount = allSkills.filter((s) => s.usedIn.length > 0).length;
 
 const Inspector = ({ skill }) => {
     if (!skill) {
@@ -31,14 +31,15 @@ const Inspector = ({ skill }) => {
                     </p>
                     <ul className="space-y-2">
                         {skill.usedIn.map((u) => (
-                            <li key={u.title}>
+                            <li key={u.key}>
                                 <Link
                                     to={u.to}
                                     className="group flex items-center justify-between gap-3 rounded-md border border-border bg-card px-4 py-3 transition-colors hover:border-link/60"
                                 >
                                     <span>
                                         <span className="block text-sm font-medium">{u.title}</span>
-                                        <span className="block font-mono text-xs text-muted">{u.kind === 'project' ? 'Case study' : 'Experience'}</span>
+                                        <span className="block font-mono text-xs text-muted">{u.kind}</span>
+                                        <span className="mt-1.5 block text-sm leading-snug text-muted">{u.claims[0]}</span>
                                     </span>
                                     <ArrowRight size={15} aria-hidden="true" className="shrink-0 text-link transition-transform group-hover:translate-x-0.5" />
                                 </Link>
@@ -48,7 +49,7 @@ const Inspector = ({ skill }) => {
                 </>
             ) : (
                 <p className="text-sm leading-relaxed text-muted">
-                    Part of the everyday toolkit: coursework, contests and the smaller builds on the Work page.
+                    I have studied this, but nothing on this site proves it yet. Ask me about it, and don&apos;t take it as read.
                 </p>
             )}
         </div>
@@ -58,7 +59,9 @@ const Inspector = ({ skill }) => {
 const Skills = () => {
     const reduced = usePrefersReducedMotion();
     const [params, setParams] = useSearchParams();
-    const selected = allSkills.find((s) => s.name === params.get('skill')) || null;
+    const hydrated = useHydrated();
+    // The query string isn't known when the page is prerendered
+    const selected = (hydrated && allSkills.find((s) => s.name === params.get('skill'))) || null;
 
     const choose = (skill) => {
         const next = new URLSearchParams(params);
@@ -72,13 +75,14 @@ const Skills = () => {
             <PageHeader
                 eyebrow="Skills"
                 title="Every skill, traced to where it was used."
-                lede={`${allSkills.length} skills across ${Object.keys(skills).length} areas. ${usedCount} of them appear in a case study or a role, and selecting one shows exactly which.`}
+                lede={`${provenSkills.length} skills link to the project, role or contest that proves them. Another ${unprovenSkills.length} have no proof here yet, so they are listed apart.`}
             />
 
             <div className="grid items-start gap-10 lg:grid-cols-[1fr_20rem] lg:gap-14">
                 <div className="border-t border-border">
                     {Object.keys(skills).map((cat, ci) => {
-                        const list = allSkills.filter((s) => s.category === cat);
+                        const list = provenSkills.filter((s) => s.category === cat);
+                        if (!list.length) return null;
                         return (
                             <motion.section
                                 key={cat}
@@ -90,7 +94,7 @@ const Skills = () => {
                                     <h2 id={`cat-${ci}`} className="font-display text-lg font-semibold tracking-tight">
                                         {cat}
                                     </h2>
-                                    <p className="font-mono text-xs text-muted">{list.length} skills</p>
+                                    <p className="font-mono text-xs text-muted">{list.length} {list.length === 1 ? 'skill' : 'skills'}</p>
                                 </div>
                                 <div>
                                     <ul className="flex flex-wrap gap-2">
@@ -126,6 +130,15 @@ const Skills = () => {
                             </motion.section>
                         );
                     })}
+                    <section aria-labelledby="unproven" className="grid gap-4 border-b border-border py-7 md:grid-cols-[13rem_1fr] md:gap-8">
+                        <div>
+                            <h2 id="unproven" className="font-display text-lg font-semibold tracking-tight">
+                                Studied, not yet shipped
+                            </h2>
+                            <p className="font-mono text-xs text-muted">{unprovenSkills.length} skills</p>
+                        </div>
+                        <p className="leading-relaxed text-muted">{unprovenSkills.map((s) => s.name).join(', ')}.</p>
+                    </section>
                 </div>
 
                 <aside className="sticky top-24 hidden rounded-lg border border-border bg-surface p-6 lg:block" aria-live="polite">
