@@ -21,14 +21,18 @@ const ScrollManager = () => {
     const first = useRef(true);
     const lastPath = useRef(pathname);
 
+    // One listener that asks which page is showing. A listener per page could
+    // record the new page's jump to the top as the old page's position.
+    const current = useRef(key);
     useEffect(() => {
         window.history.scrollRestoration = 'manual';
-        const save = () => positions.set(key, window.scrollY);
+        const save = () => positions.set(current.current, window.scrollY);
         window.addEventListener('scroll', save, { passive: true });
         return () => window.removeEventListener('scroll', save);
-    }, [key]);
+    }, []);
 
     useLayoutEffect(() => {
+        current.current = key;
         const newPage = lastPath.current !== pathname;
         lastPath.current = pathname;
         if (first.current) {
