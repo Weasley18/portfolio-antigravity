@@ -32,6 +32,8 @@ const SIMS = {
     secpipe: lazy(() => import('../simulations/SecPipeSim')),
     parafootball: lazy(() => import('../simulations/ParaFootballSim')),
     finsaathi: lazy(() => import('../simulations/FinSaathiSim')),
+    vaani: lazy(() => import('../simulations/VaaniSim')),
+    unmaad: lazy(() => import('../simulations/UnmaadSim')),
 };
 
 // One suggestion at the end of a case study, picked to follow from it

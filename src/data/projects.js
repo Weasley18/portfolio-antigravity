@@ -1,5 +1,5 @@
 // The grid source of truth. Flagship projects (isFlagship: true) are the
-// featured rows on Home/Work. Any project with a `slug` also has a matching
+// featured rows on Home/Work, in this order. Any project with a `slug` also has a matching
 // entry in caseStudies.js for the full /work/:slug page.
 export const projects = [
     {
@@ -18,6 +18,24 @@ export const projects = [
             "Architected microservices behind a reverse proxy: a Fastify API, BullMQ asynchronous job queues and a FastAPI RAG service.",
             "Made jobs fault-tolerant with timeouts, retries and idempotent pgvector ingestion, validated against a single shared JSON Schema.",
             "Passed 21/24 eval cases over 120 runs, resisted every prompt-injection test, and shipped with 117 unit and integration tests in CI."
+        ]
+    },
+    {
+        slug: "vaani",
+        isFlagship: true,
+        title: "Vaani",
+        subtitle: "Live Speech-to-Text for Mixed Hindi and English",
+        summary: "Live transcripts for people who mix Hindi and English in one sentence, and a recording that survives a dropped connection.",
+        tags: ["Real-Time", "Full-Stack"],
+        date: "December 2026",
+        videoPdfLink: "",
+        githubRepoLink: "https://github.com/Weasley18/vaani",
+        liveLink: "https://vaani.harshringsia.me",
+        description: [
+            "Designed a live speech-to-text app that writes mixed Hindi and English the way it is spoken, in five writing modes and an interface in 13 Indian languages.",
+            "Set out the streaming path: numbered 100 ms audio chunks over WebSockets to a Fastify server, on to Sarvam's speech API, and into PostgreSQL before anything is shown as final.",
+            "Made recordings recoverable: a lost connection is replayed from the last saved position, and anything that could not be saved shows up as a timed gap.",
+            "Measured a 5.7% word error rate on 230 words of mixed speech, with first words after 0.5 seconds. Deployed on my own server, and built with an AI coding assistant."
         ]
     },
     {
@@ -52,6 +70,24 @@ export const projects = [
             "Unified 18 siloed SAST/SCA/IaC/DAST scanners into one DevSecOps CI/CD gate for a FastAPI app (JWT, Argon2, TOTP 2FA).",
             "Wrote a Python aggregator that dedupes via union-find, caches EPSS/CISA KEV data, and gates Cosign and SBOM attestation.",
             "Cut 11,223 raw findings to 7,516 (-33%), caught 13/14 planted OWASP Top 10 flaws like SSRF, and blocked the PR in <2 min."
+        ]
+    },
+    {
+        slug: "unmaad",
+        isFlagship: true,
+        title: "Unmaad Data Analysis",
+        subtitle: "Sponsorship Analytics for a College Festival",
+        summary: "A season of sample festival sponsorship data, turned into dashboards, a copilot that can say no, and a plan for the next season.",
+        tags: ["Data", "Full-Stack"],
+        date: "December 2026",
+        videoPdfLink: "",
+        githubRepoLink: "https://github.com/Weasley18/unmaad-data-analysis",
+        liveLink: null,
+        description: [
+            "Turned a sample season of sponsorship data (180 brands, 369 outreach attempts, 58 deals) into one tested metrics engine that the dashboards, reports and copilot all share.",
+            "Found where the money came from: 48 warm attempts became 24 deals, and 321 cold attempts became none.",
+            "Built reporting that can stand on any past date without seeing the future, and a copilot that declines questions the data cannot answer.",
+            "Checked it with 53 tests and 30 of 30 copilot answers compared against the engine. Payments are simulated, and labelled that way."
         ]
     },
     {

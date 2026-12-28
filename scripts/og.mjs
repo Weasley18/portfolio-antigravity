@@ -6,6 +6,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { chromium } from '@playwright/test';
 import { caseStudies } from '../src/data/caseStudies.js';
+import { projects } from '../src/data/projects.js';
 
 const require = createRequire(import.meta.url);
 const font = async (id) => `url(data:font/woff2;base64,${(await readFile(require.resolve(id))).toString('base64')}) format('woff2')`;
@@ -34,10 +35,12 @@ const card = ({ title, long, body, value, label }) =>
     `<!doctype html><style>${css}</style><header>${mark}Harsh Ringsia</header><h1 class="${long ? 'long' : ''}">${title}</h1>${body ? `<p>${esc(body)}</p>` : ''}<footer><b>${esc(value)}</b><span>${esc(label)}</span><i>harshringsia.me</i></footer>`;
 
 const cards = {
-    default: { title: 'I build the backend behind AI products: queues, evals and <em>security gates</em>.', long: true, value: '4 systems', label: 'written up in full, each with a simulation to run' },
+    default: { title: 'I build the backend behind AI products: queues, evals and <em>security gates</em>.', long: true, value: `${projects.filter((p) => p.isFlagship).length} systems`, label: 'written up in full, each with a simulation to run' },
     ...Object.fromEntries(
         [
             ['hirelens', '21/24', 'eval cases passed, across 120 runs'],
+            ['vaani', '5.7%', 'word errors on mixed Hindi and English, 230 words'],
+            ['unmaad', '24 to 0', 'deals from warm introductions, and from cold outreach'],
             ['the-docket', '0', 'frames carrying the verdict before the vote'],
             ['secpipe', '1 min 52 s', 'to block a bad pull request'],
             ['finsaathi', '27 models', 'behind one login'],

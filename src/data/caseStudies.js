@@ -1,4 +1,4 @@
-// Rich case-study content, rendered at /work/:slug. The first four are the
+// Rich case-study content, rendered at /work/:slug. The first six are the
 // flagship projects; `exploded` drives the layered architecture diagram.
 // Every stat in `results` traces back to a fact already stated in projects.js /
 // the resume. Nothing here is invented.
@@ -126,6 +126,121 @@ export const caseStudies = {
             "A deterministic step before the LLM (here, skill extraction) is cheaper, testable and removes a whole class of hallucination.",
         ],
         annotation: { text: "evals need their own tests" },
+    },
+
+    vaani: {
+        slug: "vaani",
+        title: "Vaani",
+        codename: "Mixed Signals",
+        tagline: "Live speech-to-text for people who mix Hindi and English in one sentence.",
+        villain: "Transcribers that make you pick one language.",
+        role: "Product, architecture and deployment. Built with an AI coding assistant",
+        timeline: "December 2026",
+        stack: ["TypeScript", "React", "Web Audio", "WebSockets", "Node.js", "Fastify", "PostgreSQL", "Drizzle", "Sarvam Saaras v4", "Docker", "Caddy"],
+        tags: ["Real-Time", "Full-Stack"],
+        links: { github: "https://github.com/Weasley18/vaani", demo: "https://vaani.harshringsia.me" },
+
+        hero: {
+            type: "terminal",
+            title: "vaani · one sentence, one dropped connection",
+            lines: [
+                { text: "# mic → 16 kHz → numbered 100 ms chunks", tone: "prompt" },
+                { text: "interim  आज हम backend", tone: "plain" },
+                { text: "network  gone. The browser keeps the audio", tone: "warn" },
+                { text: "network  back. Which chunk comes next?", tone: "plain" },
+                { text: "final    आज हम backend architecture discuss करेंगे।", tone: "pass" },
+                { text: "", tone: "plain" },
+                { text: "✓ saved first, shown second", tone: "pass" },
+            ],
+        },
+
+        problem: "Say \"Aaj hum backend architecture discuss karenge\" to most transcription tools and you get broken English, or every English word spelled out in Devanagari. People here do not switch languages between sentences, they do it inside them. I wanted a live transcript that keeps the mix, and a recording I could trust on a train: if the network drops halfway through a sentence, the sentence should still arrive, and if something really is lost, the page should say so.",
+
+        approach: [
+            {
+                heading: "A chunk number is a position",
+                body: "An AudioWorklet resamples the microphone to 16 kHz and cuts it into chunks of exactly 100 ms, each with a number. Because every chunk is the same length, the number is also the position in the recording, so the browser and the server never have to agree on anything else.",
+            },
+            {
+                heading: "Saved first, shown second",
+                body: "Each finished sentence and the audio position it covers go into PostgreSQL in the same transaction. Only then does the browser show it as final. Grey text is a guess and black text is stored.",
+            },
+            {
+                heading: "One way to recover",
+                body: "Sarvam's speech API cannot resume a dropped stream, so nothing in Vaani pretends it can. Pausing, resuming and recovering are the same step: open a new stream and send whatever is not committed yet.",
+            },
+            {
+                heading: "No sentence twice",
+                body: "A replay could easily repeat text. Chunks are ignored if their number has been seen, each utterance gets one final, and a unique key on session and sequence turns a repeated insert into nothing.",
+            },
+            {
+                heading: "Five ways to write it down",
+                body: "The same speech can be code-mixed, in its original script, romanized, translated to English or verbatim, and the mode can change mid-recording. The interface itself speaks 13 Indian languages, including Urdu from right to left.",
+            },
+            {
+                heading: "A bill with a ceiling",
+                body: "There is no sign-up, so per-person limits are only a courtesy. What protects the bill is a site-wide cap: 30 minutes a day and 150 minutes in 30 days.",
+            },
+        ],
+
+        architecture: {
+            bullets: [
+                "Audio goes up as binary WebSocket frames while text comes down the same connection. Everything that is not live uses REST.",
+                "The server sits between the browser and Sarvam, so the API key never reaches the page and a recording outlives the page's connection.",
+                "One Node process serves the API, the socket and the React app, behind Caddy on a virtual machine in Mumbai.",
+                "Guests are a random 256-bit cookie, and only its hash is stored. The Origin header is checked on every socket and every write.",
+            ],
+        },
+
+        exploded: {
+            caption: "Vaani, taken apart",
+            parts: [
+                { id: "browser", kind: "slab", size: [3, 0.3, 1.8], pos: [-1, 2, 0], explode: [0, 0, 0], stage: 0, tone: "garnet", label: "Browser", note: "AudioWorklet · numbered chunks" },
+                { id: "outbox", kind: "rack", size: [2, 0.3, 1.2], pos: [1, 2, 0], explode: [0, 0, 0], stage: 0, tone: "gold", label: "Outbox", note: "keeps up to 60 s of audio" },
+                { id: "live", kind: "slab", size: [3.4, 0.4, 1.8], pos: [0, 1.4, 0], explode: [0, 0, 0], stage: 1, tone: "blue", label: "Fastify live session", note: "order · replay · limits" },
+                { id: "sarvam", kind: "core", size: [1.6, 0.3, 1.6], pos: [-1, 0.8, 0], explode: [0, 0, 0], stage: 2, tone: "blue", label: "Sarvam Saaras v4", note: "hosted speech API" },
+                { id: "pg", kind: "disks", size: [0.8, 0.6, 0], pos: [1, 0.8, 0], explode: [0, 0, 0], stage: 2, tone: "steel", label: "PostgreSQL", note: "sentence + position, together" },
+            ],
+        },
+
+        simulation: "vaani",
+        simIntro: "Start talking, then cut the line in any of three places and watch where the audio waits. Leave it cut for more than a minute to see Vaani admit what it lost. The second tab shows one sentence written down five ways, in twelve languages.",
+
+        incidents: [
+            {
+                title: "The API and its documentation disagreed",
+                body: "Interim results arrive in bursts, about once a second, that rebuild the sentence word by word, so text shrank and regrew on screen until only the last of each burst was used. The connection also stays open after the session ends, and a mode change is acknowledged in a format the docs do not mention.",
+            },
+            {
+                title: "One error code, three problems",
+                body: "Sarvam closes with code 1003 for a wrong key, an empty balance and rate limiting alike. Only the last is worth retrying. The error event sent just before the close tells them apart, so Vaani reads that instead.",
+            },
+        ],
+
+        runTable: {
+            title: "Benchmark, 8 December 2026, 29 clips",
+            rows: [
+                ["Mixed Hindi and English", "230 words · 5.7% word errors · first words after 508 ms"],
+                ["Mixed, with background noise", "230 words · 6.1% word errors · first words after 588 ms"],
+                ["English only", "124 words · 5.7% word errors · first words after 500 ms"],
+                ["Hindi only", "81 words · 6.2% word errors · first words after 593 ms"],
+                ["How far to trust it", "Small samples. One more mistake in the mixed set adds 0.4 points"],
+                ["Automated tests", "124 in CI, against a fake speech server. None of them call Sarvam"],
+            ],
+        },
+
+        results: [
+            { value: "5.7%", label: "word errors on mixed Hindi and English, over 230 words" },
+            { value: "0.5 s", label: "from speaking to the first words on screen" },
+            { value: "60 s", label: "offline without losing a word, at most" },
+        ],
+
+        lessons: [
+            "Decide what counts as saved before anything else. Once \"committed\" had one meaning, recovery stopped being a special case.",
+            "Say what was lost. A gap with an exact time is more useful than a transcript that looks complete.",
+            "An AI assistant wrote most of this code from my brief. The brief, the decisions and knowing how it fails are my part, and the README says which is which.",
+        ],
+        annotation: { text: "lost speech is never hidden" },
     },
 
     "the-docket": {
@@ -407,6 +522,116 @@ export const caseStudies = {
 
         lessons: ["Lock the fun core loop first, then build everything else around it."],
         annotation: { text: "lock the fun core loop first" },
+    },
+
+    unmaad: {
+        slug: "unmaad",
+        title: "Unmaad Data Analysis",
+        codename: "Warm Leads",
+        tagline: "A season of festival sponsorship data, turned into next season's plan.",
+        villain: "Two reports that disagree about the same number.",
+        role: "Solo: data, metrics and reporting",
+        timeline: "December 2026",
+        stack: ["TypeScript", "Next.js", "React", "Recharts", "TanStack Table", "PostgreSQL (Supabase)", "SQLite", "Google Gemini", "Python", "Vitest", "Playwright"],
+        tags: ["Data", "Full-Stack"],
+        links: { github: "https://github.com/Weasley18/unmaad-data-analysis", demo: null },
+
+        hero: {
+            type: "terminal",
+            title: "copilot · as of 20 March 2025, sample data",
+            lines: [
+                { text: "> Why are we behind on partnerships?", tone: "prompt" },
+                { text: "19 of 28 confirmed, 23 days left", tone: "plain" },
+                { text: "needs 2.7 deals a week", tone: "warn" },
+                { text: "19 deals stalled, worth ₹9,10,000", tone: "warn" },
+                { text: "", tone: "plain" },
+                { text: "> Which sponsors will renew next year?", tone: "prompt" },
+                { text: "✓ The data cannot support that conclusion.", tone: "pass" },
+            ],
+        },
+
+        problem: "Unmaad is the cultural festival of IIM Bangalore. The project starts from one sample season of sponsorship records: 180 brands, 369 outreach attempts and 58 deals. The brands' outcomes are fictional, and the workbook had no payment data, so payments are simulated and labelled as such everywhere. The questions are real ones for a sponsorship team, though. Are we behind, why, and where should next season's effort go? And whatever the answer is, every chart and report has to give the same one.",
+
+        approach: [
+            {
+                heading: "One engine for every number",
+                body: "The dashboards, the copilot, the reports, the tests and the evals all call the same metrics engine. There is no second place where a number could be calculated differently, so no two reports can disagree.",
+            },
+            {
+                heading: "Stand on any date",
+                body: "Every view has an as-of date, and nothing recorded after it is allowed in. Deal stages, targets and qualification are kept as history, and the engine picks the version that was true on that day.",
+            },
+            {
+                heading: "Clean at the door",
+                body: "The importer joins on stable IDs and drops exact duplicates. If the same ID arrives with two different meanings it stops, because guessing there would corrupt everything after it.",
+            },
+            {
+                heading: "A copilot that can say no",
+                body: "Questions in plain language are answered from the engine, with the evidence and sample size attached, and a check flags any figure that did not come from it. If the data cannot answer, it says so and names what is missing.",
+            },
+            {
+                heading: "A plan you can argue with",
+                body: "The 2027 plan is arithmetic, not a slide: observed win rates multiplied by assumptions that are named as assumptions. The base case is ₹24.8 lakh collected and the stretch case ₹51.6 lakh, against a simulated ₹16.8 lakh in 2025.",
+            },
+        ],
+
+        architecture: {
+            bullets: [
+                "A Python importer turns the workbook into typed records with stable IDs and a history for each deal.",
+                "Changes made in the app are appended as events, never written over the source.",
+                "The copilot can use Gemini for free-form questions. Without a key it falls back to a local engine that covers the main metrics.",
+                "It runs on SQLite locally and Supabase Postgres when hosted.",
+            ],
+        },
+
+        exploded: {
+            caption: "Unmaad Data Analysis, taken apart",
+            parts: [
+                { id: "views", kind: "slab", size: [3, 0.3, 1.8], pos: [-1, 2, 0], explode: [0, 0, 0], stage: 0, tone: "garnet", label: "Dashboards and reports", note: "Next.js · Recharts" },
+                { id: "copilot", kind: "slab", size: [3, 0.3, 1.8], pos: [1, 2, 0], explode: [0, 0, 0], stage: 0, tone: "garnet", label: "Copilot", note: "Gemini, or a local engine" },
+                { id: "metrics", kind: "core", size: [3.4, 0.4, 1.8], pos: [0, 1.4, 0], explode: [0, 0, 0], stage: 1, tone: "blue", label: "Metrics engine", note: "every number, as of any date" },
+                { id: "importer", kind: "rack", size: [2, 0.3, 1.4], pos: [-1, 0.8, 0], explode: [0, 0, 0], stage: 2, tone: "gold", label: "Importer", note: "Python · stable IDs" },
+                { id: "store", kind: "disks", size: [0.8, 0.6, 0], pos: [1, 0.8, 0], explode: [0, 0, 0], stage: 2, tone: "steel", label: "Event store", note: "SQLite or Supabase" },
+            ],
+        },
+
+        simulation: "unmaad",
+        simIntro: "Drag through the sample season one day at a time and see only what was known that day. Ask the copilot something it can answer, then something it can't. Then change next season's assumptions and see what they are worth.",
+
+        incidents: [
+            {
+                title: "The deal that un-happened",
+                body: "One cold deal was confirmed on 25 February and withdrawn on 20 March. A report that only keeps the latest state would never show it, and a report run in early March would have counted it. Keeping the history is the only way both dates come out right.",
+            },
+            {
+                title: "The numbers I left out",
+                body: "Scoring leads with machine learning was an obvious thing to add. With 58 deals there is nothing to train on, so I left it out, along with spend attribution the data could not support.",
+            },
+        ],
+
+        runTable: {
+            title: "The sample season, as of 11 April 2025",
+            rows: [
+                ["Warm introductions", "48 attempts, 24 deals confirmed, worth ₹22.4 lakh"],
+                ["Cold outreach", "321 attempts, 0 deals, 26 still open and stalled"],
+                ["Left on the table", "18 qualified brands with no deal opened"],
+                ["Copilot checks", "30 of 30 answers match the engine, on the local engine, including 5 it should decline"],
+                ["Tests", "53 of 53 passing"],
+            ],
+        },
+
+        results: [
+            { value: "24 / 0", label: "deals from 48 warm attempts, and from 321 cold ones" },
+            { value: "30/30", label: "copilot answers that match the metrics engine" },
+            { value: "₹24.8L", label: "base plan for 2027, with its assumptions named" },
+        ],
+
+        lessons: [
+            "One definition per number, in one place. Most arguments about data are two definitions meeting.",
+            "\"I can't tell from this\" is a useful answer. It also tells the team what to start recording.",
+            "Label what is simulated next to the number, not in a footnote.",
+        ],
+        annotation: { text: "one engine, so no two reports disagree" },
     },
 
     finsaathi: {

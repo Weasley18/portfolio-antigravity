@@ -61,7 +61,7 @@ const Contact = () => {
                 <h2 id="start-here" className="mb-4 font-mono text-sm text-muted">
                     Not ready to write? Start with a case study
                 </h2>
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {projects
                         .filter((p) => p.isFlagship)
                         .map((p) => (

@@ -26,7 +26,7 @@ npm run preview    # serves dist/ the way GitHub Pages does
 
 ```sh
 npm run lint
-npm test                # unit tests: fit check, terminal, trial, game, FinSaathi rules
+npm test                # unit tests: fit check, terminal, trial, game, and the rules behind the simulations
 npm run build && npm run check   # links, #sections, metadata, first-load size
 npm run test:e2e        # browser tests and accessibility scans, against dist/
 ```
@@ -37,6 +37,8 @@ Set `CHROME_PATH` to use a browser Playwright didn't install.
 
 - **A claim about me:** edit `src/data/evidence.js`. The terminal, fit check, trial and skills page all read from it. Every claim needs a source, and the build check fails if that page or section doesn't exist.
 - **A project:** add it to `src/data/projects.js`. For a full page, give it a `slug` and an entry in `src/data/caseStudies.js`. Its page, sitemap entry and palette item follow.
+- **The Unmaad simulation:** `src/simulations/unmaad/season.js` was recorded by running that repo's metrics engine for every day of its sample season. If the engine changes, record it again. The tests compare it with the checkpoints in that repo's README.
+- **The Vaani simulation:** `src/simulations/vaani/line.js` models the recovery rules in that repo's design notes. If the rules change there, change them here.
 - **What breaks in a diagram:** `src/data/failures.js`. Only add behaviour the project really has.
 - **Words the fit check understands:** `src/lib/fit/dictionary.js`.
 - **The trial script:** `src/data/trial.js`. Tests check that every factual line cites evidence.

@@ -57,6 +57,60 @@ export const failures = {
         ],
     },
 
+    vaani: {
+        browser: [
+            {
+                id: 'browser-offline',
+                state: 'Your network drops',
+                steps: [
+                    { at: 'browser', text: 'The connection goes halfway through a sentence.', tone: 'bad' },
+                    { at: 'outbox', text: 'The microphone keeps going, and the audio waits here.', tone: 'warn' },
+                    { at: 'live', text: 'The server keeps the stream open for 45 seconds.' },
+                    { at: 'browser', text: 'It reconnects and asks which chunk comes next.' },
+                    { at: 'live', text: 'The waiting audio arrives, and the same sentence carries on.', tone: 'good' },
+                ],
+                outcome: { tone: 'good', title: 'Nothing is lost', body: 'You see a pause on screen, then the words you said during it.' },
+            },
+            {
+                id: 'browser-long',
+                state: 'It stays down for over a minute',
+                steps: [
+                    { at: 'outbox', text: 'The outbox is full at 60 seconds.', tone: 'bad' },
+                    { at: 'outbox', text: 'The oldest audio is dropped to make room.', tone: 'bad' },
+                    { at: 'live', text: 'After reconnecting, the server sees that some chunk numbers never came.', tone: 'warn' },
+                    { at: 'pg', text: 'The gap is stored with its exact times.' },
+                ],
+                outcome: { tone: 'warn', title: 'Some speech is gone, and it says so', body: 'The transcript shows a gap from one time to another, so you know what to say again.' },
+            },
+        ],
+        sarvam: [
+            {
+                id: 'sarvam-silent',
+                state: 'The speech API goes silent',
+                steps: [
+                    { at: 'sarvam', text: 'The connection dies without being closed.', tone: 'bad' },
+                    { at: 'live', text: 'Pings go unanswered. Within about 15 seconds it is treated as dead.', tone: 'warn' },
+                    { at: 'live', text: 'It opens a new stream and replays from the last saved position.' },
+                    { at: 'sarvam', text: 'The unfinished sentence is transcribed again.', tone: 'good' },
+                ],
+                outcome: { tone: 'good', title: 'It starts from the last saved sentence', body: 'Sentences that were already stored are not sent again, so none of them repeat.' },
+            },
+        ],
+        live: [
+            {
+                id: 'server-restart',
+                state: 'The server restarts',
+                steps: [
+                    { at: 'live', text: 'Everything it held in memory is gone.', tone: 'bad' },
+                    { at: 'pg', text: 'The sentences and the audio position are still here.' },
+                    { at: 'browser', text: 'It reconnects and sends everything after that position.', tone: 'warn' },
+                    { at: 'live', text: 'The recording continues.', tone: 'good' },
+                ],
+                outcome: { tone: 'good', title: 'The recording survives', body: 'The sentence and its position are saved together, so they can never disagree.' },
+            },
+        ],
+    },
+
     'the-docket': {
         ws: [
             {
@@ -107,6 +161,43 @@ export const failures = {
                     { at: 'infra', text: 'Kyverno looks for a Cosign signature and finds none.', tone: 'warn' },
                 ],
                 outcome: { tone: 'good', title: 'Refused', body: 'Only signed images are admitted, so there is no way round the gate.' },
+            },
+        ],
+    },
+
+    unmaad: {
+        copilot: [
+            {
+                id: 'unanswerable',
+                state: 'Someone asks what the data cannot say',
+                steps: [
+                    { at: 'copilot', text: '"Which of these sponsors will renew next year?"' },
+                    { at: 'metrics', text: 'There is no renewal history to calculate from.', tone: 'bad' },
+                    { at: 'copilot', text: '"The data cannot support that conclusion."', tone: 'good' },
+                ],
+                outcome: { tone: 'good', title: 'It declines', body: 'It also names the missing data, so the team knows what to record next time.' },
+            },
+            {
+                id: 'no-gemini',
+                state: 'There is no Gemini key',
+                steps: [
+                    { at: 'copilot', text: 'No model is available for free-form questions.', tone: 'bad' },
+                    { at: 'copilot', text: 'A local engine matches the question to a known metric.', tone: 'warn' },
+                    { at: 'metrics', text: 'The number comes from the same place as always.', tone: 'good' },
+                ],
+                outcome: { tone: 'warn', title: 'Narrower, but still right', body: 'It covers fewer questions. All 30 checked answers came from this local engine.' },
+            },
+        ],
+        importer: [
+            {
+                id: 'id-conflict',
+                state: 'One ID, two meanings',
+                steps: [
+                    { at: 'importer', text: 'The same ID arrives twice with different details.', tone: 'bad' },
+                    { at: 'importer', text: 'An exact copy would be dropped. This one is not a copy.', tone: 'warn' },
+                    { at: 'importer', text: 'The import stops.', tone: 'bad' },
+                ],
+                outcome: { tone: 'good', title: 'Nothing is guessed', body: 'A person has to decide which row is right before anything is imported.' },
             },
         ],
     },

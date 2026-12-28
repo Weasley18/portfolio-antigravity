@@ -2,6 +2,7 @@ import { caseStudies } from '../data/caseStudies';
 import { projects } from '../data/projects';
 import { personalInfo } from '../data/personalInfo';
 import { education } from '../data/education';
+import { flagshipWords } from './simulations';
 
 export const SITE = 'https://harshringsia.me';
 const NAME = 'Harsh Ringsia';
@@ -12,7 +13,7 @@ const PAGES = {
         description:
             'Harsh Ringsia, software engineer in Bengaluru. Backend systems, LLM tooling and security pipelines, with case studies you can run, question and break.',
     },
-    '/work': { title: `Work · ${NAME}`, description: `${projects.length} projects, four of them written up in full, each with a simulation you can run.` },
+    '/work': { title: `Work · ${NAME}`, description: `${projects.length} projects, ${flagshipWords} of them written up in full, each with a simulation you can run.` },
     '/experience': { title: `Experience · ${NAME}`, description: 'Firedesk, IIT Roorkee and freelance work, with what each role shipped.' },
     '/achievements': { title: `Achievements · ${NAME}`, description: 'Two first places, LeetCode 1768, CodeChef 1841 (4★), 10+ hackathons and certifications.' },
     '/extracurricular': { title: `Extracurricular · ${NAME}`, description: 'A startup pitch to six angel investors, workshops for 200+ students, and organising roles at MUNSoc.' },
@@ -29,6 +30,8 @@ const STUDY_TITLES = {
     hirelens: `HireLens: an LLM résumé assessor that shows its working · ${NAME}`,
     'the-docket': `The Docket: two AI lawyers, one human jury · ${NAME}`,
     secpipe: `SecPipe: one security gate for every pull request · ${NAME}`,
+    vaani: `Vaani: live speech-to-text for mixed Hindi and English · ${NAME}`,
+    unmaad: `Unmaad: a festival's sponsor data, turned into a plan · ${NAME}`,
     finsaathi: `FinSaathi: one backend, three AI systems · ${NAME}`,
 };
 

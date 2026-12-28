@@ -25,7 +25,7 @@ describe('evidence', () => {
         const lost = [];
         allSkills.forEach((s) => {
             const keys = s.usedIn.map((u) => u.key).join(' ');
-            before[s.name].forEach((old) => {
+            (before[s.name] ?? []).forEach((old) => {
                 const key = old.includes('Firedesk') ? 'firedesk' : old.includes('Roorkee') ? 'iit-roorkee' : old.includes('Independent') ? 'freelance' : old;
                 if (!keys.includes(key)) lost.push(`${s.name}: ${key}`);
             });

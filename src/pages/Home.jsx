@@ -10,7 +10,7 @@ import SectionHeading from '../components/ui/SectionHeading';
 import StickerTag from '../components/ui/StickerTag';
 import HeroTerminal from '../components/terminal/HeroTerminal';
 import MorphLink from '../components/ui/MorphLink';
-import { simulationSummary } from '../lib/simulations';
+import { capital, flagshipWords, simulationSummary } from '../lib/simulations';
 import { charge } from '../data/trial';
 
 const flagshipProjects = projects.filter((p) => p.isFlagship);
@@ -70,7 +70,7 @@ const Home = () => {
                 <SectionHeading
                     index="01"
                     kicker="Selected work"
-                    title="Four systems, written up in full"
+                    title={`${capital(flagshipWords)} systems, written up in full`}
                     aside={`Problem, architecture and the numbers. ${simulationSummary}`}
                 />
                 <ol className="border-t border-border">

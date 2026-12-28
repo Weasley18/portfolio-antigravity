@@ -51,6 +51,12 @@ const CommandPalette = ({ onClose }) => {
     return (
         <dialog
             ref={dialog}
+            // Escape closes through React, so a quick Ctrl+K afterwards can't arrive
+            // while the state still says open
+            onCancel={(e) => {
+                e.preventDefault();
+                onClose();
+            }}
             onClose={onClose}
             onClick={(e) => e.target === dialog.current && dialog.current.close()}
             aria-label="Search this site"

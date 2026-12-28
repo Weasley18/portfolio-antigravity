@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Github, ArrowRight, PlayCircle } from 'lucide-react';
 import { projects, caseStudies } from '../data';
-import { simulationSummary } from '../lib/simulations';
+import { capital, flagshipWords, simulationSummary } from '../lib/simulations';
 import MorphLink from '../components/ui/MorphLink';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../lib/motion';
@@ -109,7 +109,7 @@ const Work = () => {
         <div className="pt-2 md:pt-4">
             <PageHeader
                 eyebrow="Work"
-                title={`${projects.length} projects. Four of them written up in full.`}
+                title={`${projects.length} projects. ${capital(flagshipWords)} of them written up in full.`}
                 lede={`The case studies cover the problem, the architecture and the numbers. ${simulationSummary} The rest are earlier builds and hackathon projects.`}
             />
 
