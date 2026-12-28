@@ -1,0 +1,19 @@
+import { expect, test } from '@playwright/test';
+
+test('terminal chips run commands without opening the keyboard', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'touch only');
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('button', { name: 'why 21/24' }).tap();
+    await expect(page.getByRole('log')).toContainText('flagged');
+    await expect(page.getByRole('textbox', { name: /Terminal/ })).not.toBeFocused();
+});
+
+test('the menu lists the new pages', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'touch only');
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('button', { name: 'Open menu' }).tap();
+    await page.getByRole('link', { name: 'Harsh on trial' }).tap();
+    await expect(page).toHaveURL('/trial');
+});
