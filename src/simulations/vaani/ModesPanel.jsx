@@ -22,7 +22,7 @@ export default function ModesPanel() {
             <Eyebrow>Someone says this in</Eyebrow>
             <div role="group" aria-label="Language" className="mb-6 flex flex-wrap gap-2">
                 {specimens.map((x) => (
-                    <button key={x.id} type="button" aria-pressed={x.id === lang} onClick={() => setLang(x.id)} className={`min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors ${x.id === lang ? 'border-transparent bg-[#0e1317] text-white' : 'border-border bg-bg-elevated hover:border-link'}`}>
+                    <button key={x.id} type="button" aria-pressed={x.id === lang} onClick={() => setLang(x.id)} className={`min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors ${x.id === lang ? 'border-transparent bg-ink text-bg' : 'border-border bg-bg-elevated hover:border-link'}`}>
                         {x.name}
                     </button>
                 ))}

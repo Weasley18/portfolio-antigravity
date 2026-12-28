@@ -6,11 +6,11 @@ const CAREER_PAGES = [
     { to: '/extracurricular', label: 'Extracurricular' },
 ];
 
-/** Underlined tab row shared by the three career pages. */
+/** The row of keys shared by the three career pages. */
 const CareerTabs = ({ className = '' }) => {
     const { pathname } = useLocation();
     return (
-        <nav aria-label="Career pages" className={`-mx-1 flex max-w-full gap-1 overflow-x-auto border-b border-border ${className}`}>
+        <nav aria-label="Career pages" className={`-m-1 flex max-w-full gap-2 overflow-x-auto p-1 ${className}`}>
             {CAREER_PAGES.map((p) => {
                 const on = pathname.startsWith(p.to);
                 return (
@@ -18,9 +18,7 @@ const CareerTabs = ({ className = '' }) => {
                         key={p.to}
                         to={p.to}
                         aria-current={on ? 'page' : undefined}
-                        className={`relative -mb-px shrink-0 border-b-2 px-3 py-2.5 text-[15px] transition-colors ${
-                            on ? 'border-accent text-ink' : 'border-transparent text-muted hover:text-ink'
-                        }`}
+                        className={`cap ${on ? 'cap-solid down' : ''} inline-flex h-10 shrink-0 items-center px-4 font-bold`}
                     >
                         {p.label}
                     </Link>

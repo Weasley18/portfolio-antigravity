@@ -9,7 +9,7 @@ const DBSchemaDiagram = ({ tables = [] }) => (
         {tables.map((table) => (
             <div
                 key={table.name}
-                className="w-40 md:w-44 rounded-lg border border-border bg-bg-elevated shadow-paper overflow-hidden shrink-0"
+                className="w-40 md:w-44 rounded-lg border border-border bg-bg-elevated  overflow-hidden shrink-0"
             >
                 <div className="bg-accent-coolSoft text-accent-cool font-mono text-xs font-semibold px-3 py-2 border-b border-border">
                     {table.name}

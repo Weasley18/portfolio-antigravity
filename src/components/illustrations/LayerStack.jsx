@@ -4,11 +4,12 @@ import { Check, RotateCcw, TriangleAlert, Zap } from 'lucide-react';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import { EASE_OUT } from '../../lib/motion';
 
+// Key colours by role. Parts that can't be broken are flat plates, not keys.
 const TONE = {
-    blue: 'border-l-primary',
-    garnet: 'border-l-accent',
-    gold: 'border-l-warn',
-    steel: 'border-l-muted',
+    garnet: { '--c': '#ff9a7d', '--cs': '#b84f30' },
+    blue: { '--c': '#8cc5ff', '--cs': '#2b6cae' },
+    gold: { '--c': '#ffd766', '--cs': '#b07f00' },
+    steel: { '--c': '#e4e8ed', '--cs': '#8f99a6' },
 };
 const STEP_TEXT = { bad: 'text-accent', warn: 'text-warn', good: 'text-ok' };
 const STEP_MS = 950;
@@ -57,8 +58,8 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
     const done = mode && step >= mode.steps.length;
 
     return (
-        <figure className="rounded-lg border border-border bg-surface p-4 md:p-6">
-            <ol className="flex flex-col gap-2">
+        <figure className="rounded-2xl bg-case p-4 text-case-ink md:p-6">
+            <ol className="case flex flex-col gap-3">
                 {stages.map((stage, i) => {
                     const row = parts.filter((p) => p.stage === stage).sort((a, b) => a.pos[0] - b.pos[0]);
                     return (
@@ -74,26 +75,27 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                             {row.map((part) => {
                                 const can = Boolean(failures[part.id]);
                                 const live = now?.at === part.id;
-                                const ring = live ? (now.tone === 'bad' ? 'border-accent bg-accent-tint' : 'border-link bg-tint') : 'border-border bg-card';
-                                const cls = `rounded-md border border-l-[3px] px-3 py-2.5 text-left transition-colors md:px-4 ${ring} ${TONE[part.tone] || TONE.steel}`;
+                                const ring = live ? (now.tone === 'bad' ? 'outline outline-[3px] outline-offset-2 outline-[#ff7452]' : 'outline outline-[3px] outline-offset-2 outline-white') : '';
+                                const cls = `h-full w-full rounded-xl px-3 py-3 text-left md:px-4 ${ring}`;
+                                const style = TONE[part.tone] || TONE.steel;
                                 const body = (
                                     <>
                                         <span className="flex items-start justify-between gap-2">
-                                            <span className="text-sm font-medium leading-tight md:text-[15px]">
+                                            <span className="font-extrabold leading-tight md:text-lg md:leading-tight">
                                                 {can && <span className="sr-only">Break </span>}
                                                 {part.label}
                                             </span>
-                                            {can && <Zap size={14} aria-hidden="true" className={`js-only mt-0.5 shrink-0 ${picked === part.id ? 'text-accent' : 'text-muted'}`} />}
+                                            {can && <Zap size={17} strokeWidth={2.4} aria-hidden="true" className={`js-only mt-0.5 shrink-0`} />}
                                         </span>
-                                        {part.note && <span className="mt-0.5 block font-mono text-xs leading-snug text-muted">{part.note}</span>}
+                                        {part.note && <span className="mt-1 block text-[15px] leading-snug">{part.note}</span>}
                                     </>
                                 );
                                 return can ? (
-                                    <button key={part.id} type="button" onClick={() => pick(part.id)} aria-pressed={picked === part.id} className={`${cls} hover:border-link`}>
+                                    <button key={part.id} type="button" onClick={() => pick(part.id)} aria-pressed={picked === part.id} style={style} className={`cap cap-key ${picked === part.id ? 'down' : ''} ${cls}`}>
                                         {body}
                                     </button>
                                 ) : (
-                                    <div key={part.id} className={cls}>
+                                    <div key={part.id} style={style} className={`flat-key ${cls}`}>
                                         {body}
                                     </div>
                                 );
@@ -104,52 +106,52 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
             </ol>
 
             {breakable && (
-                <div ref={panel} className="js-only mt-4 border-t border-border pt-4" aria-live="polite">
+                <div ref={panel} className="js-only mt-5" aria-live="polite">
                     {!picked && (
-                        <p className="flex items-center gap-2 text-sm text-muted">
-                            <Zap size={14} aria-hidden="true" className="shrink-0" /> Pick a part with this mark to break it, and see what the system does.
+                        <p className="flex items-center gap-2 text-case-muted">
+                            <Zap size={14} aria-hidden="true" className="shrink-0" /> Press a key with this mark to break that part, and see what the system does.
                         </p>
                     )}
                     {picked && (
                         <>
-                            <div className="mb-3 flex flex-wrap gap-2">
+                            <div className="case mb-4 flex flex-wrap gap-2.5">
                                 {failures[picked].map((f) => (
                                     <button
                                         key={f.id}
                                         type="button"
                                         aria-pressed={mode?.id === f.id}
                                         onClick={() => start(f)}
-                                        className={`min-h-[36px] rounded-md border px-3 text-sm font-medium transition-colors ${mode?.id === f.id ? 'border-accent bg-accent-tint' : 'border-border bg-card hover:border-link'}`}
+                                        className={`cap min-h-[40px] px-3.5 text-left font-bold ${mode?.id === f.id ? 'down' : ''}`}
                                     >
                                         {f.state}
                                     </button>
                                 ))}
-                                <button type="button" onClick={restore} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md px-3 text-sm text-link underline-offset-4 hover:underline">
+                                <button type="button" onClick={restore} className="inline-flex min-h-[40px] items-center gap-1.5 px-2 font-bold underline decoration-2 underline-offset-4">
                                     <RotateCcw size={13} aria-hidden="true" /> Restore everything
                                 </button>
                             </div>
                             {mode ? (
-                                <ol className="space-y-1.5 rounded-md border border-border bg-card p-4">
+                                <ol className="space-y-1.5 rounded-xl bg-card p-4 text-ink">
                                     {shown.map((s, i) => (
-                                        <li key={i} className="flex gap-3 text-sm leading-relaxed">
-                                            <span className="w-4 shrink-0 text-right font-mono text-xs leading-relaxed text-muted tnum">{i + 1}</span>
+                                        <li key={i} className="flex gap-3 leading-relaxed">
+                                            <span className="w-4 shrink-0 text-right text-muted tnum">{i + 1}</span>
                                             <span className={STEP_TEXT[s.tone] ?? ''}>{s.text}</span>
                                         </li>
                                     ))}
                                 </ol>
                             ) : (
-                                <p className="text-sm text-muted">Choose how it fails.</p>
+                                <p className="text-case-muted">Choose how it fails.</p>
                             )}
                             {done && (
-                                <div className="mt-3 flex gap-3 rounded-md border border-border bg-card p-4">
+                                <div className="mt-3 flex gap-3 rounded-xl bg-card p-4 text-ink">
                                     {mode.outcome.tone === 'good' ? (
                                         <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-ok" />
                                     ) : (
                                         <TriangleAlert size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-warn" />
                                     )}
                                     <div>
-                                        <p className="font-display font-semibold tracking-tight">{mode.outcome.title}</p>
-                                        <p className="text-sm leading-relaxed text-muted">{mode.outcome.body}</p>
+                                        <p className="font-extrabold tracking-tight">{mode.outcome.title}</p>
+                                        <p className="leading-relaxed text-muted">{mode.outcome.body}</p>
                                     </div>
                                 </div>
                             )}
@@ -157,7 +159,7 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                     )}
                 </div>
             )}
-            {caption && <figcaption className="mt-4 font-mono text-xs text-muted">{caption}. Request path runs top to bottom.</figcaption>}
+            {caption && <figcaption className="mt-4 text-[15px] text-case-muted">{caption}. Request path runs top to bottom.</figcaption>}
         </figure>
     );
 };

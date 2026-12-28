@@ -7,7 +7,7 @@ import { evalCases, evalChecks, fairness, harnessBugs } from './data';
 const ROW_GAP = 110;
 
 function Dot({ state }) {
-    const style = state === 'pass' ? 'bg-[#2FB36B]' : state === 'edge' ? 'bg-[#e3b341] text-[#141b23]' : 'bg-bg-elevated';
+    const style = state === 'pass' ? 'bg-[#2FB36B]' : state === 'edge' ? 'bg-[#e3b341] text-[#17191d]' : 'bg-bg-elevated';
     return <span className={`h-3.5 w-3.5 rounded-full border border-border ${style}`} aria-hidden="true" />;
 }
 
@@ -30,15 +30,15 @@ function BugCard({ bug }) {
                         type="button"
                         aria-pressed={fixed === v}
                         onClick={() => setFixed(v)}
-                        className={`min-h-[36px] flex-1 rounded-lg px-2 text-sm font-bold ${fixed === v ? 'bg-[#0e1317] text-white' : 'bg-bg-elevated'}`}
+                        className={`min-h-[36px] flex-1 rounded-lg px-2 text-sm font-bold ${fixed === v ? 'bg-ink text-bg' : 'bg-bg-elevated'}`}
                     >
                         {label}
                     </button>
                 ))}
             </div>
-            <div className="rounded-lg border border-border bg-[#0e1317] p-2.5 font-mono text-[12px] leading-relaxed text-white" aria-live="polite">
+            <div className="rounded-lg border border-border bg-case p-2.5 font-mono text-[12px] leading-relaxed text-white" aria-live="polite">
                 <span
-                    className={`mr-2 rounded px-1.5 font-bold ${out.verdict === 'PASS' ? 'bg-[#8EF0A4] text-text-primary' : out.verdict === 'CRASH' ? 'bg-garnet text-white text-white' : 'bg-[#e3b341] text-[#141b23] text-text-primary'}`}
+                    className={`mr-2 rounded px-1.5 font-bold ${out.verdict === 'PASS' ? 'bg-[#8EF0A4] text-text-primary' : out.verdict === 'CRASH' ? 'bg-garnet text-white text-white' : 'bg-[#e3b341] text-[#17191d] text-text-primary'}`}
                 >
                     {out.verdict}
                 </span>
@@ -116,7 +116,7 @@ export default function EvalPanel() {
                                         </span>
                                         <span className="hidden w-14 shrink-0 text-right font-mono text-[11px] font-bold @lg:inline">{reached ? c.range || '' : ''}</span>
                                         <span
-                                            className={`w-12 shrink-0 rounded border text-center font-mono text-[10px] font-bold ${state === 'pass' ? 'border-border bg-[#BFF0C8]' : state === 'flag' ? 'border-border bg-[#e3b341] text-[#141b23]' : 'border-border text-text-secondary'
+                                            className={`w-12 shrink-0 rounded border text-center font-mono text-[10px] font-bold ${state === 'pass' ? 'border-border bg-[#BFF0C8]' : state === 'flag' ? 'border-border bg-[#e3b341] text-[#17191d]' : 'border-border text-text-secondary'
                                                 }`}
                                         >
                                             {state === 'idle' ? '·' : state === 'pass' ? 'PASS' : 'FLAG'}
@@ -180,7 +180,7 @@ export default function EvalPanel() {
             </div>
 
             <div>
-                <h3 className="font-display text-3xl tracking-wide">Testing the tests</h3>
+                <h3 className="font-display text-5xl font-black">Testing the tests</h3>
                 <p className="mb-3 max-w-3xl leading-relaxed text-text-secondary">
                     Real runs found three bugs, all in the harness rather than the model. Flip each one between the buggy harness and the fix.
                 </p>

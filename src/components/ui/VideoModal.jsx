@@ -22,7 +22,7 @@ const VideoModal = ({ link, title, onClose }) => {
         <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0a0e11]/85 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-case/85 backdrop-blur-sm p-4"
             onClick={onClose}
             role="dialog"
             aria-modal="true"
@@ -35,8 +35,8 @@ const VideoModal = ({ link, title, onClose }) => {
                 className="relative w-full max-w-5xl"
                 onClick={(e) => e.stopPropagation()}
             >
-                <div className="flex items-center justify-between mb-3 text-[#e9f3fe]">
-                    <p className="font-display text-xl font-semibold tracking-tight">{title}</p>
+                <div className="flex items-center justify-between mb-3 text-case-ink">
+                    <p className="text-xl font-extrabold tracking-[-0.015em]">{title}</p>
                     <button type="button" onClick={onClose} aria-label="Close video" className="p-2 rounded-md hover:bg-white/10" autoFocus>
                         <X size={22} />
                     </button>

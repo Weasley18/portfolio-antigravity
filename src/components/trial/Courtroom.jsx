@@ -19,8 +19,8 @@ const Bench = ({ side, speaking }) => {
     const c = counsel[side];
     return (
         <div className={`flex-1 border-t-2 px-4 py-3 transition-colors md:px-5 ${speaking ? SIDE[side].edge : 'border-transparent'}`}>
-            <p className={`font-mono text-xs ${SIDE[side].text}`}>{c.side}</p>
-            <p className="font-display font-semibold leading-tight tracking-tight">{c.name}</p>
+            <p className={`text-[15px] ${SIDE[side].text}`}>{c.side}</p>
+            <p className="font-extrabold leading-tight">{c.name}</p>
             <p className="mt-0.5 hidden text-sm text-muted sm:block">{c.persona}</p>
         </div>
     );
@@ -48,7 +48,7 @@ const Line = ({ line, fresh, reduced }) => {
             <blockquote className={`max-w-[34rem] ${right ? 'border-r-2 pr-4 text-right md:pr-5' : 'border-l-2 pl-4 md:pl-5'} ${SIDE[line.by].edge}`}>
                 <span className="sr-only">{counsel[line.by].side}: </span>
                 <p className="text-lg leading-relaxed">{line.text}</p>
-                {line.exhibit && <p className={`mt-1 font-mono text-xs ${SIDE[line.by].text}`}>Exhibit {line.exhibit} entered</p>}
+                {line.exhibit && <p className={`mt-1 text-[15px] ${SIDE[line.by].text}`}>Exhibit {line.exhibit} entered</p>}
             </blockquote>
         </motion.li>
     );
@@ -56,7 +56,7 @@ const Line = ({ line, fresh, reduced }) => {
 
 const ExhibitRail = ({ seen }) => (
     <aside aria-label="Exhibits" className="border-t border-border bg-surface p-5 lg:border-l lg:border-t-0">
-        <p className="mb-3 font-mono text-xs text-muted">
+        <p className="mb-3 text-[15px] text-muted">
             Exhibits, {seen.length} of {Object.keys(exhibits).length}
         </p>
         <ul className="space-y-2">
@@ -68,13 +68,13 @@ const ExhibitRail = ({ seen }) => (
                         {open ? (
                             <Link to={e.source.path} className="group block">
                                 <span className="block text-sm font-medium leading-snug transition-colors group-hover:text-link">
-                                    <span className="font-mono text-xs text-muted">{key}</span> {x.title}
+                                    <span className="text-[15px] text-muted">{key}</span> {x.title}
                                 </span>
                                 <span className="block text-sm leading-snug text-muted">{e.claim}</span>
                             </Link>
                         ) : (
                             <span className="text-sm text-muted">
-                                <span className="font-mono text-xs">{key}</span> Not entered yet
+                                <span className="text-[15px]">{key}</span> Not entered yet
                             </span>
                         )}
                     </li>
@@ -108,10 +108,10 @@ export default function Courtroom() {
     const send = (type, extra) => () => dispatch({ type, ...extra });
 
     return (
-        <div className="overflow-hidden rounded-lg border border-border bg-card">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#252a2f] bg-[#0e1317] px-5 py-3.5 text-[#e9f3fe]">
-                <p className="font-display text-lg font-semibold tracking-tight">{charge}</p>
-                <p className="font-mono text-xs text-[#9aa7b4]">Scripted counsel · real evidence</p>
+        <div className="overflow-hidden rounded-2xl bg-card">
+            <div className="flex flex-wrap items-center justify-between gap-2 bg-case px-5 py-3.5 text-case-ink">
+                <p className="text-lg font-extrabold tracking-[-0.015em]">{charge}</p>
+                <p className="text-[15px] text-case-muted">Scripted counsel · real evidence</p>
             </div>
 
             <div className="flex border-b border-border bg-card">
@@ -124,7 +124,7 @@ export default function Courtroom() {
                     <div ref={log} role="log" aria-label="Transcript" tabIndex={0} className="h-[21rem] overflow-y-auto px-5 py-6 md:px-7 [scrollbar-width:thin]">
                         {phase === 'charge' ? (
                             <div className="flex h-full max-w-lg flex-col justify-center">
-                                <p className="mb-2 font-display text-2xl font-semibold tracking-tight">You are the jury.</p>
+                                <p className="mb-2 font-display text-4xl font-black leading-[0.95]">You are the jury.</p>
                                 <p className="leading-relaxed text-muted">
                                     Six short speeches, up to three questions from you, then a vote. It takes about 90 seconds, and nothing moves until you say so.
                                 </p>
@@ -158,7 +158,7 @@ export default function Courtroom() {
                                         Skip to the questions
                                     </button>
                                 )}
-                                <span className="ml-auto font-mono text-xs text-muted tnum">
+                                <span className="ml-auto text-[15px] text-muted tnum">
                                     {state.spoken} of {SCRIPT_LENGTH}
                                 </span>
                             </div>
@@ -172,8 +172,8 @@ export default function Courtroom() {
                                 <div className="grid gap-4 sm:grid-cols-2">
                                     {['prosecution', 'defence'].map((side) => (
                                         <div key={side}>
-                                            <p className={`mb-2 font-mono text-xs ${SIDE[side].text}`}>Ask the {counsel[side].side.toLowerCase()}</p>
-                                            <ul className="space-y-1.5">
+                                            <p className={`mb-2 text-[15px] ${SIDE[side].text}`}>Ask the {counsel[side].side.toLowerCase()}</p>
+                                            <ul className="space-y-2.5">
                                                 {questions
                                                     .filter((q) => q.to === side)
                                                     .map((q) => (
@@ -182,7 +182,7 @@ export default function Courtroom() {
                                                                 type="button"
                                                                 disabled={!left || state.asked.includes(q.id)}
                                                                 onClick={send('ask', { id: q.id })}
-                                                                className="min-h-[44px] w-full rounded-md border border-border px-3 py-2 text-left text-sm transition-colors enabled:hover:border-link enabled:hover:text-link disabled:text-muted disabled:opacity-60"
+                                                                className="cap min-h-[44px] w-full !bg-surface px-3.5 py-2 text-left font-bold leading-snug"
                                                             >
                                                                 {q.q}
                                                             </button>
@@ -205,7 +205,7 @@ export default function Courtroom() {
 
                         {phase === 'vote' && (
                             <div>
-                                <p className="mb-3 font-display text-xl font-semibold tracking-tight">Is he ready to ship on your backend team?</p>
+                                <p className="mb-3 text-xl font-extrabold tracking-[-0.015em]">Is he ready to ship on your backend team?</p>
                                 <div className="flex flex-wrap gap-3">
                                     {Object.entries(verdicts).map(([id, v]) => (
                                         <button key={id} type="button" onClick={send('vote', { verdict: id })} className={buttonClass('outline')}>
@@ -222,7 +222,7 @@ export default function Courtroom() {
 
                         {phase === 'verdict' && (
                             <div>
-                                <h2 ref={verdictRef} tabIndex={-1} className="mb-2 font-display text-2xl font-semibold tracking-tight outline-none">
+                                <h2 ref={verdictRef} tabIndex={-1} className="mb-2 font-display text-4xl font-black leading-[0.95] outline-none">
                                     {verdict.title}
                                 </h2>
                                 <p className="mb-5 max-w-prose leading-relaxed text-muted">{verdict.body}</p>

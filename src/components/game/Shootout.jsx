@@ -64,9 +64,9 @@ export default function Shootout() {
 
     const last = kicks[kicks.length - 1];
     return (
-        <div className="overflow-hidden rounded-lg border border-[#252a2f] bg-[#0a0e11] text-[#e9f3fe]">
-            <div className="flex items-center justify-between gap-4 border-b border-[#252a2f] px-4 py-3">
-                <p className="font-mono text-xs text-[#9aa7b4]" role="status">
+        <div className="overflow-hidden rounded-lg border border-case-line bg-case text-case-ink">
+            <div className="flex items-center justify-between gap-4 border-b border-case-line px-4 py-3">
+                <p className="font-mono text-xs text-case-muted" role="status">
                     {over ? `${goals} of ${KICKS} scored` : last ? `${VERDICT[last]} ${KICKS - kicks.length} to go` : 'Point, wait for the ring to tighten, then shoot'}
                 </p>
                 <div className="flex gap-1.5" aria-hidden="true">
@@ -83,8 +83,8 @@ export default function Shootout() {
                 className="block w-full cursor-crosshair touch-none select-none outline-none focus-visible:shadow-[inset_0_0_0_2px_#8ab8e6]"
                 style={{ aspectRatio: '800 / 450' }}
             />
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#252a2f] px-4 py-3">
-                <p className="text-sm text-[#9aa7b4]">{best ? `Your best: ${best} of ${KICKS}` : 'Mouse, touch, or arrow keys and Space'}</p>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-case-line px-4 py-3">
+                <p className="text-sm text-case-muted">{best ? `Your best: ${best} of ${KICKS}` : 'Mouse, touch, or arrow keys and Space'}</p>
                 <div className="flex flex-wrap items-center gap-3">
                     {over && (
                         <button type="button" onClick={again} className={buttonClass('solid', 'sm')}>

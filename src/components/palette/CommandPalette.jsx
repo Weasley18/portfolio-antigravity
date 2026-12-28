@@ -61,7 +61,7 @@ const CommandPalette = ({ onClose }) => {
             onClose={onClose}
             onClick={(e) => e.target === dialog.current && dialog.current.close()}
             aria-label="Search this site"
-            className="m-0 mx-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] rounded-lg border border-border bg-card p-0 text-ink backdrop:bg-[#0a0e11]/60"
+            className="m-0 mx-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] rounded-xl bg-card p-0 text-ink backdrop:bg-case/60"
         >
             <div className="flex items-center gap-3 border-b border-border px-4">
                 <Search size={17} aria-hidden="true" className="shrink-0 text-muted" />

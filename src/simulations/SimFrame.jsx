@@ -5,12 +5,12 @@ import { useId, useRef } from 'react';
 export function SimFrame({ title, label, tabs, active, onTab, footer, children }) {
     return (
         <div className="panel overflow-hidden">
-            <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-border bg-[#0e1317] px-5 py-4 text-[#e9f3fe]">
-                <span className="flex items-center gap-3 font-display text-xl font-semibold tracking-tight">
+            <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-border bg-case px-5 py-4 text-case-ink">
+                <span className="flex items-center gap-3 text-xl font-extrabold tracking-[-0.015em]">
                     <span className="h-2 w-2 rounded-full bg-[#3fbf86]" aria-hidden="true" />
                     {title}
                 </span>
-                {label && <span className="font-mono text-xs text-[#9aa7b4]">{label}</span>}
+                {label && <span className="font-mono text-xs text-case-muted">{label}</span>}
             </div>
             {tabs && <SimTabs tabs={tabs} active={active} onTab={onTab} />}
             <div role={tabs ? 'tabpanel' : undefined} aria-label={tabs ? tabs.find((t) => t.id === active)?.label : undefined}>
@@ -69,7 +69,7 @@ export function SimTabs({ tabs, active, onTab }) {
 
 // A small uppercase label used above blocks inside simulations.
 export function Eyebrow({ children, className = '' }) {
-    return <p className={`mb-2 font-mono text-xs font-bold uppercase tracking-wider text-text-secondary ${className}`}>{children}</p>;
+    return <p className={`mb-2.5 text-base font-extrabold ${className}`}>{children}</p>;
 }
 
 // One line of a terminal-style log.
@@ -77,7 +77,7 @@ export function LogLine({ t, tone, children }) {
     const color = tone === 'bad' ? 'text-[#FF8A9B]' : tone === 'good' ? 'text-[#8EF0A4]' : tone === 'warn' ? 'text-[#e3b341]' : 'text-white/85';
     return (
         <li className="flex gap-3 font-mono text-[13px] leading-relaxed">
-            {t !== undefined && <span className="w-14 shrink-0 text-right text-white/45">{t}</span>}
+            {t !== undefined && <span className="w-14 shrink-0 text-right text-white/65">{t}</span>}
             <span className={`min-w-0 break-words ${color}`}>{children}</span>
         </li>
     );

@@ -36,20 +36,12 @@ const Navbar = () => {
     const reduced = usePrefersReducedMotion();
     const [menuOpen, setMenuOpen] = useState(false);
     const [menuPathname, setMenuPathname] = useState(location.pathname);
-    const [scrolled, setScrolled] = useState(false);
 
     // Close the mobile menu when the route changes (render-time state adjust)
     if (location.pathname !== menuPathname) {
         setMenuPathname(location.pathname);
         setMenuOpen(false);
     }
-
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 8);
-        onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
-    }, []);
 
     useEffect(() => {
         if (!menuOpen) return;
@@ -69,9 +61,7 @@ const Navbar = () => {
 
     return (
         <header
-            className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200 ${
-                scrolled || menuOpen ? 'border-border bg-bg/85 backdrop-blur-md' : 'border-transparent bg-bg'
-            }`}
+            className="site-nav relative z-40"
         >
             <a
                 href="#main"
@@ -80,14 +70,14 @@ const Navbar = () => {
                     document.getElementById('main')?.focus();
                     document.getElementById('main')?.scrollIntoView();
                 }}
-                className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm"
+                className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-3 focus:font-bold"
             >
                 Skip to content
             </a>
-            <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 md:px-10" aria-label="Primary">
+            <nav className="mx-auto flex h-[4.5rem] max-w-[82rem] items-center justify-between px-4 sm:px-6 md:px-10" aria-label="Primary">
                 <Link to="/" className="flex items-center gap-2.5" aria-label="Harsh Ringsia, home">
-                    <Mark className="h-7 w-7" />
-                    <span className="font-display text-[17px] font-semibold tracking-tight">Harsh Ringsia</span>
+                    <Mark className="h-8 w-8" />
+                    <span className="text-lg font-extrabold tracking-[-0.015em]">Harsh Ringsia</span>
                 </Link>
 
                 <div className="flex items-center gap-1 md:gap-2">
@@ -99,9 +89,7 @@ const Navbar = () => {
                                     <Link
                                         to={link.path}
                                         aria-current={active ? 'page' : undefined}
-                                        className={`rounded-md px-3 py-2 text-[15px] transition-colors ${
-                                            active ? 'text-ink' : 'text-muted hover:text-ink'
-                                        }`}
+                                        className={`rounded-lg px-3 py-2 font-bold decoration-[3px] underline-offset-[7px] hover:underline ${active ? 'underline' : ''}`}
                                     >
                                         {link.label}
                                         {active && <span className="sr-only"> (current)</span>}
@@ -115,7 +103,7 @@ const Navbar = () => {
                     <ThemeToggle />
                     <button
                         type="button"
-                        className="grid h-9 w-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-ink lg:hidden"
+                        className="grid h-10 w-10 place-items-center rounded-lg hover:bg-surface lg:hidden"
                         aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                         aria-expanded={menuOpen}
                         aria-controls="mobile-menu"
@@ -134,9 +122,9 @@ const Navbar = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={reduced ? undefined : { opacity: 0, y: -6 }}
                         transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-                        className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-bg lg:hidden"
+                        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-bg pb-6 lg:hidden"
                     >
-                        <ul className="mx-auto flex max-w-6xl flex-col px-4 py-3 sm:px-6">
+                        <ul className="mx-auto flex max-w-[82rem] flex-col px-4 sm:px-6">
                             {MOBILE_LINKS.map((link) => {
                                 const active = isActive(link.path);
                                 return (
@@ -145,12 +133,9 @@ const Navbar = () => {
                                             to={link.path}
                                             onClick={() => setMenuOpen(false)}
                                             aria-current={active ? 'page' : undefined}
-                                            className={`flex items-center justify-between border-b border-border py-3.5 text-base ${
-                                                active ? 'text-ink' : 'text-muted'
-                                            }`}
+                                            className={`flex items-center justify-between border-b border-border py-3 font-display text-4xl font-black leading-none ${active ? 'text-accent' : ''}`}
                                         >
                                             {link.label}
-                                            {active && <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />}
                                         </Link>
                                     </li>
                                 );

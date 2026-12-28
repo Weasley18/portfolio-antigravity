@@ -66,7 +66,7 @@ export default function SmsPanel() {
             <div aria-live="polite">
                 <Eyebrow>What FinSaathi does with it</Eyebrow>
                 <div className={`rounded-lg border border-l-[3px] border-border bg-bg-elevated p-5 ${o.cls}`}>
-                    <p className={`font-display text-xl font-semibold tracking-tight ${o.text}`}>{o.title}</p>
+                    <p className={`text-xl font-extrabold tracking-[-0.015em] ${o.text}`}>{o.title}</p>
                     {why && <p className="mt-1 leading-relaxed text-text-secondary">{why}</p>}
                     {fields && <Fields f={fields} />}
                     {outcome === 'fallback' &&

@@ -17,8 +17,8 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
-                display: ['"Archivo Variable"', 'Archivo', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                sans: ['"Sofia Sans Variable"', '"Sofia Sans"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                display: ['"Sofia Sans Extra Condensed Variable"', '"Sofia Sans Extra Condensed"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
                 mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
             },
             colors: {
@@ -55,12 +55,16 @@ module.exports = {
                 warn: token('--warn'),
                 sage: token('--ok'),
                 gold: token('--warn'),
-                garnet: token('--primary'),
-                blau: token('--primary'),
+                garnet: token('--fill'),
+                blau: token('--fill'),
                 border: token('--border'),
-            },
-            boxShadow: {
-                paper: '0 1px 2px var(--shadow-color)',
+                // The keyboard's case: dark in both themes, like a real one
+                case: {
+                    DEFAULT: token('--case'),
+                    line: token('--case-line'),
+                    ink: '#eef0f3',
+                    muted: '#aeb5c0',
+                },
             },
             maxWidth: {
                 prose: '68ch',

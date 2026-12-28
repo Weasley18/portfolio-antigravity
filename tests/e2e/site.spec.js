@@ -18,7 +18,7 @@ test.describe('addresses', () => {
     });
     test('each page updates the title, and Back returns to the same place', async ({ page }) => {
         await page.goto('/');
-        const link = page.getByRole('link', { name: /SecPipe Automated/ });
+        const link = page.getByRole('link', { name: /SecPipe Eighteen/ });
         await link.scrollIntoViewIfNeeded();
         await page.waitForTimeout(100);
         const y = await page.evaluate(() => window.scrollY);
@@ -42,44 +42,141 @@ test('without JavaScript, the case studies are complete', async ({ browser }) =>
     await context.close();
 });
 
-test.describe('terminal', () => {
-    test('works from the keyboard and never moves the page', async ({ page }) => {
+test.describe('the keyboard', () => {
+    const start = async (page) => {
         await page.goto('/');
-        await expect(page.getByRole('textbox', { name: /Terminal/ })).toBeVisible();
         await page.waitForLoadState('networkidle');
-        const panel = page.getByRole('log');
-        const before = await panel.boundingBox();
+    };
+    const screen = (page) => page.getByRole('region', { name: 'Start here' });
+
+    test('one press shows a project, the next opens it', async ({ page, isMobile }) => {
+        test.skip(isMobile, 'needs a keyboard');
+        await start(page);
+        await page.keyboard.press('v');
+        await expect(page).toHaveURL('/');
+        await expect(screen(page).getByRole('button', { name: 'Open Vaani' })).toBeVisible();
+        await page.keyboard.press('v');
+        await expect(page).toHaveURL('/work/vaani');
+        await expect(page.getByRole('heading', { level: 1, name: 'Vaani' })).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(page).toHaveURL('/');
+    });
+    test('every key with a label works by click, tap or focus', async ({ page }) => {
+        await start(page);
+        for (const [key, title] of [[/^H\s+HireLens/, 'Open HireLens'], [/^Space\s+Do I fit/, 'Open it'], [/^enter\s+Hire me/, 'Open it']]) {
+            await screen(page).getByRole('button', { name: key }).click();
+            await expect(screen(page).getByRole('button', { name: title })).toBeVisible();
+        }
+        await screen(page).getByRole('button', { name: /^U\s+Unmaad/ }).focus();
+        await page.keyboard.press('Enter');
+        await expect(screen(page).getByRole('button', { name: 'Open Unmaad' })).toBeVisible();
+        await expect(page).toHaveURL('/');
+    });
+    test('some words mean something', async ({ page, isMobile }) => {
+        test.skip(isMobile, 'needs a keyboard');
+        await start(page);
+        await page.keyboard.type('hire');
+        await expect(page.getByText('You said it.')).toBeVisible();
+        await page.keyboard.type('q');
+        await expect(page.getByText('Nothing on Q.')).toBeVisible();
+    });
+    test('the N key turns the lights off, and the choice is kept', async ({ page, isMobile }) => {
+        test.skip(isMobile, 'needs a keyboard');
+        await start(page);
+        await page.keyboard.press('n');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+        await page.goto('/about');
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    });
+    test('letters leave the browser and the page alone when they should', async ({ page, isMobile }) => {
+        test.skip(isMobile, 'needs a keyboard');
+        await start(page);
+        // Browser shortcuts
+        await page.keyboard.press('Control+h');
+        await expect(page.getByText('Press a key.')).toBeVisible();
+        // Reading further down: Space scrolls, letters do nothing
+        await page.evaluate(() => window.scrollTo(0, 1600));
+        await page.keyboard.press('v');
+        const y = await page.evaluate(() => window.scrollY);
+        await page.keyboard.press('Space');
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(y);
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await expect(page.getByText('Press a key.')).toBeVisible();
+        // Switched off altogether
+        await page.getByRole('button', { name: /Letter shortcuts/ }).click();
+        await page.evaluate(() => document.activeElement.blur());
+        await page.keyboard.press('v');
+        await expect(page.getByText('Press a key.')).toBeVisible();
+    });
+    test('on a case study, numbers jump and arrows move on', async ({ page, isMobile }) => {
+        test.skip(isMobile, 'needs a keyboard');
+        await page.goto('/work/vaani');
+        await page.waitForLoadState('networkidle');
+        await page.keyboard.press('5');
+        await expect(page).toHaveURL('/work/vaani#what-broke');
+        await expect(page.locator('#what-broke')).toBeInViewport();
+        await page.keyboard.press('ArrowRight');
+        await expect(page).toHaveURL('/work/the-docket');
+        // Inside the simulation the arrows belong to its tabs
+        await page.goto('/work/vaani#try-it');
+        await page.getByRole('tab', { name: /Cut the line/ }).focus();
+        await page.keyboard.press('ArrowRight');
+        await expect(page.getByRole('tab', { name: /five ways/ })).toHaveAttribute('aria-selected', 'true');
+        await expect(page).toHaveURL('/work/vaani#try-it');
+    });
+});
+
+test.describe('terminal', () => {
+    const open = async (page) => {
+        await page.goto('/');
+        await page.waitForLoadState('networkidle');
+        await page.getByRole('button', { name: /^\/\s+Type/ }).click();
+        return page.getByRole('textbox', { name: /Terminal/ });
+    };
+    test('opens on slash, works from the keyboard, and never moves the page', async ({ page, isMobile }) => {
+        test.skip(isMobile, 'needs a keyboard');
+        await page.goto('/');
+        await page.waitForLoadState('networkidle');
+        const keys = page.getByRole('group', { name: /^Keyboard/ });
+        const before = await keys.boundingBox();
         await page.keyboard.press('/');
+        const prompt = page.getByRole('textbox', { name: /Terminal/ });
+        await expect(prompt).toBeFocused();
+        const panel = page.getByRole('log');
         await page.keyboard.type('why 21/24');
         await page.keyboard.press('Enter');
         await expect(panel).toContainText('The other 3 were flagged');
         await page.keyboard.type('help');
         await page.keyboard.press('Enter');
         await expect(panel).toContainText('list projects');
-        const after = await panel.boundingBox();
-        expect(after.height).toBeCloseTo(before.height, 0);
+        expect((await keys.boundingBox()).y).toBeCloseTo(before.y, 0);
 
         await page.keyboard.press('ArrowUp');
-        await expect(page.getByRole('textbox', { name: /Terminal/ })).toHaveValue('help');
-        await page.getByRole('textbox', { name: /Terminal/ }).fill('');
+        await expect(prompt).toHaveValue('help');
+        await prompt.fill('');
         await page.keyboard.type('open sec');
         await expect(page.getByText('pipe', { exact: true })).toBeAttached();
         await page.keyboard.press('Tab');
-        await expect(page.getByRole('textbox', { name: /Terminal/ })).toHaveValue('open secpipe');
+        await expect(prompt).toHaveValue('open secpipe');
         await page.keyboard.press('Enter');
         await expect(page).toHaveURL('/work/secpipe');
     });
+    test('Escape gives the keys back', async ({ page }) => {
+        const prompt = await open(page);
+        await prompt.focus();
+        await page.keyboard.press('Escape');
+        await expect(prompt).toHaveCount(0);
+        await expect(page.getByText('Press a key.')).toBeVisible();
+    });
     test('Tab still leaves the prompt when there is nothing to complete', async ({ page }) => {
-        await page.goto('/');
-        await page.waitForLoadState('networkidle');
-        await page.getByRole('textbox', { name: /Terminal/ }).focus();
+        const prompt = await open(page);
+        await prompt.focus();
         await page.keyboard.press('Tab');
-        await expect(page.getByRole('textbox', { name: /Terminal/ })).not.toBeFocused();
+        await expect(prompt).not.toBeFocused();
     });
     test('typed HTML stays text', async ({ page }) => {
-        await page.goto('/');
-        await page.waitForLoadState('networkidle');
-        await page.getByRole('textbox', { name: /Terminal/ }).fill('<img src=x onerror=alert(1)>');
+        const prompt = await open(page);
+        await prompt.fill('<img src=x onerror=alert(1)>');
         await page.keyboard.press('Enter');
         await expect(page.getByRole('log')).toContainText('<img src=x');
         await expect(page.getByRole('log').locator('img')).toHaveCount(0);

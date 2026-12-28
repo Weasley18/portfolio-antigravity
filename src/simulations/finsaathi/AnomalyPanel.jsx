@@ -51,13 +51,13 @@ export default function AnomalyPanel() {
                         [true, 'Python service up'],
                         [false, 'Python service down'],
                     ].map(([v, label]) => (
-                        <button key={label} type="button" aria-pressed={up === v} onClick={() => setUp(v)} className={`min-h-[40px] flex-1 rounded px-2 text-sm font-medium ${up === v ? 'bg-[#0e1317] text-white' : ''}`}>
+                        <button key={label} type="button" aria-pressed={up === v} onClick={() => setUp(v)} className={`min-h-[40px] flex-1 rounded px-2 text-sm font-medium ${up === v ? 'bg-ink text-bg' : ''}`}>
                             {label}
                         </button>
                     ))}
                 </div>
                 <div aria-live="polite" className={`rounded-lg border border-l-[3px] border-border bg-bg-elevated p-5 ${up ? 'border-l-ok' : 'border-l-warn'}`}>
-                    <p className="mb-3 font-display text-xl font-semibold tracking-tight">{up ? isolationForest.model : 'Fallback: average plus 2σ'}</p>
+                    <p className="mb-3 text-xl font-extrabold tracking-[-0.015em]">{up ? isolationForest.model : 'Fallback: average plus 2σ'}</p>
                     <ul className="space-y-2.5">
                         {notes.map((n) => (
                             <li key={n} className="text-sm leading-relaxed text-text-secondary">

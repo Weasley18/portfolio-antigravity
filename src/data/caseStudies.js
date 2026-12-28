@@ -527,6 +527,7 @@ export const caseStudies = {
     unmaad: {
         slug: "unmaad",
         title: "Unmaad Data Analysis",
+        short: "Unmaad",
         codename: "Warm Leads",
         tagline: "A season of festival sponsorship data, turned into next season's plan.",
         villain: "Two reports that disagree about the same number.",

@@ -36,20 +36,20 @@ const DeployProof = () => {
 
     return (
         <details className="group border-t border-border">
-            <summary className="mx-auto flex max-w-6xl cursor-pointer list-none items-center gap-2 px-4 py-3 font-mono text-xs text-muted hover:text-ink sm:px-6 md:px-10 [&::-webkit-details-marker]:hidden">
+            <summary className="mx-auto flex max-w-[82rem] cursor-pointer list-none items-center gap-2 px-4 py-3 text-[15px] text-muted hover:text-ink sm:px-6 md:px-10 [&::-webkit-details-marker]:hidden">
                 <ShieldCheck size={14} aria-hidden="true" className="shrink-0 text-ok" />
                 <span>
                     gate passed · {deploy.scanners.length} scanners · {deploy.commit.slice(0, 7)} · {ago(deploy.builtAt)}
                 </span>
             </summary>
-            <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-6 pt-2 text-sm sm:px-6 md:grid-cols-[1fr_1.2fr] md:px-10">
+            <div className="mx-auto grid max-w-[82rem] gap-6 px-4 pb-6 pt-2 text-sm sm:px-6 md:grid-cols-[1fr_1.2fr] md:px-10">
                 <p className="max-w-prose leading-relaxed text-muted">
                     This site is checked by SecPipe, my own security gate, before every deploy. If the gate blocks, the old version stays up. {findings === 0 ? 'Nothing was found in this build.' : `${findings} findings were below the blocking level.`}{' '}
                     <a href={deploy.runUrl} target="_blank" rel="noreferrer" className="text-link underline underline-offset-4">
                         See the actual run
                     </a>
                 </p>
-                <dl className="grid grid-cols-2 gap-x-8 gap-y-1.5 font-mono text-xs">
+                <dl className="grid grid-cols-2 gap-x-8 gap-y-1.5 text-[15px]">
                     {deploy.scanners.map((s) => (
                         <div key={s.name} className="flex justify-between gap-3 border-b border-border pb-1.5">
                             <dt>{s.name}</dt>

@@ -1,20 +1,19 @@
 import { motion } from 'framer-motion';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../../lib/motion';
+import KeyCap from './KeyCap';
 
 /**
- * Inner-page header: eyebrow and title on the left, the lede on the right so
- * the width is used, and optional tabs underneath.
+ * Inner-page header: the key this page lives on, a large title, the lede beside
+ * it so the width is used, and optional tabs underneath.
  */
-const PageHeader = ({ eyebrow, title, lede, children, className = '' }) => {
+const PageHeader = ({ keycap, title, lede, children, className = '' }) => {
     const reduced = usePrefersReducedMotion();
     return (
         <motion.header {...revealOnView(reduced)} className={`${children ? 'mb-6 md:mb-8' : 'mb-10 md:mb-12'} ${className}`}>
-            <div className="grid gap-4 md:grid-cols-[1.25fr_1fr] md:items-end md:gap-12">
-                <div>
-                    <p className="mb-3 font-mono text-sm text-muted">{eyebrow}</p>
-                    <h1 className="font-display text-4xl font-semibold tracking-tight md:text-[2.75rem] md:leading-[1.1]">{title}</h1>
-                </div>
+            {keycap && <KeyCap className={`mb-6 h-14 text-2xl ${keycap.length > 1 ? 'px-7' : 'w-14'}`}>{keycap}</KeyCap>}
+            <div className="grid gap-5 md:grid-cols-[1.5fr_1fr] md:items-end md:gap-12">
+                <h1 className="font-display text-6xl font-black leading-[0.88] md:text-7xl lg:text-8xl">{title}</h1>
                 {lede && <p className="text-lg leading-relaxed text-muted md:pb-1">{lede}</p>}
             </div>
             {children && <div className="mt-8">{children}</div>}

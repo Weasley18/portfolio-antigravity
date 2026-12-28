@@ -120,7 +120,7 @@ export default function DrillsPanel() {
                     </div>
                 )}
 
-                <ol className="flex min-h-[176px] list-none flex-col gap-1 rounded-xl border border-border bg-[#0e1317] p-4" aria-live="polite" aria-label="Worker log">
+                <ol className="flex min-h-[176px] list-none flex-col gap-1 rounded-xl border border-border bg-case p-4" aria-live="polite" aria-label="Worker log">
                     {shown === 0 && <LogLine>$ waiting for the drill…</LogLine>}
                     {drill.log.slice(0, shown).map((l, i) => (
                         <LogLine key={i} t={l.t} tone={l.tone}>
@@ -133,7 +133,7 @@ export default function DrillsPanel() {
                     <div className={`flex gap-3 rounded-2xl border border-border p-4 ${drill.outcome.tone === 'good' ? 'bg-[#BFF0C8]' : 'bg-[#FFC4CC]'}`} role="status">
                         {drill.outcome.tone === 'good' ? <Check size={26} aria-hidden="true" className="shrink-0" /> : <X size={26} aria-hidden="true" className="shrink-0" />}
                         <div>
-                            <p className="font-display text-3xl tracking-wide">{drill.outcome.title}</p>
+                            <p className="font-display text-5xl font-black">{drill.outcome.title}</p>
                             <p className="mt-1 leading-relaxed">{drill.outcome.body}</p>
                         </div>
                     </div>

@@ -8,6 +8,7 @@ import { revealOnView } from '../lib/motion';
 import SectionHeading from '../components/ui/SectionHeading';
 import ResumeButton from '../components/ui/ResumeButton';
 import PillLink from '../components/ui/PillLink';
+import KeyCap from '../components/ui/KeyCap';
 
 const FACTS = [
     ['Based in', personalInfo.location],
@@ -27,11 +28,11 @@ const About = () => {
     const reduced = usePrefersReducedMotion();
 
     return (
-        <div className="pt-2 md:pt-4">
+        <div>
             <motion.section {...revealOnView(reduced)} className="mb-14 grid items-start gap-10 md:mb-16 lg:grid-cols-[1fr_21rem] lg:gap-14">
                 <div>
-                    <p className="mb-3 font-mono text-sm text-muted">About</p>
-                    <h1 className="mb-6 font-display text-4xl font-semibold tracking-tight md:text-[2.75rem] md:leading-[1.1]">
+                    <KeyCap className="mb-6 h-14 w-14 text-2xl">A</KeyCap>
+                    <h1 className="mb-6 font-display text-6xl font-black leading-[0.88] md:text-7xl lg:text-8xl">
                         I like systems that explain themselves when they fail.
                     </h1>
                     <div className="space-y-4 text-lg leading-relaxed text-muted">
@@ -42,8 +43,8 @@ const About = () => {
                             that halved feature build time.
                         </p>
                         <p>
-                            On my own I&apos;ve built an LLM résumé assessor with a tested eval harness, a multiplayer AI courtroom, and a
-                            DevSecOps gate that fails closed. And, out of Kolkata para nostalgia, a street football game in three.js.
+                            On my own I&apos;ve built an LLM résumé assessor with a tested eval harness, a live transcriber for mixed Hindi and
+                            English, a multiplayer AI courtroom, and a DevSecOps gate that fails closed. And, out of Kolkata para nostalgia, a street football game in three.js.
                         </p>
                     </div>
                     <div className="mt-7 flex flex-wrap gap-3">
@@ -55,7 +56,7 @@ const About = () => {
                 </div>
 
                 <aside className="grid gap-5 sm:grid-cols-[10rem_1fr] lg:grid-cols-1">
-                    <div className="mx-auto aspect-[4/5] w-48 overflow-hidden rounded-lg border border-border bg-surface sm:mx-0 sm:w-full lg:aspect-square">
+                    <div className="mx-auto aspect-[4/5] w-48 overflow-hidden rounded-2xl sm:mx-0 sm:w-full lg:aspect-square">
                         <img
                             src={personalInfo.image}
                             alt="Portrait of Harsh Ringsia"
@@ -66,10 +67,10 @@ const About = () => {
                             className="h-full w-full object-cover object-[50%_33%]"
                         />
                     </div>
-                    <dl className="divide-y divide-border rounded-lg border border-border bg-card">
+                    <dl className="divide-y divide-border rounded-xl bg-card">
                         {FACTS.map(([k, v]) => (
                             <div key={k} className="px-4 py-3">
-                                <dt className="mb-0.5 font-mono text-xs text-muted">{k}</dt>
+                                <dt className="mb-0.5 text-[15px] text-muted">{k}</dt>
                                 <dd className="text-sm leading-snug">{v}</dd>
                             </div>
                         ))}
@@ -78,16 +79,16 @@ const About = () => {
             </motion.section>
 
             <section>
-                <SectionHeading kicker="More" title="The rest of the record" />
+                <SectionHeading title="The rest of the record" />
                 <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {INDEX.map((c, i) => (
                         <motion.li key={c.to} {...revealOnView(reduced, { delay: i * 0.04 })}>
-                            <Link to={c.to} className="group flex h-full flex-col rounded-lg border border-border bg-card p-5 transition-colors hover:border-link/60">
-                                <span className="mb-2 flex items-center justify-between font-display text-lg font-semibold tracking-tight">
-                                    <span className="transition-colors group-hover:text-link">{c.title}</span>
-                                    <ArrowRight size={16} aria-hidden="true" className="text-link transition-transform group-hover:translate-x-0.5" />
+                            <Link to={c.to} className="cap cap-lg group flex h-[calc(100%-9px)] flex-col p-5 md:p-6">
+                                <span className="mb-3 flex items-center justify-between gap-3 font-display text-4xl font-black leading-[0.9]">
+                                    {c.title}
+                                    <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5" />
                                 </span>
-                                <span className="text-sm leading-relaxed text-muted">{c.body}</span>
+                                <span className="leading-snug">{c.body}</span>
                             </Link>
                         </motion.li>
                     ))}

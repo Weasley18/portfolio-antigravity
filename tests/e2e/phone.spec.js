@@ -4,6 +4,7 @@ test('terminal chips run commands without opening the keyboard', async ({ page, 
     test.skip(!isMobile, 'touch only');
     await page.goto('/');
     await page.waitForLoadState('networkidle');
+    await page.getByRole('button', { name: /^\/\s+Type/ }).tap();
     await page.getByRole('button', { name: 'why 21/24' }).tap();
     await expect(page.getByRole('log')).toContainText('flagged');
     await expect(page.getByRole('textbox', { name: /Terminal/ })).not.toBeFocused();

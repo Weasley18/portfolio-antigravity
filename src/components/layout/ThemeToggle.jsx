@@ -10,7 +10,7 @@ const ThemeToggle = () => {
         <button
             type="button"
             onClick={() => themeStore.set(theme === 'light' ? 'dark' : 'light')}
-            className="grid h-9 w-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-ink"
+            className="grid h-10 w-10 place-items-center rounded-lg hover:bg-surface"
             aria-label={label}
             title={label}
         >

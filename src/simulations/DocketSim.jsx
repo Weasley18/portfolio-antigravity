@@ -128,8 +128,8 @@ function Pulse({ from }) {
 function WireView({ pulses, frames, ttl, joined, reduced }) {
     const chip = (name, x, y, here) => (
         <g key={name} opacity={here ? 1 : 0.25}>
-            <rect x={x} y={y} width={46} height={18} rx={9} fill={name === 'You' ? '#2e75b5' : 'var(--bg-elevated)'} stroke="var(--border)" strokeWidth="1.5" />
-            <text x={x + 23} y={y + 12.5} textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="Barlow, sans-serif" fill={name === 'You' ? '#fff' : 'var(--text-primary)'}>
+            <rect x={x} y={y} width={46} height={18} rx={9} fill={name === 'You' ? '#ff7452' : 'var(--bg-elevated)'} stroke="var(--border)" strokeWidth="1.5" />
+            <text x={x + 23} y={y + 12.5} textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="inherit" fill={name === 'You' ? '#17191d' : 'var(--text-primary)'}>
                 {name}
             </text>
         </g>
@@ -155,7 +155,7 @@ function WireView({ pulses, frames, ttl, joined, reduced }) {
                 SET game:{GAME_ID}:public · TTL {fmtTtl(ttl)} <span className="font-normal text-text-secondary">(refreshed on every move)</span>
             </p>
             <Eyebrow className="mt-3">Frames your browser received · newest first</Eyebrow>
-            <ol tabIndex={0} aria-label="Frames your browser received" className="flex max-h-48 list-none flex-col gap-1 overflow-auto rounded-lg bg-[#0e1317] p-2" aria-live="polite">
+            <ol tabIndex={0} aria-label="Frames your browser received" className="flex max-h-48 list-none flex-col gap-1 overflow-auto rounded-lg bg-case p-2" aria-live="polite">
                 {frames.length === 0 && <li className="font-mono text-[11px] text-white/60">no socket yet</li>}
                 {[...frames].reverse().map((f) => (
                     <li key={f.id} className="font-mono text-[11px] leading-snug text-white">
@@ -503,11 +503,11 @@ export default function DocketSim() {
         >
             <div className="grid gap-6 p-5 @2xl:p-6 @4xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
                 <div className="flex min-w-0 flex-col gap-4">
-                    <div className="rounded-xl border border-border bg-[#0e1317] p-4 text-white">
+                    <div className="rounded-xl border border-border bg-case p-4 text-white">
                         <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#e3b341]">
                             Level {caseFile.level} · {caseFile.setting}
                         </p>
-                        <p className="mt-1 font-display text-3xl tracking-wide">{caseFile.title}</p>
+                        <p className="mt-1 font-display text-5xl font-black">{caseFile.title}</p>
                         <p className="mt-1 leading-snug text-white/90">{caseFile.charge}</p>
                         <div className="mt-3 flex flex-wrap gap-2 font-mono text-[11px] font-bold">
                             <span className="rounded border border-[#e3b341] px-1.5 text-[#e3b341]">{statusLabel}</span>
@@ -648,7 +648,7 @@ export default function DocketSim() {
                             <p className="font-mono text-xs font-bold uppercase tracking-wider">
                                 Majority: {result.majority.replace('_', ' ')} · you {result.votes.you.replace('_', ' ')}, Asha guilty, Dev not guilty
                             </p>
-                            <p className="mt-1 font-display text-5xl tracking-wide">{result.correct ? 'Yes' : 'No'}</p>
+                            <p className="mt-1 font-display text-7xl font-black">{result.correct ? 'Yes' : 'No'}</p>
                             <p className="mt-1 font-bold">{result.correct ? 'The jury got it right. Your vote decided it.' : 'The jury got it wrong, and your vote decided it.'}</p>
                             <p className="mt-2 leading-relaxed">{caseFile.solution}</p>
                             <button type="button" className="btn-ghost mt-3" onClick={reset}>

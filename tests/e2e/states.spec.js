@@ -20,6 +20,25 @@ const states = {
         await page.keyboard.press('Control+k');
         await page.getByRole('combobox').fill('re');
     },
+    'a key and the terminal': async (page) => {
+        await page.goto('/');
+        await page.waitForLoadState('networkidle');
+        await page.getByRole('button', { name: /^V\s+Vaani/ }).click();
+        await page.getByRole('button', { name: 'Open Vaani' }).waitFor();
+        await page.getByRole('button', { name: /^\/\s+Type/ }).click();
+        await page.getByRole('log').waitFor();
+    },
+    'Vaani with the line cut': async (page) => {
+        await page.goto('/work/vaani#try-it');
+        await page.getByRole('button', { name: 'Drop my network' }).click();
+        await page.getByRole('button', { name: /Bring it back/ }).waitFor();
+        await page.getByRole('button', { name: 'Pause' }).click();
+    },
+    'Unmaad, any day': async (page) => {
+        await page.goto('/work/unmaad#try-it');
+        await page.getByRole('button', { name: '10 Mar' }).click();
+        await page.getByText('One cold deal counts as confirmed').waitFor();
+    },
     'broken service': async (page) => {
         await page.goto('/work/hirelens#architecture');
         await page.getByRole('button', { name: /^Break FastAPI/ }).click();

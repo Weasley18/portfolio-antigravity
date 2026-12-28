@@ -36,7 +36,7 @@ function Segmented({ label, value, options, onChange }) {
                     type="button"
                     aria-pressed={value === v}
                     onClick={() => onChange(v)}
-                    className={`min-h-[36px] flex-1 rounded-lg px-2.5 text-sm font-bold capitalize ${value === v ? 'bg-[#0e1317] text-white' : ''}`}
+                    className={`min-h-[36px] flex-1 rounded-lg px-2.5 text-sm font-bold capitalize ${value === v ? 'bg-ink text-bg' : ''}`}
                 >
                     {text}
                 </button>
@@ -48,7 +48,7 @@ function Segmented({ label, value, options, onChange }) {
 function Toggle({ label, checked, onChange }) {
     return (
         <label className="flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border border-border bg-bg-elevated px-3 text-sm font-bold">
-            <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 accent-[#2e75b5]" />
+            <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 accent-[#ff7452]" />
             {label}
         </label>
     );
@@ -189,12 +189,12 @@ function RealGame({ url }) {
     const [loaded, setLoaded] = useState(false);
     return (
         <div className="p-5 @2xl:p-6">
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-[#0e1317]">
+            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-case">
                 {loaded ? (
                     <iframe src={url} title="Para Football, a 3D Kolkata street football game" className="absolute inset-0 h-full w-full" allow="autoplay; fullscreen; gamepad" />
                 ) : (
                     <div className="halftone-accent absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-                        <p className="font-display text-5xl tracking-wide text-white" style={{ textShadow: '4px 4px 0 #111' }}>
+                        <p className="font-display text-7xl font-black text-white" style={{ textShadow: '4px 4px 0 #111' }}>
                             Para Football
                         </p>
                         <p className="max-w-md font-bold text-white">The full 3D game: one web page, no image or model files, every sound made live. It waits for your click.</p>

@@ -25,7 +25,7 @@ const PaletteButton = () => {
                 aria-label="Search this site"
                 aria-keyshortcuts="Meta+K Control+K"
                 title="Search (Ctrl or Cmd + K)"
-                className="grid h-9 w-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-ink"
+                className="grid h-10 w-10 place-items-center rounded-lg hover:bg-surface"
             >
                 <Search size={18} aria-hidden="true" />
             </button>

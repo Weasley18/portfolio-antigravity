@@ -14,9 +14,9 @@ const wins = trophies.filter((t) => t.rank === '1st' || t.id === 'hackathons');
 const Achievements = () => {
     const reduced = usePrefersReducedMotion();
     return (
-        <div className="pt-2 md:pt-4">
+        <div>
             <PageHeader
-                eyebrow="Achievements"
+                keycap="C"
                 title="Two first places, two contest ratings, ten-plus hackathons."
                 lede="Competitive programming ratings, contest results and the certifications earned outside the degree."
             >
@@ -25,12 +25,12 @@ const Achievements = () => {
 
             {/* Ratings */}
             <section id="ratings" className="mb-14 scroll-mt-24 md:mb-16">
-                <SectionHeading index="01" kicker="Competitive programming" title="Contest ratings" />
+                <SectionHeading title="Contest ratings" />
                 <div className="grid gap-5 md:grid-cols-2">
                     {ratings.map((r, i) => (
-                        <motion.div key={r.site} {...revealOnView(reduced, { delay: i * 0.05 })} className="rounded-lg border border-border bg-card p-6 md:p-8">
+                        <motion.div key={r.site} {...revealOnView(reduced, { delay: i * 0.05 })} className="rounded-xl bg-card p-6 md:p-8">
                             <div className="mb-6 flex items-start justify-between gap-4">
-                                <h3 className="font-display text-lg font-semibold tracking-tight">{r.site}</h3>
+                                <h3 className="text-lg font-extrabold tracking-[-0.015em]">{r.site}</h3>
                                 {r.stars && (
                                     <span className="flex gap-0.5" role="img" aria-label={`${r.stars} of 7 stars`}>
                                         {Array.from({ length: 7 }, (_, k) => (
@@ -39,14 +39,14 @@ const Achievements = () => {
                                     </span>
                                 )}
                             </div>
-                            <p className="mb-6 font-display text-5xl font-semibold tracking-tight md:text-6xl">
+                            <p className="mb-6 font-display text-7xl font-black leading-none md:text-8xl">
                                 <AnimatedValue value={String(r.rating)} />
                             </p>
                             <dl className="grid grid-cols-3 gap-3 border-t border-border pt-4">
                                 {r.lines.map((l) => (
                                     <div key={l.k}>
                                         <dt className="mb-1 text-xs text-muted">{l.k}</dt>
-                                        <dd className="font-display text-lg font-semibold tnum">{l.v}</dd>
+                                        <dd className="text-lg font-extrabold tracking-[-0.015em] tnum">{l.v}</dd>
                                     </div>
                                 ))}
                             </dl>
@@ -57,7 +57,7 @@ const Achievements = () => {
 
             {/* Wins */}
             <section id="results" className="mb-14 scroll-mt-24 md:mb-16">
-                <SectionHeading index="02" kicker="Results" title="Contests and hackathons" />
+                <SectionHeading title="Contests and hackathons" />
                 <ol className="border-t border-border">
                     {wins.map((t, i) => (
                         <motion.li
@@ -65,9 +65,9 @@ const Achievements = () => {
                             {...revealOnView(reduced, { delay: i * 0.04 })}
                             className="grid gap-x-8 gap-y-2 border-b border-border py-6 md:grid-cols-[6rem_1fr_9rem] md:items-baseline"
                         >
-                            <p className="font-display text-3xl font-semibold tracking-tight text-accent">{t.rank}</p>
+                            <p className="font-display text-5xl font-black leading-none text-accent">{t.rank}</p>
                             <div>
-                                <h3 className="font-display text-lg font-semibold tracking-tight">{t.title}</h3>
+                                <h3 className="text-lg font-extrabold tracking-[-0.015em]">{t.title}</h3>
                                 <p className="mb-2 text-sm text-muted">{t.org}</p>
                                 <p className="max-w-prose leading-relaxed text-muted">{t.body}</p>
                                 {t.link && (
@@ -78,7 +78,7 @@ const Achievements = () => {
                             </div>
                             {t.stat !== t.rank ? (
                                 <p className="md:text-right">
-                                    <span className="font-display text-xl font-semibold tnum">{t.stat}</span>
+                                    <span className="text-xl font-extrabold tracking-[-0.015em] tnum">{t.stat}</span>
                                     <span className="block text-sm text-muted">{t.statLabel}</span>
                                 </p>
                             ) : (
@@ -91,12 +91,12 @@ const Achievements = () => {
 
             {/* Certifications */}
             <section id="certifications" className="scroll-mt-24">
-                <SectionHeading index="03" kicker="Certifications" title="Coursework outside the degree" />
+                <SectionHeading title="Coursework outside the degree" />
                 <ul className="grid gap-5 md:grid-cols-3">
                     {certifications.map((c, i) => (
-                        <motion.li key={c.name} {...revealOnView(reduced, { delay: i * 0.05 })} className="rounded-lg border border-border bg-card p-6">
-                            <p className="mb-2 font-mono text-xs text-muted">{c.issuer}</p>
-                            <h3 className="mb-2 font-display text-lg font-semibold leading-snug tracking-tight">{c.name}</h3>
+                        <motion.li key={c.name} {...revealOnView(reduced, { delay: i * 0.05 })} className="rounded-xl bg-card p-6">
+                            <p className="mb-2 text-[15px] text-muted">{c.issuer}</p>
+                            <h3 className="mb-2 text-lg font-extrabold leading-snug tracking-[-0.015em]">{c.name}</h3>
                             <p className="text-sm leading-relaxed text-muted">{c.detail}</p>
                         </motion.li>
                     ))}

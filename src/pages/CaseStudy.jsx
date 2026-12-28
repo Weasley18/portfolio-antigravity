@@ -6,6 +6,7 @@ import { failures } from '../data/failures';
 import { depthStore } from '../lib/stores';
 import { shortForm } from '../lib/shortForm';
 import useHydrated from '../lib/useHydrated';
+import useCaseStudyKeys from '../lib/useCaseStudyKeys';
 import NotFound from './NotFound';
 import DepthControl from '../components/case-study/DepthControl';
 import PillLink from '../components/ui/PillLink';
@@ -128,12 +129,14 @@ const Study = ({ slug, study }) => {
         { id: 'lessons', label: 'Lessons' },
     ]
         .filter((sec) => sec && RANK[MIN[sec.id]] <= RANK[depth])
-        .map((sec, i) => ({ ...sec, n: String(i + 1).padStart(2, '0') }));
+        .map((sec, i) => ({ ...sec, n: String(i + 1) }));
     const num = (id) => sections.find((sec) => sec.id === id)?.n;
+    useCaseStudyKeys({ sections, prev, next });
 
     return (
         <div className="pt-4 md:pt-8">
             <CaseStudyHero
+                slug={slug}
                 title={study.title}
                 tagline={study.tagline}
                 role={study.role}
@@ -144,12 +147,12 @@ const Study = ({ slug, study }) => {
             />
 
             {/* Jump bar */}
-            <div className="sticky top-16 z-20 -mx-4 mb-2 flex flex-col gap-x-6 gap-y-2 border-y border-border bg-bg px-4 py-2 sm:-mx-6 sm:px-6 md:-mx-10 md:px-10 lg:flex-row lg:items-center lg:justify-between print:hidden">
+            <div className="sticky top-0 z-20 -mx-4 flex flex-col gap-x-6 gap-y-1 bg-bg px-4 py-2 sm:-mx-6 sm:px-6 md:-mx-10 md:px-10 lg:flex-row lg:items-center lg:justify-between print:hidden">
                 <nav aria-label="On this page" className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none]">
                     {sections.map((sec) => (
-                        <a key={sec.id} href={`#${sec.id}`} className="shrink-0 rounded-md px-2.5 py-1.5 text-sm text-muted transition-colors hover:bg-surface hover:text-ink">
-                            <span className="mr-1.5 font-mono text-xs text-accent tnum">{sec.n}</span>
-                            {sec.label}
+                        <a key={sec.id} href={`#${sec.id}`} className="group flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg px-1.5 font-bold">
+                            <span className="cap inline-grid h-7 w-7 place-items-center !rounded-lg text-[15px] leading-none [--depth:3px]">{sec.n}</span>
+                            <span className="decoration-2 underline-offset-4 group-hover:underline">{sec.label}</span>
                         </a>
                     ))}
                 </nav>
@@ -159,9 +162,9 @@ const Study = ({ slug, study }) => {
             {/* Overview: problem + stats, video beside it */}
             <CaseStudySection id="overview" index={num('overview')} title="Overview">
                 <div className={`grid gap-6 lg:gap-10 ${study.video ? 'lg:grid-cols-2' : ''} items-start`}>
-                    <div>
+                    <div className={study.video ? '' : 'grid gap-x-14 lg:grid-cols-[1fr_1.25fr]'}>
                         {study.villain && (
-                            <p className="mb-5 border-l-2 border-accent pl-4 font-display text-xl font-medium leading-snug tracking-tight md:text-2xl">
+                            <p className="mb-6 text-2xl font-extrabold leading-[1.15] tracking-[-0.02em] md:text-3xl md:leading-[1.12]">
                                 <span className="sr-only">The problem: </span>
                                 {study.villain}
                             </p>
@@ -169,10 +172,12 @@ const Study = ({ slug, study }) => {
                         <p data-min="5min" className="mb-8 max-w-prose leading-relaxed text-muted">
                             {study.problem}
                         </p>
-                        <ResultsGrid results={study.results} compact />
+                        <div className={study.video ? '' : 'lg:col-span-2'}>
+                            <ResultsGrid results={study.results} compact />
+                        </div>
                     </div>
                     {study.video && (
-                        <div id="watch" data-min="5min" className="scroll-mt-40 lg:sticky lg:top-36 print:hidden">
+                        <div id="watch" data-min="5min" className="scroll-mt-40 lg:sticky lg:top-24 print:hidden">
                             <ProjectVideo video={study.video} title={study.title} />
                         </div>
                     )}
@@ -180,12 +185,11 @@ const Study = ({ slug, study }) => {
             </CaseStudySection>
 
             <CaseStudySection id="how-it-works" min="5min" index={num('how-it-works')} title="How it works">
-                <ol className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+                <ol className="grid gap-0.5 overflow-hidden rounded-2xl sm:grid-cols-2 lg:grid-cols-3">
                     {study.approach.map((beat, i) => (
-                        <li key={i} className={`bg-card p-6 ${i === study.approach.length - 1 ? lastSpan(study.approach.length) : ''}`}>
-                            <p className="mb-3 font-mono text-xs text-accent tnum">{String(i + 1).padStart(2, '0')}</p>
-                            <h3 className="mb-2 font-display text-lg font-semibold leading-snug tracking-tight">{beat.heading}</h3>
-                            <p className="text-sm leading-relaxed text-muted">
+                        <li key={i} className={`bg-card p-6 md:p-7 ${i === study.approach.length - 1 ? lastSpan(study.approach.length) : ''}`}>
+                            <h3 className="mb-2 text-lg font-extrabold leading-snug tracking-[-0.015em]">{beat.heading}</h3>
+                            <p className="leading-relaxed text-muted">
                                 <Brief text={beat.body} />
                             </p>
                         </li>
@@ -194,7 +198,7 @@ const Study = ({ slug, study }) => {
             </CaseStudySection>
 
             {hasArchitecture && (
-                <CaseStudySection id="architecture" min="5min" index={num('architecture')} title="Architecture" aside={study.exploded ? 'Each row is one tier. Colour marks the role: blue for services, rose for the edge and stores, amber for queues.' : null}>
+                <CaseStudySection id="architecture" min="5min" index={num('architecture')} title="Architecture" aside={study.exploded ? 'Each row is one tier. Orange faces the outside, blue does the work, yellow holds the queue or the gate.' : null}>
                     {(() => {
                         const diagram = study.exploded ? (
                             <LayerStack parts={study.exploded.parts} caption={study.exploded.caption} failures={failures[slug]} />
@@ -257,24 +261,24 @@ const Study = ({ slug, study }) => {
                         {study.incidents?.length > 0 && (
                             <div className={`grid gap-4 ${!study.runTable && study.incidents.length > 1 ? 'md:col-span-2 md:grid-cols-2' : ''}`}>
                                 {study.incidents.map((inc) => (
-                                    <div key={inc.title} className="rounded-lg border border-border bg-card p-6">
+                                    <div key={inc.title} className="rounded-xl bg-card p-6">
                                         <div className="mb-2 flex items-start gap-3">
                                             <AlertTriangle size={17} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-                                            <h3 className="font-display text-lg font-semibold leading-snug tracking-tight">{inc.title}</h3>
+                                            <h3 className="text-lg font-extrabold leading-snug tracking-[-0.015em]">{inc.title}</h3>
                                         </div>
-                                        <p className="text-sm leading-relaxed text-muted">{inc.body}</p>
+                                        <p className="leading-relaxed text-muted">{inc.body}</p>
                                     </div>
                                 ))}
                             </div>
                         )}
                         {study.runTable && (
-                            <div className="overflow-hidden rounded-lg border border-border bg-card">
-                                <p className="border-b border-border bg-surface px-5 py-3 font-mono text-xs text-muted">{study.runTable.title}</p>
+                            <div className="overflow-hidden rounded-xl bg-card">
+                                <p className="bg-surface px-5 py-3 font-extrabold">{study.runTable.title}</p>
                                 <dl className="divide-y divide-border">
                                     {study.runTable.rows.map(([k, v]) => (
                                         <div key={k} className="px-5 py-3">
-                                            <dt className="mb-0.5 text-sm font-medium">{k}</dt>
-                                            <dd className="text-sm text-text-secondary leading-relaxed">{v}</dd>
+                                            <dt className="mb-0.5 font-extrabold">{k}</dt>
+                                            <dd className="leading-relaxed text-text-secondary">{v}</dd>
                                         </div>
                                     ))}
                                 </dl>
@@ -290,7 +294,7 @@ const Study = ({ slug, study }) => {
                         <ol className="space-y-4">
                             {study.lessons.map((l, i) => (
                                 <li key={i} data-min={i === 0 ? undefined : '5min'} className="flex gap-4">
-                                    <span className="w-6 shrink-0 pt-0.5 font-mono text-sm text-accent tnum">{String(i + 1).padStart(2, '0')}</span>
+                                    <span className="w-6 shrink-0 font-display text-4xl font-black leading-[0.8] text-accent tnum">{i + 1}</span>
                                     <p className="leading-relaxed">{l}</p>
                                 </li>
                             ))}
@@ -299,8 +303,8 @@ const Study = ({ slug, study }) => {
                         study.annotation && <AnnotationText>{study.annotation.text}</AnnotationText>
                     )}
                     {study.stack && (
-                        <div data-min="5min" className="rounded-lg border border-border bg-card p-5">
-                            <p className="mb-3 font-mono text-xs text-muted">Stack</p>
+                        <div data-min="5min" className="rounded-xl bg-card p-5">
+                            <p className="mb-3 text-[15px] text-muted">Stack</p>
                             <div className="flex flex-wrap gap-2">
                                 {study.stack.map((tech) => (
                                     <StickerTag key={tech} tone="ink">
@@ -314,8 +318,8 @@ const Study = ({ slug, study }) => {
             </CaseStudySection>
 
             {NEXT_STEP[slug] && (
-                <aside className="mb-4 flex flex-col items-start gap-4 rounded-lg border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between print:hidden">
-                    <p className="font-display text-lg font-medium leading-snug tracking-tight">{NEXT_STEP[slug].text}</p>
+                <aside className="mt-12 flex flex-col items-start gap-5 rounded-2xl bg-surface p-6 md:p-8 sm:flex-row sm:items-center sm:justify-between print:hidden">
+                    <p className="text-xl font-extrabold leading-snug tracking-[-0.015em]">{NEXT_STEP[slug].text}</p>
                     <PillLink to={NEXT_STEP[slug].to} variant="outline" className="shrink-0 !bg-card">
                         {NEXT_STEP[slug].label}
                     </PillLink>

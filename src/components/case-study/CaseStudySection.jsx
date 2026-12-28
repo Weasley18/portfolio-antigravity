@@ -1,19 +1,20 @@
-import { motion } from "framer-motion";
-import usePrefersReducedMotion from "../../hooks/usePrefersReducedMotion";
-import { revealOnView } from "../../lib/motion";
+import { motion } from 'framer-motion';
+import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
+import { revealOnView } from '../../lib/motion';
+import KeyCap from '../ui/KeyCap';
 
-/**
- * A numbered section of a case study page, e.g. "02 How it works".
- */
-const CaseStudySection = ({ index, title, aside, children, className = "", id, min }) => {
+/** A numbered section of a case study. The number is also the key that jumps to it. */
+const CaseStudySection = ({ index, title, aside, children, className = '', id, min }) => {
     const prefersReducedMotion = usePrefersReducedMotion();
 
     return (
-        <motion.section id={id} data-min={min} {...revealOnView(prefersReducedMotion)} className={`scroll-mt-40 lg:scroll-mt-28 border-t border-border py-10 md:py-12 ${className}`}>
-            <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                {index && <span className="font-mono text-sm text-accent tnum">{index}</span>}
-                <h2 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">{title}</h2>
-                {aside && <p className="basis-full text-sm leading-relaxed text-muted md:ml-auto md:max-w-md md:basis-auto md:text-right">{aside}</p>}
+        <motion.section id={id} data-min={min} {...revealOnView(prefersReducedMotion)} className={`scroll-mt-28 pt-12 md:pt-16 lg:scroll-mt-16 ${className}`}>
+            <div className="mb-7 flex flex-wrap items-end gap-x-5 gap-y-3 md:mb-8">
+                <div className="flex items-center gap-4">
+                    {index && <KeyCap className="h-11 w-11 text-xl md:h-12 md:w-12">{index}</KeyCap>}
+                    <h2 className="font-display text-5xl font-black leading-[0.92] md:text-6xl">{title}</h2>
+                </div>
+                {aside && <p className="basis-full leading-snug text-muted md:ml-auto md:max-w-md md:basis-auto md:text-right">{aside}</p>}
             </div>
             {children}
         </motion.section>

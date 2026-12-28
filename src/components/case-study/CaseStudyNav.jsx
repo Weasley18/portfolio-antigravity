@@ -1,28 +1,23 @@
-import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { caseStudies } from '../../data/caseStudies';
+import { keyStyle, projectKey } from '../../data/keys';
 
+const Arrow = ({ study, dir }) => (
+    <Link to={`/work/${study.slug}`} style={keyStyle(projectKey(study.slug))} className={`cap cap-lg cap-key flex h-[calc(100%-9px)] items-center gap-5 p-6 md:p-8 ${dir === 'next' ? 'flex-row-reverse text-right' : ''}`}>
+        {dir === 'next' ? <ArrowRight size={34} strokeWidth={2.6} aria-hidden="true" className="glow shrink-0" /> : <ArrowLeft size={34} strokeWidth={2.6} aria-hidden="true" className="glow shrink-0" />}
+        <span className="min-w-0">
+            <span className="block font-bold">{dir === 'next' ? 'Next' : 'Previous'}</span>
+            <span className="glow block font-display text-5xl font-black leading-[0.88] md:text-6xl">{caseStudies[study.slug]?.short ?? study.title}</span>
+        </span>
+    </Link>
+);
+
+/** The arrow keys. They work on the visitor's keyboard too. */
 const CaseStudyNav = ({ prev, next }) => (
-    <nav aria-label="More case studies" className="mt-4 grid gap-4 border-t border-border pt-10 sm:grid-cols-2">
-        {prev ? (
-            <Link to={`/work/${prev.slug}`} className="group rounded-lg border border-border p-5 transition-colors hover:border-link/60">
-                <span className="mb-1 flex items-center gap-1.5 font-mono text-xs text-muted">
-                    <ArrowLeft size={14} aria-hidden="true" /> Previous
-                </span>
-                <span className="font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-link">{prev.title}</span>
-            </Link>
-        ) : (
-            <span />
-        )}
-        {next ? (
-            <Link to={`/work/${next.slug}`} className="group rounded-lg border border-border p-5 text-right transition-colors hover:border-link/60">
-                <span className="mb-1 flex items-center justify-end gap-1.5 font-mono text-xs text-muted">
-                    Next <ArrowRight size={14} aria-hidden="true" />
-                </span>
-                <span className="font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-link">{next.title}</span>
-            </Link>
-        ) : (
-            <span />
-        )}
+    <nav aria-label="More case studies" className="mt-16 grid gap-5 sm:grid-cols-2 md:mt-20">
+        {prev ? <Arrow study={prev} dir="prev" /> : <span className="hidden sm:block" />}
+        {next && <Arrow study={next} dir="next" />}
     </nav>
 );
 

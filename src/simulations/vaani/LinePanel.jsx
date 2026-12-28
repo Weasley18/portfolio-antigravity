@@ -102,7 +102,7 @@ export default function LinePanel() {
                         <span className="tnum">{Math.round(Math.min(held, KEEP))} s</span> not saved yet. It can hold {KEEP} s, counted from the last saved sentence.
                     </p>
                 </div>
-                <ol className="min-h-[9rem] space-y-1.5 rounded-lg bg-[#0e1317] p-4" aria-live="polite" aria-label="What Vaani is doing">
+                <ol className="min-h-[9rem] space-y-1.5 rounded-lg bg-case p-4" aria-live="polite" aria-label="What Vaani is doing">
                     {state.log.length === 0 && <LogLine>Listening. Nothing has gone wrong yet.</LogLine>}
                     {state.log.map((l, i) => (
                         <LogLine key={`${l.at}-${i}`} t={l.at} tone={l.tone}>

@@ -1,108 +1,58 @@
 # Style lock: Harsh Ringsia portfolio
 
-Established: 2026-12-01. Source: starter scaffolding (tastemaker cold start, no user references). Replaces the Nov 2026 blaugrana / football theme at the user's request to "revamp and professionalise".
+Established 2026-12-28. Harsh picked "10. The keyboard" from thirteen directions on a design canvas, after asking for something "cooler and simpler, more like a personal developer portfolio". It replaces the technical blue and rose look of 2026-12-01.
 
-## Palette
-Generated with `generate_palette.py --mood technical --seed 11`, light and dark from the same seed (triadic, base hue 249, accent hue 9). The steel blue + muted rose keeps a quiet trace of the old blaugrana pair.
+## The idea
+The site is a keyboard. The home page is one, with a screen above it. Every other page is a key seen up close. If something can be pressed, it is a keycap and it goes down.
 
-Light
-- Background: #f8fbff (page)
-- Surface: #ebf2f9 (insets, sticky inspector, diagram wells)
-- Card: #ffffff (cards)
-- Primary: #2e75b5 (solid buttons only)
-- Link: #24629a (links, hover, focus ring)
-- Accent: #b35568 (section index numbers, one headline phrase, active tab rule; sparingly)
-- Text: #141b23 (16.71 vs bg) · Muted: #4f5b68 (6.68 vs bg, 6.14 vs surface)
-- OK: #1f7a50 (5.11) · Warn: #8a6100 (5.34)
-- Button label: white (4.85 on primary)
+- One press shows a project or page, a second press opens it. `/` turns the screen into a terminal.
+- Each project owns a letter and a colour (`src/data/keys.js`). The colour follows it: key, card, case study, link preview, previous/next arrows.
+- On a case study, the numbers jump to sections, the arrows move between projects, and Escape goes back to the keyboard.
+- Dark mode is the same keyboard with the lights off: dark plastic, glowing letters.
+- The gimmick stops at the copy. Text is plain and says what is true.
 
-Dark
-- Background: #0e1317 · Surface: #141a1f · Card: #191e23
-- Primary: #3178b9 (button fill; 4.02 vs bg, UI-safe only, never text)
-- Link: #8ab8e6 (8.97 vs bg) · Accent: #df7c8e (6.59 vs bg)
-- Text: #e9f3fe (16.65) · Muted: #9aa7b4 (7.61 vs bg, 6.84 vs card)
-- OK: #3fbf86 (8.01) · Warn: #e3b341 (9.60)
-- Button label: white (4.65 on primary)
+## Colour
+Tokens are in `src/index.css`. All text pairs below were measured at 4.5 or better on page, surface and card.
 
-Dark mode: runtime toggle, both modes ship. Default follows the OS; a saved choice wins (`localStorage.theme`, read before paint in index.html).
+| | Light (desk) | Dark (lights off) |
+|---|---|---|
+| Page / surface / card | #cbd2db / #dce1e8 / #f5f6f8 | #0f1114 / #171a1e / #22262c |
+| Text / muted | #17191d / #454d59 | #eef0f3 / #a7afba |
+| Link / accent | #124f9c / #9a2c10 | #8cc2ff / #ff9478 |
+| OK / warn | #0a5c3b / #6b4700 | #4fd39a / #ffc83d |
+| Case (always dark) | #25282e | #1a1d21 |
 
-Always-dark panels (results log, terminal, sim title strips, code bg #0a0e11) use the dark-mode values in both themes.
+Keys: HireLens #ff7452, Vaani #2cc7a6, The Docket #b08cff, SecPipe #ffc83d, Unmaad #5fb0ff, FinSaathi #a4d94a, Para Football #ff9fc6. Text on a key is always #17191d, never white. Key colours are fills. Don't use them for text on the light page, where they are too pale.
 
-## Color contract
-- Text-safe (>=4.5), light: text/bg, text/surface, text/card, muted/bg, muted/surface, muted/card, link/bg, link/surface, link/card, accent/bg, accent/card, primary/on-primary, accent/on-primary
-- Text-safe (>=4.5), dark: text/bg, text/surface, muted/bg, muted/surface, link/bg, link/surface, accent/bg, accent/surface, primary/on-primary
-- UI-safe only (>=3.0): dark primary vs bg/surface (button fill visibility), light primary/accent vs surface
-- Decorative (<3.0): border vs bg/surface/card (hairlines only, never the only state signal), text/accent, primary/accent
-- Rule: links and hover text use Link, never Primary. Primary is for filled buttons.
+## Type
+- Display: Sofia Sans Extra Condensed 900, very large and tight (line height 0.8 to 0.95). Page titles, section titles, project names, big numbers. Nothing smaller than about 30px.
+- Everything else: Sofia Sans, 17px base. Small headings are weight 800 in the normal width.
+- Mono: IBM Plex Mono, only for terminals, code and logs. Not for labels, dates or eyebrows.
+- ₹ comes from IBM Plex Sans, because Sofia Sans doesn't have it.
+- No eyebrow labels above headings.
 
-## Typography
-- Display: Archivo 500-700, sentence case, tracking-tight. No uppercase headings.
-- Body: IBM Plex Sans 400-600.
-- Mono: IBM Plex Mono, for eyebrows, dates, indices, tags, code and data only. Never body copy.
-- Hero h1 ~3.4rem desktop; page h1 3rem; section h2 1.875rem.
+## Shape
+- `.cap` is a key: a flat face on a darker side wall. 5px deep for buttons, 9px for `.cap-lg` cards. Hover goes down a third, press goes all the way. `.cap-solid` is the main action, `.cap-mod` the grey keys, `.cap-key` a project colour.
+- Things that can't be pressed have no side wall (`.flat-key`, `bg-card`).
+- Radius: 10px buttons, 16 to 20px panels and cards, 24px for the case and the plates.
+- No blurred shadows, gradients or 3D scenes. Depth comes from the side wall alone.
 
-## Shape language
-- Radius: 4px tags, 6px buttons/inputs, 8px cards and panels.
-- Shadow: none, except a 1px hairline shadow on the hero log panel.
-- Separation: 1px hairline borders and ruled lists, not shadowed cards.
+## Layout
+- Container 82rem. The nav scrolls away, so the keyboard fits on a laptop screen.
+- On phones the keyboard becomes a grid of only the keys that do something, at least 64px tall.
+- Text beside text, not half-empty rows. An earlier version was rejected as too airy.
 
-## Density & spacing
-Revised 2026-12-01 after the user rejected the first pass as too airy ("reduce the blank spaces and use space more effectively").
-- Base unit 4px.
-- Main top offset: 80px mobile / 96px desktop (below the 64px nav).
-- Section padding: 56px mobile / 64px desktop (py-14 / md:py-16); case-study sections 40 / 48px; stat strip 32px.
-- Section head to content: 24px / 32px.
-- Ruled list rows: 16-28px vertical.
-- Content card padding: 20-24px; showcase cards 24-32px.
-- Width rule: no half-empty rows on desktop. Page headers are two columns (title left, lede right, `PageHeader`); short sections pair up (home experience beside the contact card, About bio beside photo + facts, Contact pitch beside channels, case-study diagram beside its notes, Work archive in two columns).
-- Section separation: hairline divider plus whitespace.
+## Letter shortcuts
+- They work only on the home page while the keyboard is in view, and never while someone is typing, holding Ctrl or Cmd, or has a dialog open. Space still scrolls further down the page.
+- They can be switched off under the keyboard (WCAG 2.1.4). The choice is kept.
+- Key sounds are off until asked for.
 
-## Structure
-- Home: Catalogue. Arc: hook (H2 split, results-log visual) -> proof (P4 stat strip) -> work (F6 spec rows) -> how/where (experience ledger) -> close (C2 statement + email).
-- Inner pages: Editorial Index (mono eyebrow, h1 statement, ruled lists).
-- Case study: numbered sections with a sticky jump bar; architecture as a 2D LayerStack built from `exploded.parts`.
-- Shared chrome: Nav N2 (full-width bar, frosts on scroll); Footer Ft2 (one inline line); section heads S4 (stacked eyebrow).
-
-## Reference intelligence
-- Reference board: `.tastemaker/reference-board.md` (viewed sources, 2026-12-01)
-- Design read: personal portfolio for engineering hiring managers and recruiters, mode Persuade (home) / Read (case studies), technical-editorial lane.
-- Dials: variance 5, motion 4, density 5, art direction 6.
-- Foundation: existing repo stack (React 19, Tailwind 3, Framer Motion, lucide-react). No new deps; `three` removed.
-- Direction contract: Thesis "an engineer who measures his work"; First viewport one sentence + the results log of real numbers; System Archivo/Plex, hairlines, generated technical palette; Risk reads too plain if the numbers are removed.
-
-## Taste memory
-- Profile priors used: none (no ~/.tastemaker/profile.md).
-- Decision log: `.tastemaker/decisions.log`
-- Pending review: the whole direction (drop the football theme and 3D scenes), see decisions.log.
-
-## Mood descriptors
-Quiet, exact, technical, credible.
-
-## Assets
-- Anchor asset: the RunLog panel (src/components/illustrations/RunLog.jsx).
-- Mark: `public/favicon.svg` and `src/components/ui/Mark.jsx`, a prompt chevron + cursor bar on a dark tile, built from primitives. Replaced the blaugrana-stripe "10" mark at the user's revamp request.
-- Photography: the existing portrait only. No stock imagery; the proof is the work itself.
-- Icons: lucide-react only.
+## Rules that predate this look
+- Every claim traces to `src/data/evidence.js`. Known gaps are shown, not rounded up.
+- Anything scripted, simulated or sampled says so next to it.
+- No em dashes in shipped copy. No invented numbers.
+- No football or Avengers themes outside the football game.
+- Icons are lucide. The only photograph is the portrait.
 
 ## Motion
-- Feel: quick and restrained.
-- Curve: cubic-bezier(0.23, 1, 0.32, 1) (`EASE_OUT` in src/lib/motion.js).
-- Durations: hover/press 150ms; reveals 400ms, 12px rise; hero beats 450ms staggered 80ms; page change 300ms, 8px.
-- Tracks: home hero sequence (eyebrow, headline, subhead + actions, log rows); scroll reveals elsewhere; sims keep their own playback.
-- Reduced motion: `usePrefersReducedMotion` at call sites, `MotionConfig reducedMotion="user"`, and a global CSS guard.
-- Verified by: audit_motion.py 2026-12-01 (only MEDIUM findings, from the hook pattern the scanner can't see).
-
-## Interactive layer (2026-12-28)
-- Direction: the page itself behaves like the systems it describes. It can be queried (terminal, palette), tested (`/fit`), argued with (`/trial`) and broken (architecture).
-- Same palette, type, radii and hairlines. No new colours or fonts. Fonts are self-hosted.
-- Result states: OK for evidence, Warn for partial, Accent for none. Always with a word and an icon, never colour alone.
-- Accent text sits on card or bg, never on surface in light mode (it fails 4.5:1 there).
-- Anything scripted or recorded says so on screen.
-- Entrance motion plays on in-app navigation only. Prerendered pages arrive complete.
-- The penalty game (404 and `/play`) is a small canvas drawing, loaded on click. It is the one place football belongs outside its own case study.
-
-## Do not
-- No uppercase condensed display type, kit numbers, stripe rules, or football/Avengers metaphors in copy.
-- No 3D tilt on cards, no decorative three.js scenes.
-- No em dashes in shipped copy.
-- No invented numbers: every figure traces to the résumé or the sim data.
+Key travel is 90ms. Content rises 12px over 400ms, once. With reduced motion, keys still change state but nothing moves.

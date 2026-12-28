@@ -24,7 +24,7 @@ export default function ProjectVideo({ video, title }) {
 
     return (
         <div className="panel overflow-hidden">
-            <div className="relative aspect-video w-full bg-[#0e1317]">
+            <div className="relative aspect-video w-full bg-case">
                 {playing && source === 'site' && (
                     <video
                         className="absolute inset-0 h-full w-full bg-black"
@@ -54,15 +54,15 @@ export default function ProjectVideo({ video, title }) {
                         className="group halftone-accent absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-white"
                     >
                         <span className="relative flex h-14 w-14 md:h-16 md:w-16 items-center justify-center">
-                            <span className="relative flex h-full w-full items-center justify-center rounded-full bg-[#3178b9] text-white transition-colors duration-150 group-hover:bg-[#2b6aa4]">
+                            <span className="relative flex h-full w-full items-center justify-center rounded-full bg-[#ff7452] text-[#17191d] transition-transform duration-150 group-hover:scale-105">
                                 <Play size={26} className="translate-x-0.5" fill="currentColor" aria-hidden="true" />
                             </span>
                         </span>
-                        <span className="font-display text-lg md:text-xl font-semibold tracking-tight">
+                        <span className="text-lg md:text-xl font-extrabold tracking-[-0.015em]">
                             <span className="sr-only">Play </span>
                             {label}
                         </span>
-                        <span className="inline-flex items-center gap-2 font-mono text-xs text-white/70">
+                        <span className="inline-flex items-center gap-2 text-[15px] text-white/70">
                             <Film size={13} aria-hidden="true" /> Plays right here
                         </span>
                     </button>

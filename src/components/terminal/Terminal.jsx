@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { X } from 'lucide-react';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import { EASE_OUT } from '../../lib/motion';
 import useRunAction from '../../lib/useRunAction';
@@ -12,8 +13,8 @@ const STATUS = {
     block: 'text-[#df7c8e]',
 };
 const TONE = {
-    plain: 'text-[#c6d2de]',
-    comment: 'text-[#9aa7b4]',
+    plain: 'text-case-ink',
+    comment: 'text-case-muted',
     prompt: 'text-[#8ab8e6]',
     pass: 'text-[#3fbf86]',
     warn: 'text-[#e3b341]',
@@ -42,32 +43,26 @@ const Output = ({ l }) => {
 };
 
 /**
- * The home hero's one visual: a results log of real project numbers, styled
- * like CI output, with a prompt that works. Always dark, in both themes. Once
- * a command runs, the panel keeps its height and scrolls inside.
+ * The home page's screen in typing mode: a results log of real project numbers,
+ * styled like CI output, with a prompt that works. Always dark, in both themes.
+ * The page's height never changes, so the panel scrolls inside.
  */
-const HeroTerminal = () => {
+const Terminal = ({ onExit }) => {
     const reduced = usePrefersReducedMotion();
     const runAction = useRunAction();
     const [entries, setEntries] = useState([]);
     const [value, setValue] = useState('');
     const [ghost, setGhost] = useState('');
     const [cleared, setCleared] = useState(false);
-    const [height, setHeight] = useState(null);
     const past = useRef([]);
     const cursor = useRef(0);
     const input = useRef(null);
     const body = useRef(null);
 
+    // Typing starts straight away, except on phones, where it would raise the
+    // on-screen keyboard before anyone has seen the page
     useEffect(() => {
-        const onKey = (e) => {
-            if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
-            if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
-            e.preventDefault();
-            input.current?.focus();
-        };
-        document.addEventListener('keydown', onKey);
-        return () => document.removeEventListener('keydown', onKey);
+        if (window.matchMedia('(pointer: fine)').matches) input.current?.focus();
     }, []);
 
     useEffect(() => {
@@ -77,7 +72,6 @@ const HeroTerminal = () => {
     const execute = async (raw) => {
         const text = raw.trim();
         if (!text) return;
-        if (height === null) setHeight(body.current.offsetHeight);
         past.current.push(text);
         cursor.current = past.current.length;
         setValue('');
@@ -110,16 +104,21 @@ const HeroTerminal = () => {
             cursor.current = Math.max(0, Math.min(past.current.length, cursor.current + (e.key === 'ArrowUp' ? -1 : 1)));
             change(past.current[cursor.current] ?? '');
         } else if (e.key === 'Escape') {
-            input.current.blur();
+            onExit();
         }
     };
 
     return (
-        <div className="overflow-hidden rounded-lg border border-[#252a2f] bg-[#0a0e11] text-[#e9f3fe] shadow-paper">
-            <div className="flex items-center justify-between border-b border-[#252a2f] px-4 py-3 font-mono text-xs text-[#9aa7b4]">
+        <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-case text-case-ink">
+            <div className="flex items-center justify-between border-b border-case-line py-1.5 pl-4 pr-1.5 font-mono text-[13px] text-case-muted">
                 <span>results.log</span>
-                <span className="tnum">
-                    {results.length} results · {gaps} with known gaps
+                <span className="flex items-center gap-3 tnum">
+                    <span className="hidden sm:inline">
+                        {results.length} results · {gaps} with known gaps
+                    </span>
+                    <button type="button" onClick={onExit} aria-label="Close the terminal" className="grid h-9 w-9 place-items-center rounded-md hover:bg-white/[0.08] hover:text-case-ink">
+                        <X size={17} aria-hidden="true" />
+                    </button>
                 </span>
             </div>
 
@@ -127,9 +126,8 @@ const HeroTerminal = () => {
                 ref={body}
                 role="log"
                 aria-label="Terminal output"
-                tabIndex={height === null ? undefined : 0}
-                className="overflow-y-auto py-2 font-mono text-[13px] leading-relaxed [scrollbar-width:thin]"
-                style={height === null ? undefined : { height }}
+                tabIndex={0}
+                className="min-h-0 flex-1 overflow-y-auto py-2 font-mono text-[13px] leading-relaxed [scrollbar-width:thin]"
             >
                 {!cleared && (
                     <ol>
@@ -145,9 +143,9 @@ const HeroTerminal = () => {
                                     className="grid grid-cols-[4.75rem_1fr_auto] items-baseline gap-x-3 px-4 py-1.5 transition-colors hover:bg-white/[0.04] sm:grid-cols-[4.75rem_8.25rem_1fr_auto]"
                                 >
                                     <span className="text-[#8ab8e6]">{row.project}</span>
-                                    <span className="hidden text-[#9aa7b4] sm:block">{row.check}</span>
+                                    <span className="hidden text-case-muted sm:block">{row.check}</span>
                                     <span className="min-w-0 break-words tnum">
-                                        <span className="text-[#9aa7b4] sm:hidden">{row.check}: </span>
+                                        <span className="text-case-muted sm:hidden">{row.check}: </span>
                                         {row.result}
                                     </span>
                                     <span className={`text-right ${STATUS[row.status]}`}>{row.label}</span>
@@ -173,7 +171,7 @@ const HeroTerminal = () => {
                     e.preventDefault();
                     execute(value);
                 }}
-                className="flex items-center gap-2 border-t border-[#252a2f] px-4 font-mono text-[13px] focus-within:bg-white/[0.03]"
+                className="flex items-center gap-2 border-t border-case-line px-4 font-mono text-[13px] focus-within:bg-white/[0.03]"
                 onClick={() => input.current?.focus()}
             >
                 <label htmlFor="terminal-input" className="text-[#df7c8e]">
@@ -181,7 +179,7 @@ const HeroTerminal = () => {
                     <span className="sr-only">Terminal. Type help for commands.</span>
                 </label>
                 <span className="relative flex-1">
-                    <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center whitespace-pre text-[#9aa7b4]">
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center whitespace-pre text-case-muted">
                         <span className="invisible">{value}</span>
                         <span className="opacity-60">{ghost}</span>
                     </span>
@@ -199,15 +197,15 @@ const HeroTerminal = () => {
                         autoCorrect="off"
                         spellCheck="false"
                         maxLength={120}
-                        className="relative h-11 w-full bg-transparent text-base text-[#e9f3fe] caret-[#e9f3fe] outline-none placeholder:text-[#9aa7b4] sm:text-[13px]"
+                        className="relative h-11 w-full bg-transparent text-base text-case-ink caret-white outline-none placeholder:text-case-muted sm:text-[13px]"
                     />
                 </span>
-                <kbd className="hidden rounded border border-[#252a2f] px-1.5 py-0.5 text-[11px] text-[#9aa7b4] sm:block [@media(pointer:coarse)]:hidden">/</kbd>
+                <kbd className="hidden text-[13px] text-case-muted sm:block [@media(pointer:coarse)]:hidden">esc to leave</kbd>
             </form>
-            <ul className="hidden flex-wrap gap-2 border-t border-[#252a2f] px-4 py-3 [@media(pointer:coarse)]:flex">
+            <ul className="hidden gap-2 overflow-x-auto border-t border-case-line px-4 py-2 [@media(pointer:coarse)]:flex">
                 {CHIPS.map((c) => (
                     <li key={c}>
-                        <button type="button" onClick={() => execute(c)} className="min-h-[40px] rounded-md border border-[#252a2f] px-3 font-mono text-[13px] text-[#c6d2de] active:bg-white/[0.06]">
+                        <button type="button" onClick={() => execute(c)} className="min-h-[40px] rounded-md border border-case-line px-3 font-mono text-[13px] text-case-ink active:bg-white/[0.06]">
                             {c}
                         </button>
                     </li>
@@ -217,4 +215,4 @@ const HeroTerminal = () => {
     );
 };
 
-export default HeroTerminal;
+export default Terminal;

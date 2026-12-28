@@ -32,7 +32,7 @@ export default function DatePanel() {
         <div className="p-5 @2xl:p-6">
             <div className="mb-6">
                 <label htmlFor="unmaad-date" className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="font-display text-2xl font-semibold tracking-tight">As of {nice(d.date)}</span>
+                    <span className="font-display text-4xl font-black leading-[0.95]">As of {nice(d.date)}</span>
                     <span className="text-sm text-text-secondary tnum">
                         {d.left} {d.left === 1 ? 'day' : 'days'} to the festival
                     </span>
@@ -40,7 +40,7 @@ export default function DatePanel() {
                 <input id="unmaad-date" type="range" min={0} max={season.length - 1} value={i} onChange={(e) => setI(Number(e.target.value))} aria-valuetext={nice(d.date)} className="h-11 w-full cursor-pointer accent-[var(--accent)]" />
                 <div role="group" aria-label="Jump to a date" className="mt-1 flex flex-wrap gap-2">
                     {STOPS.map((s) => (
-                        <button key={s.date} type="button" aria-pressed={s.date === d.date} onClick={() => setI(index(s.date))} className={`min-h-[40px] rounded-full border px-4 text-sm font-medium ${s.date === d.date ? 'border-transparent bg-[#0e1317] text-white' : 'border-border bg-bg-elevated hover:border-link'}`}>
+                        <button key={s.date} type="button" aria-pressed={s.date === d.date} onClick={() => setI(index(s.date))} className={`min-h-[40px] rounded-full border px-4 text-sm font-medium ${s.date === d.date ? 'border-transparent bg-ink text-bg' : 'border-border bg-bg-elevated hover:border-link'}`}>
                             {s.label}
                         </button>
                     ))}
