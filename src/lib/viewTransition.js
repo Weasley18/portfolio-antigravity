@@ -11,7 +11,6 @@ export function morphTo(navigate, preload, titleEl) {
         return;
     }
     preload().then(() => {
-        const from = window.location.pathname;
         if (titleEl) titleEl.style.viewTransitionName = 'project-title';
         morphing = true;
         const transition = document.startViewTransition(
@@ -21,8 +20,8 @@ export function morphTo(navigate, preload, titleEl) {
                     const started = performance.now();
                     // Resolve once React has put the new page on screen
                     const wait = () => {
-                        const h1 = document.querySelector('main h1[data-morph]');
-                        if ((window.location.pathname !== from && h1) || performance.now() - started > 800) {
+                        // Only case studies have this heading, and only other pages link here
+                        if (document.querySelector('main h1[data-morph]') || performance.now() - started > 800) {
                             if (titleEl) titleEl.style.viewTransitionName = '';
                             resolve();
                         } else setTimeout(wait, 16);
