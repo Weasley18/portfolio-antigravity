@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
 import { personalInfo, projects, caseStudies, experience } from '../data';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
@@ -9,7 +8,10 @@ import ResumeButton from '../components/ui/ResumeButton';
 import StatBadge from '../components/ui/StatBadge';
 import SectionHeading from '../components/ui/SectionHeading';
 import StickerTag from '../components/ui/StickerTag';
-import RunLog from '../components/illustrations/RunLog';
+import HeroTerminal from '../components/terminal/HeroTerminal';
+import MorphLink from '../components/ui/MorphLink';
+import { simulationSummary } from '../lib/simulations';
+import { charge } from '../data/trial';
 
 const flagshipProjects = projects.filter((p) => p.isFlagship);
 
@@ -35,14 +37,17 @@ const Home = () => {
                         shipping Node.js APIs and PostgreSQL schemas for 10+ modules.
                     </motion.p>
                     <motion.div {...heroBeat(reduced, 0.24)} className="flex flex-wrap items-center gap-3">
-                        <PillLink to="/work" variant="solid">
-                            Read the case studies
+                        <PillLink to="/fit" variant="solid">
+                            Check my fit for your role
+                        </PillLink>
+                        <PillLink to="/work" variant="outline" icon={false}>
+                            Case studies
                         </PillLink>
                         <ResumeButton variant="outline" />
                     </motion.div>
                 </div>
                 <motion.div {...heroBeat(reduced, 0.32)}>
-                    <RunLog />
+                    <HeroTerminal />
                 </motion.div>
             </section>
 
@@ -66,7 +71,7 @@ const Home = () => {
                     index="01"
                     kicker="Selected work"
                     title="Four systems, written up in full"
-                    aside="Problem, architecture and what broke along the way. Three include a simulation you can run in the page."
+                    aside={`Problem, architecture and the numbers. ${simulationSummary}`}
                 />
                 <ol className="border-t border-border">
                     {flagshipProjects.map((project, index) => {
@@ -74,14 +79,14 @@ const Home = () => {
                         const metric = cs?.results?.[0];
                         return (
                             <motion.li key={project.slug} {...revealOnView(reduced, { delay: index * 0.05 })} className="border-b border-border">
-                                <Link
+                                <MorphLink
                                     to={`/work/${project.slug}`}
                                     className="group grid gap-x-8 gap-y-3 py-6 md:grid-cols-[2.5rem_1fr_11rem_8rem] md:items-baseline"
                                 >
                                     <span className="font-mono text-sm text-muted tnum">{String(index + 1).padStart(2, '0')}</span>
                                     <span>
                                         <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                                            <span className="font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-link md:text-[1.75rem]">
+                                            <span data-morph-title className="font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-link md:text-[1.75rem]">
                                                 {project.title}
                                             </span>
                                             <span className="text-sm text-muted">{project.subtitle}</span>
@@ -105,7 +110,7 @@ const Home = () => {
                                         <span className="tnum">{project.date}</span>
                                         <ArrowRight size={16} className="text-link transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                                     </span>
-                                </Link>
+                                </MorphLink>
                             </motion.li>
                         );
                     })}
@@ -117,8 +122,30 @@ const Home = () => {
                 </div>
             </section>
 
+            {/* Argue with it: the two pages that let a visitor test the claims */}
+            <section aria-label="Test me" className="grid border-y border-border md:grid-cols-2 md:divide-x md:divide-border">
+                <motion.div {...revealOnView(reduced)} className="flex flex-col items-start py-10 md:py-12 md:pr-10 lg:pr-14">
+                    <h2 className="mb-3 font-display text-2xl font-semibold tracking-tight md:text-3xl">Do I fit your role?</h2>
+                    <p className="mb-6 max-w-prose leading-relaxed text-muted">
+                        Paste a job description and get the evidence for each requirement, or a plain no. It includes a job I am clearly wrong for, so you can see it say so.
+                    </p>
+                    <PillLink to="/fit" variant="outline" className="mt-auto">
+                        Check a job description
+                    </PillLink>
+                </motion.div>
+                <motion.div {...revealOnView(reduced, { delay: 0.05 })} className="flex flex-col items-start border-t border-border py-10 md:border-t-0 md:py-12 md:pl-10 lg:pl-14">
+                    <h2 className="mb-3 font-display text-2xl font-semibold tracking-tight md:text-3xl">Or put me on trial</h2>
+                    <p className="mb-6 max-w-prose leading-relaxed text-muted">
+                        The charge: “{charge}” One side argues against me, the other brings exhibits, and you decide.
+                    </p>
+                    <PillLink to="/trial" variant="outline" className="mt-auto">
+                        Open the court
+                    </PillLink>
+                </motion.div>
+            </section>
+
             {/* Experience ledger beside the close */}
-            <section className="grid items-start gap-12 border-t border-border pt-14 md:pt-16 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+            <section className="grid items-start gap-12 pt-14 md:pt-16 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
                 <motion.div {...revealOnView(reduced)}>
                     <SectionHeading index="02" kicker="Experience" title="Where I've shipped" className="!mb-6" />
                     <ul className="border-t border-border">

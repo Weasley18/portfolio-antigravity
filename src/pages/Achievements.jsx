@@ -24,7 +24,7 @@ const Achievements = () => {
             </PageHeader>
 
             {/* Ratings */}
-            <section className="mb-14 md:mb-16">
+            <section id="ratings" className="mb-14 scroll-mt-24 md:mb-16">
                 <SectionHeading index="01" kicker="Competitive programming" title="Contest ratings" />
                 <div className="grid gap-5 md:grid-cols-2">
                     {ratings.map((r, i) => (
@@ -56,7 +56,7 @@ const Achievements = () => {
             </section>
 
             {/* Wins */}
-            <section className="mb-14 md:mb-16">
+            <section id="results" className="mb-14 scroll-mt-24 md:mb-16">
                 <SectionHeading index="02" kicker="Results" title="Contests and hackathons" />
                 <ol className="border-t border-border">
                     {wins.map((t, i) => (
@@ -90,7 +90,7 @@ const Achievements = () => {
             </section>
 
             {/* Certifications */}
-            <section>
+            <section id="certifications" className="scroll-mt-24">
                 <SectionHeading index="03" kicker="Certifications" title="Coursework outside the degree" />
                 <ul className="grid gap-5 md:grid-cols-3">
                     {certifications.map((c, i) => (

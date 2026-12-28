@@ -42,7 +42,7 @@ export const projects = [
         isFlagship: true,
         title: "SecPipe",
         subtitle: "Automated DevSecOps CI/CD Security Gate",
-        summary: "Eighteen security scanners merged into one CI gate that blocks a bad PR in under two minutes.",
+        summary: "Eighteen security scanners wired into one CI gate (16 run by default) that blocks a bad PR in under two minutes.",
         tags: ["Security", "Backend"],
         date: "September 2026",
         videoPdfLink: "https://drive.google.com/file/d/1baAZuI9mX4MzyX2s98NGNXes0ZJLz-jo/view?usp=sharing",

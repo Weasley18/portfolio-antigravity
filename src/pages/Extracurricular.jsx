@@ -46,7 +46,7 @@ const Extracurricular = () => {
             </PageHeader>
 
             {/* 01 · Maverick */}
-            <section className="mb-14 grid items-start gap-10 md:mb-16 lg:grid-cols-2 lg:gap-14">
+            <section id="maverick" className="scroll-mt-24 mb-14 grid items-start gap-10 md:mb-16 lg:grid-cols-2 lg:gap-14">
                 <motion.div {...revealOnView(reduced)}>
                     <SectionHeading index="01" kicker={maverick.host} title={maverick.event} className="!mb-5" />
                     <p className="mb-8 max-w-prose leading-relaxed text-muted">{maverick.body}</p>
@@ -72,7 +72,7 @@ const Extracurricular = () => {
             </section>
 
             {/* 02 · Workshops */}
-            <section className="mb-14 md:mb-16">
+            <section id="workshops" className="scroll-mt-24 mb-14 md:mb-16">
                 <SectionHeading index="02" kicker="Invited speaker" title="Workshops" />
                 <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
                     <motion.div {...revealOnView(reduced)}>

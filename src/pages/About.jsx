@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { education, personalInfo } from '../data';
-import { allSkills } from '../lib/skillUsage';
+import { provenSkills } from '../lib/skillUsage';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../lib/motion';
 import SectionHeading from '../components/ui/SectionHeading';
@@ -20,7 +20,7 @@ const INDEX = [
     { to: '/experience', title: 'Experience', body: 'Firedesk, IIT Roorkee and freelance work, with what each role shipped.' },
     { to: '/achievements', title: 'Achievements', body: 'Two first places, LeetCode and CodeChef ratings, 10+ hackathons, certifications.' },
     { to: '/extracurricular', title: 'Extracurricular', body: 'The Maverick 2025 pitch, workshops for 200+ students, MUNSoc organising.' },
-    { to: '/skills', title: 'Skills', body: `${allSkills.length} skills, each linked to the projects and roles that used it.` },
+    { to: '/skills', title: 'Skills', body: `${provenSkills.length} skills, each linked to the work that proves it.` },
 ];
 
 const About = () => {

@@ -243,8 +243,8 @@ export const caseStudies = {
         slug: "secpipe",
         title: "SecPipe",
         codename: "Fail Closed",
-        tagline: "Eighteen security scanners, one gate, and a PR verdict in under two minutes.",
-        villain: "Eighteen scanner reports that nobody reads.",
+        tagline: "Eighteen security scanners wired into one gate, with a verdict on every PR in under two minutes.",
+        villain: "A pile of scanner reports that nobody reads.",
         role: "Solo engineer: security and platform",
         timeline: "September 2026",
         stack: ["Python", "Bash", "GitHub Actions", "AWS", "Terraform", "Kubernetes", "Helm", "Kyverno", "Semgrep", "OWASP ZAP", "Prometheus"],
@@ -270,12 +270,12 @@ export const caseStudies = {
             ],
         },
 
-        problem: "Security tooling usually arrives as a pile of separate scanners, each with its own report format and its own idea of severity. Run eighteen of them and you get eleven thousand findings, most of them the same three problems seen from different angles, and developers learn to scroll past all of it. I built a deliberately vulnerable FastAPI notes app (JWT, Argon2, TOTP 2FA) with 14 planted flaws, from a fake AWS key in git history to a privileged container on :latest, and set out to build one gate that catches them, merges the noise into one verdict, and blocks a pull request fast enough that nobody tries to route around it.",
+        problem: "Security tooling usually arrives as a pile of separate scanners, each with its own report format and its own idea of severity. Run them all and you get eleven thousand findings, most of them the same three problems seen from different angles, and developers learn to scroll past all of it. I built a deliberately vulnerable FastAPI notes app (JWT, Argon2, TOTP 2FA) with 14 planted flaws, from a fake AWS key in git history to a privileged container on :latest, and set out to build one gate that catches them, merges the noise into one verdict, and blocks a pull request fast enough that nobody tries to route around it.",
 
         approach: [
             {
                 heading: "Five jobs, eighteen scanners",
-                body: "secrets (Gitleaks over the full git history), SAST (Semgrep with custom taint rules, Bandit), SCA (OSV-Scanner, pip-audit, licences), IaC (Checkov with custom policies, Trivy config, Kubescape, zizmor) and build-scan (Hadolint, Trivy image, Syft SBOM) run in parallel in GitHub Actions.",
+                body: "Eighteen are wired in and 16 run by default, because Snyk and SonarCloud skip without a token. They run as five parallel jobs in GitHub Actions: secrets (Gitleaks over the full git history), SAST (Semgrep with custom taint rules, Bandit), SCA (OSV-Scanner, pip-audit, licences), IaC (Checkov with custom policies, Trivy config, Kubescape, zizmor) and build-scan (Hadolint, Trivy image, Syft SBOM).",
             },
             {
                 heading: "One aggregator, three merge rules",
@@ -309,7 +309,7 @@ export const caseStudies = {
             parts: [
                 { id: "infra", kind: "slab", size: [4.2, 0.34, 2.6], pos: [0, 0.17, 0], explode: [0, -0.9, 0], stage: 3, tone: "steel", label: "AWS + Kubernetes", note: "Terraform · Helm · Kyverno" },
                 { id: "obs", kind: "ring", size: [2.35, 0.05, 0], pos: [0, 0.65, 0], explode: [0, -0.35, 0], stage: 3, tone: "blue", label: "Prometheus · Grafana · Loki", note: "alerts & logs" },
-                { id: "scanners", kind: "rack", size: [3.4, 0.62, 1.9], pos: [0, 0.65, 0], explode: [-1.6, 0.2, 0.8], stage: 2, tone: "blue", label: "18 scanners", note: "secrets · SAST · SCA · IaC · build" },
+                { id: "scanners", kind: "rack", size: [3.4, 0.62, 1.9], pos: [0, 0.65, 0], explode: [-1.6, 0.2, 0.8], stage: 2, tone: "blue", label: "18 scanners, 16 by default", note: "secrets · SAST · SCA · IaC · build" },
                 { id: "agg", kind: "slab", size: [3.0, 0.44, 1.7], pos: [0, 1.18, 0], explode: [1.6, 0.6, 0.8], stage: 1, tone: "garnet", label: "Python aggregator", note: "union-find · EPSS/KEV · policy" },
                 { id: "gate", kind: "core", size: [1.7, 0.2, 1.7], pos: [0, 1.5, 0], explode: [0, 1.4, 0.6], stage: 1, tone: "gold", label: "Release gate", note: "Cosign + SBOM · fails closed" },
                 { id: "ci", kind: "slab", size: [2.4, 0.26, 1.4], pos: [0, 1.73, 0], explode: [0, 2.5, 0], stage: 0, tone: "steel", label: "GitHub Actions", note: "runs on every PR" },
@@ -468,6 +468,9 @@ export const caseStudies = {
                 { name: "Advisor", fields: ["id", "name", "chromaCollectionId"] },
             ],
         },
+
+        simulation: "finsaathi",
+        simIntro: "Text yourself a bank message, find the odd expense, then ask whether you can afford a trip. Turn the Python service off along the way and see what the fallback misses.",
 
         apiCard: {
             method: "POST",

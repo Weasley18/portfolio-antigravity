@@ -1,5 +1,6 @@
 export const experience = [
     {
+        id: "firedesk",
         role: "Software Engineering Intern",
         company: "Firedesk (Leistung Technologies)",
         location: "On-Campus",
@@ -12,6 +13,7 @@ export const experience = [
         ]
     },
     {
+        id: "iit-roorkee",
         role: "Summer Research Intern",
         company: "Indian Institute of Technology Roorkee",
         location: "Remote",
@@ -22,6 +24,7 @@ export const experience = [
         ]
     },
     {
+        id: "freelance",
         role: "Freelance Web Developer",
         company: "Independent (evolvexcse.in, enngee.in)",
         location: "Remote",

@@ -20,7 +20,7 @@ const Experience = () => {
             {/* The tab row's rule doubles as the ledger's top rule */}
             <Timeline items={experience} topRule={false} />
 
-            <section className="pt-14 md:pt-16">
+            <section id="education" className="scroll-mt-10 pt-14 md:pt-16">
                 <SectionHeading kicker="Education" title="Where I studied" />
                 <ul className="border-t border-border">
                     {education.map((edu) => (

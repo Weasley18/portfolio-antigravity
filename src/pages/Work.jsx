@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ExternalLink, Github, ArrowRight, PlayCircle } from 'lucide-react';
 import { projects, caseStudies } from '../data';
+import { simulationSummary } from '../lib/simulations';
+import MorphLink from '../components/ui/MorphLink';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../lib/motion';
 import SectionHeading from '../components/ui/SectionHeading';
@@ -23,12 +25,12 @@ const FlagshipCard = ({ project, index, reduced }) => {
 
     return (
         <motion.li {...revealOnView(reduced, { delay: index * 0.05 })}>
-            <NotebookCard as={Link} to={`/work/${project.slug}`} interactive className="flex h-full flex-col p-6 md:p-8">
+            <NotebookCard as={MorphLink} to={`/work/${project.slug}`} interactive className="flex h-full flex-col p-6 md:p-8">
                 <div className="mb-5 flex items-baseline justify-between gap-4 font-mono text-xs text-muted">
                     <span className="tnum">{String(index + 1).padStart(2, '0')}</span>
                     <span className="tnum">{project.date}</span>
                 </div>
-                <h3 className="font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-link md:text-3xl">{project.title}</h3>
+                <h3 data-morph-title className="w-fit font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-link md:text-3xl">{project.title}</h3>
                 <p className="mb-3 text-sm text-muted">{project.subtitle}</p>
                 <p className="mb-6 leading-relaxed">{cs?.tagline || project.summary}</p>
                 {results.length > 0 && (
@@ -108,7 +110,7 @@ const Work = () => {
             <PageHeader
                 eyebrow="Work"
                 title={`${projects.length} projects. Four of them written up in full.`}
-                lede="The case studies cover the problem, the architecture, what broke and the numbers, and most include a simulation you can run in the page. The rest are earlier builds and hackathon projects."
+                lede={`The case studies cover the problem, the architecture and the numbers. ${simulationSummary} The rest are earlier builds and hackathon projects.`}
             />
 
             <section className="mb-14 md:mb-16">
