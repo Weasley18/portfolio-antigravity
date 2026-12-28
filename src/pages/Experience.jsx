@@ -9,7 +9,7 @@ const Experience = () => {
     return (
         <div>
             <PageHeader
-                keycap="E"
+               
                 title="From graph research at IIT Roorkee to production APIs at Firedesk."
                 lede="Three roles, newest first, with what each one shipped. Education is at the bottom."
                 className="!mb-0"

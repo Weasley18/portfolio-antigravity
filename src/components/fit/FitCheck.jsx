@@ -7,6 +7,7 @@ import { sampleJobs } from '../../data/sampleJobs';
 import { LEVEL_LABEL } from '../../data/evidence';
 import { personalInfo } from '../../data/personalInfo';
 import { buttonClass } from '../../lib/buttonClass';
+import Glasses from '../ui/Glasses';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 
 const STATE = {
@@ -132,7 +133,7 @@ export default function FitCheck() {
                 <div className="flex flex-wrap items-center gap-2.5 bg-surface px-5 py-4">
                     <span className="mr-1 font-semibold">No job description handy? Try one:</span>
                     {sampleJobs.map((s) => (
-                        <button key={s.id} type="button" onClick={() => check(s.text)} className="cap min-h-[38px] px-3.5 font-bold">
+                        <button key={s.id} type="button" onClick={() => check(s.text)} className="press min-h-[38px] px-3.5 font-bold">
                             {s.label}
                         </button>
                     ))}
@@ -186,8 +187,9 @@ export default function FitCheck() {
             )}
 
             <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-                <div>
-                    <h2 ref={heading} tabIndex={-1} className="font-display text-4xl font-black leading-[0.95] outline-none md:text-3xl">
+                <Glasses lens={[String(counts.evidence), String(counts.total)]} className="h-auto w-36" />
+                <div className="mr-auto">
+                    <h2 ref={heading} tabIndex={-1} className="font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em] outline-none md:text-3xl">
                         Evidence for {counts.evidence} of {counts.total} requirements
                     </h2>
                     <p className="mt-1 text-muted">

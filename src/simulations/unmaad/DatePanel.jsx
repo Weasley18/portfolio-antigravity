@@ -32,7 +32,7 @@ export default function DatePanel() {
         <div className="p-5 @2xl:p-6">
             <div className="mb-6">
                 <label htmlFor="unmaad-date" className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="font-display text-4xl font-black leading-[0.95]">As of {nice(d.date)}</span>
+                    <span className="font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em]">As of {nice(d.date)}</span>
                     <span className="text-sm text-text-secondary tnum">
                         {d.left} {d.left === 1 ? 'day' : 'days'} to the festival
                     </span>

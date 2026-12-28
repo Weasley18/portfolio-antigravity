@@ -180,7 +180,7 @@ export default function EvalPanel() {
             </div>
 
             <div>
-                <h3 className="font-display text-5xl font-black">Testing the tests</h3>
+                <h3 className="font-display text-4xl font-extrabold">Testing the tests</h3>
                 <p className="mb-3 max-w-3xl leading-relaxed text-text-secondary">
                     Real runs found three bugs, all in the harness rather than the model. Flip each one between the buggy harness and the fix.
                 </p>

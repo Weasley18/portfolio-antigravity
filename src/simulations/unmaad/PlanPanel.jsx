@@ -41,7 +41,7 @@ export default function PlanPanel() {
             </div>
             <div>
                 <div aria-live="polite" className="mb-5">
-                    <p className="font-display text-7xl font-black leading-none tnum">{lakh(p.collected)}</p>
+                    <p className="font-display text-6xl font-extrabold leading-none tracking-[-0.03em] tnum">{lakh(p.collected)}</p>
                     <p className="mt-1 text-text-secondary">
                         collected before the 2027 festival, {change >= 0 ? `${change}% above` : `${-change}% below`} the simulated {lakh(LAST_YEAR)} of 2025
                     </p>

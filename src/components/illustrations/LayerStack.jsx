@@ -3,14 +3,9 @@ import { motion } from 'framer-motion';
 import { Check, RotateCcw, TriangleAlert, Zap } from 'lucide-react';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import { EASE_OUT } from '../../lib/motion';
+import { refresh } from '../../lib/gaze';
+import Glasses from '../ui/Glasses';
 
-// Key colours by role. Parts that can't be broken are flat plates, not keys.
-const TONE = {
-    garnet: { '--c': '#ff9a7d', '--cs': '#b84f30' },
-    blue: { '--c': '#8cc5ff', '--cs': '#2b6cae' },
-    gold: { '--c': '#ffd766', '--cs': '#b07f00' },
-    steel: { '--c': '#e4e8ed', '--cs': '#8f99a6' },
-};
 const STEP_TEXT = { bad: 'text-accent', warn: 'text-warn', good: 'text-ok' };
 const STEP_MS = 950;
 
@@ -20,7 +15,8 @@ const STEP_MS = 950;
  * `exploded.parts` (grouped by `stage`, top stage first).
  *
  * Parts with an entry in `failures` can be broken. The steps then light up
- * the part they happen in. With reduced motion the whole list shows at once.
+ * the part they happen in, and the glasses on top watch it happen. With reduced
+ * motion the whole list shows at once.
  */
 const LayerStack = ({ parts = [], caption, failures = {} }) => {
     const reduced = usePrefersReducedMotion();
@@ -56,10 +52,18 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
     const shown = mode ? mode.steps.slice(0, step) : [];
     const now = shown[shown.length - 1];
     const done = mode && step >= mode.steps.length;
+    const live = done ? null : now?.at;
+
+    // The eyes follow the trouble from part to part
+    const list = useRef(null);
+    useEffect(refresh, [live]);
+    const watch = () => (live ? list.current?.querySelector(`[data-part="${live}"]`) : null);
+    const lens = done && mode.outcome.tone === 'good' ? ['^', '^'] : undefined;
 
     return (
-        <figure className="rounded-2xl bg-case p-4 text-case-ink md:p-6">
-            <ol className="case flex flex-col gap-3">
+        <figure className="relative mt-10 rounded-[22px_22px_44px_44px] border-[5px] border-ink bg-card p-4 pb-7 pt-12 md:p-6 md:pb-9 md:pt-14">
+            <Glasses lens={lens} target={watch} className="absolute -top-11 right-6 h-auto w-32 md:-top-14 md:right-9 md:w-40" />
+            <ol ref={list} className="flex flex-col gap-2.5">
                 {stages.map((stage, i) => {
                     const row = parts.filter((p) => p.stage === stage).sort((a, b) => a.pos[0] - b.pos[0]);
                     return (
@@ -74,10 +78,9 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                         >
                             {row.map((part) => {
                                 const can = Boolean(failures[part.id]);
-                                const live = now?.at === part.id;
-                                const ring = live ? (now.tone === 'bad' ? 'outline outline-[3px] outline-offset-2 outline-[#ff7452]' : 'outline outline-[3px] outline-offset-2 outline-white') : '';
-                                const cls = `h-full w-full rounded-xl px-3 py-3 text-left md:px-4 ${ring}`;
-                                const style = TONE[part.tone] || TONE.steel;
+                                const hit = live === part.id;
+                                const ring = hit ? (now.tone === 'bad' ? '!bg-accent-tint !text-ink outline outline-[3px] outline-offset-2 outline-accent' : '!bg-tint !text-ink outline outline-[3px] outline-offset-2 outline-link') : '';
+                                const cls = `h-full w-full px-3 py-3 text-left md:px-4 ${ring}`;
                                 const body = (
                                     <>
                                         <span className="flex items-start justify-between gap-2">
@@ -91,11 +94,11 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                                     </>
                                 );
                                 return can ? (
-                                    <button key={part.id} type="button" onClick={() => pick(part.id)} aria-pressed={picked === part.id} style={style} className={`cap cap-key ${picked === part.id ? 'down' : ''} ${cls}`}>
+                                    <button key={part.id} type="button" onClick={() => pick(part.id)} aria-pressed={picked === part.id} data-part={part.id} className={`press ${picked === part.id && !hit ? 'press-solid' : ''} ${cls}`}>
                                         {body}
                                     </button>
                                 ) : (
-                                    <div key={part.id} style={style} className={`flat-key ${cls}`}>
+                                    <div key={part.id} data-part={part.id} className={`rounded-[11px_11px_18px_18px] bg-surface ${cls}`}>
                                         {body}
                                     </div>
                                 );
@@ -108,20 +111,20 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
             {breakable && (
                 <div ref={panel} className="js-only mt-5" aria-live="polite">
                     {!picked && (
-                        <p className="flex items-center gap-2 text-case-muted">
-                            <Zap size={14} aria-hidden="true" className="shrink-0" /> Press a key with this mark to break that part, and see what the system does.
+                        <p className="flex items-center gap-2 text-muted">
+                            <Zap size={14} aria-hidden="true" className="shrink-0" /> Press a part with this mark to break it, and watch what the system does.
                         </p>
                     )}
                     {picked && (
                         <>
-                            <div className="case mb-4 flex flex-wrap gap-2.5">
+                            <div className="mb-4 flex flex-wrap gap-2.5">
                                 {failures[picked].map((f) => (
                                     <button
                                         key={f.id}
                                         type="button"
                                         aria-pressed={mode?.id === f.id}
                                         onClick={() => start(f)}
-                                        className={`cap min-h-[40px] px-3.5 text-left font-bold ${mode?.id === f.id ? 'down' : ''}`}
+                                        className={`press min-h-[42px] px-3.5 py-1.5 text-left font-bold leading-tight ${mode?.id === f.id ? 'press-solid' : ''}`}
                                     >
                                         {f.state}
                                     </button>
@@ -131,7 +134,7 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                                 </button>
                             </div>
                             {mode ? (
-                                <ol className="space-y-1.5 rounded-xl bg-card p-4 text-ink">
+                                <ol className="space-y-1.5 rounded-xl bg-surface p-4">
                                     {shown.map((s, i) => (
                                         <li key={i} className="flex gap-3 leading-relaxed">
                                             <span className="w-4 shrink-0 text-right text-muted tnum">{i + 1}</span>
@@ -140,10 +143,10 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                                     ))}
                                 </ol>
                             ) : (
-                                <p className="text-case-muted">Choose how it fails.</p>
+                                <p className="text-muted">Choose how it fails.</p>
                             )}
                             {done && (
-                                <div className="mt-3 flex gap-3 rounded-xl bg-card p-4 text-ink">
+                                <div className="mt-3 flex gap-3 rounded-xl bg-surface p-4">
                                     {mode.outcome.tone === 'good' ? (
                                         <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-ok" />
                                     ) : (
@@ -159,7 +162,7 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                     )}
                 </div>
             )}
-            {caption && <figcaption className="mt-4 text-[15px] text-case-muted">{caption}. Request path runs top to bottom.</figcaption>}
+            {caption && <figcaption className="mt-4 text-[15px] text-muted">{caption}. Request path runs top to bottom.</figcaption>}
         </figure>
     );
 };

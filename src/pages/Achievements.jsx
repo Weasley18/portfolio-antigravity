@@ -16,7 +16,7 @@ const Achievements = () => {
     return (
         <div>
             <PageHeader
-                keycap="C"
+                lens={['1st', '1st']}
                 title="Two first places, two contest ratings, ten-plus hackathons."
                 lede="Competitive programming ratings, contest results and the certifications earned outside the degree."
             >
@@ -39,7 +39,7 @@ const Achievements = () => {
                                     </span>
                                 )}
                             </div>
-                            <p className="mb-6 font-display text-7xl font-black leading-none md:text-8xl">
+                            <p className="mb-6 font-display text-6xl font-extrabold leading-none tracking-[-0.03em] md:text-7xl">
                                 <AnimatedValue value={String(r.rating)} />
                             </p>
                             <dl className="grid grid-cols-3 gap-3 border-t border-border pt-4">
@@ -65,7 +65,7 @@ const Achievements = () => {
                             {...revealOnView(reduced, { delay: i * 0.04 })}
                             className="grid gap-x-8 gap-y-2 border-b border-border py-6 md:grid-cols-[6rem_1fr_9rem] md:items-baseline"
                         >
-                            <p className="font-display text-5xl font-black leading-none text-accent">{t.rank}</p>
+                            <p className="font-display text-4xl font-extrabold leading-none tracking-[-0.025em] text-accent">{t.rank}</p>
                             <div>
                                 <h3 className="text-lg font-extrabold tracking-[-0.015em]">{t.title}</h3>
                                 <p className="mb-2 text-sm text-muted">{t.org}</p>

@@ -1,8 +1,7 @@
 /* Self-hosted, so the site makes no third-party requests. Browsers only fetch
-   a subset when the page uses a character in it. Sofia Sans has no ₹, so that
+   a subset when the page uses a character in it. Gabarito has no ₹, so that
    one comes from Plex. */
-@import '@fontsource-variable/sofia-sans/wght.css';
-@import '@fontsource-variable/sofia-sans-extra-condensed/wght.css';
+@import '@fontsource-variable/gabarito/wght.css';
 @import '@fontsource/ibm-plex-sans/latin-ext-600.css';
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-500.css';

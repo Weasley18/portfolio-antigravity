@@ -20,13 +20,11 @@ const states = {
         await page.keyboard.press('Control+k');
         await page.getByRole('combobox').fill('re');
     },
-    'a key and the terminal': async (page) => {
+    'a project looked at': async (page) => {
         await page.goto('/');
         await page.waitForLoadState('networkidle');
-        await page.getByRole('button', { name: /^V\s+Vaani/ }).click();
-        await page.getByRole('button', { name: 'Open Vaani' }).waitFor();
-        await page.getByRole('button', { name: /^\/\s+Type/ }).click();
-        await page.getByRole('log').waitFor();
+        await page.getByRole('list', { name: 'Projects' }).getByRole('link', { name: 'SecPipe' }).hover();
+        await page.getByRole('img', { name: /Glasses showing/ }).waitFor();
     },
     'Vaani with the line cut': async (page) => {
         await page.goto('/work/vaani#try-it');

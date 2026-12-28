@@ -6,7 +6,7 @@ const CAREER_PAGES = [
     { to: '/extracurricular', label: 'Extracurricular' },
 ];
 
-/** The row of keys shared by the three career pages. */
+/** The tabs shared by the three career pages. */
 const CareerTabs = ({ className = '' }) => {
     const { pathname } = useLocation();
     return (
@@ -18,7 +18,7 @@ const CareerTabs = ({ className = '' }) => {
                         key={p.to}
                         to={p.to}
                         aria-current={on ? 'page' : undefined}
-                        className={`cap ${on ? 'cap-solid down' : ''} inline-flex h-10 shrink-0 items-center px-4 font-bold`}
+                        className={`press ${on ? 'press-solid' : ''} inline-flex h-11 shrink-0 items-center px-4 font-bold`}
                     >
                         {p.label}
                     </Link>

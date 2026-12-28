@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { X } from 'lucide-react';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import { EASE_OUT } from '../../lib/motion';
 import useRunAction from '../../lib/useRunAction';
@@ -43,11 +42,11 @@ const Output = ({ l }) => {
 };
 
 /**
- * The home page's screen in typing mode: a results log of real project numbers,
- * styled like CI output, with a prompt that works. Always dark, in both themes.
- * The page's height never changes, so the panel scrolls inside.
+ * A results log of real project numbers, styled like CI output, with a prompt
+ * that works. Always dark, in both themes. It fills whatever height it is given
+ * and scrolls inside, so running a command never moves the page.
  */
-const Terminal = ({ onExit }) => {
+const Terminal = () => {
     const reduced = usePrefersReducedMotion();
     const runAction = useRunAction();
     const [entries, setEntries] = useState([]);
@@ -59,10 +58,15 @@ const Terminal = ({ onExit }) => {
     const input = useRef(null);
     const body = useRef(null);
 
-    // Typing starts straight away, except on phones, where it would raise the
-    // on-screen keyboard before anyone has seen the page
     useEffect(() => {
-        if (window.matchMedia('(pointer: fine)').matches) input.current?.focus();
+        const onKey = (e) => {
+            if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+            if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+            e.preventDefault();
+            input.current?.focus();
+        };
+        document.addEventListener('keydown', onKey);
+        return () => document.removeEventListener('keydown', onKey);
     }, []);
 
     useEffect(() => {
@@ -104,21 +108,18 @@ const Terminal = ({ onExit }) => {
             cursor.current = Math.max(0, Math.min(past.current.length, cursor.current + (e.key === 'ArrowUp' ? -1 : 1)));
             change(past.current[cursor.current] ?? '');
         } else if (e.key === 'Escape') {
-            onExit();
+            input.current.blur();
         }
     };
 
     return (
         <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-case text-case-ink">
-            <div className="flex items-center justify-between border-b border-case-line py-1.5 pl-4 pr-1.5 font-mono text-[13px] text-case-muted">
+            <div className="flex items-center justify-between border-b border-case-line px-4 py-3 font-mono text-[13px] text-case-muted">
                 <span>results.log</span>
                 <span className="flex items-center gap-3 tnum">
-                    <span className="hidden sm:inline">
+                    <span>
                         {results.length} results · {gaps} with known gaps
                     </span>
-                    <button type="button" onClick={onExit} aria-label="Close the terminal" className="grid h-9 w-9 place-items-center rounded-md hover:bg-white/[0.08] hover:text-case-ink">
-                        <X size={17} aria-hidden="true" />
-                    </button>
                 </span>
             </div>
 
@@ -200,7 +201,7 @@ const Terminal = ({ onExit }) => {
                         className="relative h-11 w-full bg-transparent text-base text-case-ink caret-white outline-none placeholder:text-case-muted sm:text-[13px]"
                     />
                 </span>
-                <kbd className="hidden text-[13px] text-case-muted sm:block [@media(pointer:coarse)]:hidden">esc to leave</kbd>
+                <kbd className="hidden text-[13px] text-case-muted sm:block [@media(pointer:coarse)]:hidden">press / to type</kbd>
             </form>
             <ul className="hidden gap-2 overflow-x-auto border-t border-case-line px-4 py-2 [@media(pointer:coarse)]:flex">
                 {CHIPS.map((c) => (

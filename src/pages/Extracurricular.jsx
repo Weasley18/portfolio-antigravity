@@ -38,7 +38,7 @@ const Extracurricular = () => {
     return (
         <div>
             <PageHeader
-                keycap="X"
+               
                 title="Pitching, teaching and organising."
                 lede="A startup pitch to six angel investors, workshops for 200+ students, and organising roles at MUNSoc."
             >
@@ -59,7 +59,7 @@ const Extracurricular = () => {
                             <div key={k}>
                                 <dt className="sr-only">{k}</dt>
                                 <dd>
-                                    <span className="block font-display text-5xl font-black leading-none">{v}</span>
+                                    <span className="block font-display text-4xl font-extrabold leading-none tracking-[-0.025em]">{v}</span>
                                     <span className="block text-sm text-muted">{k}</span>
                                 </dd>
                             </div>
@@ -76,7 +76,7 @@ const Extracurricular = () => {
                 <SectionHeading title="Workshops" />
                 <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
                     <motion.div {...revealOnView(reduced)}>
-                        <p className="mb-6 font-display text-8xl font-black leading-none md:text-9xl">
+                        <p className="mb-6 font-display text-7xl font-extrabold leading-none tracking-[-0.03em] md:text-8xl">
                             {workshops.count}+
                             <span className="mt-1 block font-sans text-base font-normal tracking-normal text-muted">students mentored</span>
                         </p>

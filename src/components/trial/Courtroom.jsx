@@ -124,7 +124,7 @@ export default function Courtroom() {
                     <div ref={log} role="log" aria-label="Transcript" tabIndex={0} className="h-[21rem] overflow-y-auto px-5 py-6 md:px-7 [scrollbar-width:thin]">
                         {phase === 'charge' ? (
                             <div className="flex h-full max-w-lg flex-col justify-center">
-                                <p className="mb-2 font-display text-4xl font-black leading-[0.95]">You are the jury.</p>
+                                <p className="mb-2 font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em]">You are the jury.</p>
                                 <p className="leading-relaxed text-muted">
                                     Six short speeches, up to three questions from you, then a vote. It takes about 90 seconds, and nothing moves until you say so.
                                 </p>
@@ -182,7 +182,7 @@ export default function Courtroom() {
                                                                 type="button"
                                                                 disabled={!left || state.asked.includes(q.id)}
                                                                 onClick={send('ask', { id: q.id })}
-                                                                className="cap min-h-[44px] w-full !bg-surface px-3.5 py-2 text-left font-bold leading-snug"
+                                                                className="press min-h-[44px] w-full px-3.5 py-2 text-left font-bold leading-snug"
                                                             >
                                                                 {q.q}
                                                             </button>
@@ -222,7 +222,7 @@ export default function Courtroom() {
 
                         {phase === 'verdict' && (
                             <div>
-                                <h2 ref={verdictRef} tabIndex={-1} className="mb-2 font-display text-4xl font-black leading-[0.95] outline-none">
+                                <h2 ref={verdictRef} tabIndex={-1} className="mb-2 font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em] outline-none">
                                     {verdict.title}
                                 </h2>
                                 <p className="mb-5 max-w-prose leading-relaxed text-muted">{verdict.body}</p>

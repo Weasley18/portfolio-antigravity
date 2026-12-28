@@ -15,7 +15,7 @@ const DepthControl = ({ depth }) => (
                 type="button"
                 aria-pressed={depth === d.id}
                 onClick={() => depthStore.set(d.id)}
-                className={`cap h-9 whitespace-nowrap px-3 text-[15px] font-bold ${depth === d.id ? 'cap-solid down' : ''}`}
+                className={`press h-9 whitespace-nowrap px-3 text-[15px] font-bold leading-none ${depth === d.id ? 'press-solid' : ''}`}
             >
                 {d.label}
             </button>

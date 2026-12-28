@@ -17,8 +17,8 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['"Sofia Sans Variable"', '"Sofia Sans"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
-                display: ['"Sofia Sans Extra Condensed Variable"', '"Sofia Sans Extra Condensed"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                sans: ['"Gabarito Variable"', 'Gabarito', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                display: ['"Gabarito Variable"', 'Gabarito', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
                 mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
             },
             colors: {
@@ -51,6 +51,7 @@ module.exports = {
                     coolSoft: 'var(--accent-tint)',
                 },
                 tint: 'var(--tint)',
+                look: 'var(--look)',
                 ok: token('--ok'),
                 warn: token('--warn'),
                 sage: token('--ok'),
@@ -58,12 +59,12 @@ module.exports = {
                 garnet: token('--fill'),
                 blau: token('--fill'),
                 border: token('--border'),
-                // The keyboard's case: dark in both themes, like a real one
+                // Terminals and simulation title bars: dark in both themes
                 case: {
                     DEFAULT: token('--case'),
                     line: token('--case-line'),
-                    ink: '#eef0f3',
-                    muted: '#aeb5c0',
+                    ink: '#eef5ff',
+                    muted: '#b0bfdf',
                 },
             },
             maxWidth: {

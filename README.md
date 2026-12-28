@@ -2,15 +2,17 @@
 
 My portfolio: React and Vite, prerendered to plain HTML, hosted on GitHub Pages.
 
-The site is a keyboard. Press a key to see a project, and press it again to open it. Underneath is an idea from the About page: "I like systems that explain themselves when they fail." So the site can also be queried, tested, argued with and broken.
+The site wears my glasses. The eyes follow you, the lenses show what a project is about, and each project tints the whole page. Underneath is a line from the About page: "I like systems that explain themselves when they fail." So the site can also be queried, tested, argued with and broken.
+
+This is the glasses version, on the `glasses` branch. The keyboard version is on `interactive-portfolio`. They share everything except the design.
 
 | Where | What |
 |---|---|
-| Home | The keyboard. Coloured keys are projects, labelled keys are pages. `N` is night mode, `M` turns key sounds on. |
-| Home, `/` | The screen becomes a terminal. Type `help`, or `Esc` to leave. |
+| Home | Point at a project, or tab to it, and the glasses look at it with you. On a phone, tap once to look and again to open. |
+| Home, `/` | The results log is a working terminal. Type `help`. |
 | `/fit` | Paste a job description and get evidence for and against me. A lookup, in the browser. |
 | `/trial` | A scripted courtroom: two counsel, real exhibits, your vote. |
-| `/work/*` | Case studies. `1` to `6` jump to a section, the arrow keys change project, `Esc` goes home. Each has a reading-depth switch, architecture you can break, and a simulation. |
+| `/work/*` | Case studies with a reading-depth switch, architecture you can break while the glasses watch, and simulations. |
 | Anywhere | `Ctrl/Cmd+K` searches pages, projects and skills. |
 | 404 | Take a penalty. |
 
@@ -37,7 +39,7 @@ Set `CHROME_PATH` to use a browser Playwright didn't install.
 ## Change it
 
 - **A claim about me:** edit `src/data/evidence.js`. The terminal, fit check, trial and skills page all read from it. Every claim needs a source, and the build check fails if that page or section doesn't exist.
-- **What a key does, or a project's colour:** `src/data/keys.js`.
+- **What the lenses show for a project, and its colours:** `src/data/looks.js`.
 - **A project:** add it to `src/data/projects.js`. For a full page, give it a `slug` and an entry in `src/data/caseStudies.js`. Its page, sitemap entry and palette item follow.
 - **The Unmaad simulation:** `src/simulations/unmaad/season.js` was recorded by running that repo's metrics engine for every day of its sample season. If the engine changes, record it again. The tests compare it with the checkpoints in that repo's README.
 - **The Vaani simulation:** `src/simulations/vaani/line.js` models the recovery rules in that repo's design notes. If the rules change there, change them here.

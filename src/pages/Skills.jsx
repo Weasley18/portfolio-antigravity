@@ -23,7 +23,7 @@ const Inspector = ({ skill }) => {
     return (
         <div>
             <p className="mb-1 text-[15px] text-muted">{skill.category}</p>
-            <h2 className="mb-5 font-display text-4xl font-black leading-[0.95]">{skill.name}</h2>
+            <h2 className="mb-5 font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em]">{skill.name}</h2>
             {skill.usedIn.length ? (
                 <>
                     <p className="mb-3 text-sm text-muted">
@@ -34,7 +34,7 @@ const Inspector = ({ skill }) => {
                             <li key={u.key}>
                                 <Link
                                     to={u.to}
-                                    className="cap group flex items-center justify-between gap-3 px-4 py-3"
+                                    className="press group flex items-center justify-between gap-3 px-4 py-3"
                                 >
                                     <span>
                                         <span className="block text-sm font-medium">{u.title}</span>
@@ -73,7 +73,7 @@ const Skills = () => {
     return (
         <div>
             <PageHeader
-                keycap="K"
+                lens={[provenSkills.length, unprovenSkills.length].map(String)}
                 title="Every skill, traced to where it was used."
                 lede={`${provenSkills.length} skills link to the project, role or contest that proves them. Another ${unprovenSkills.length} have no proof here yet, so they are listed apart.`}
             />
@@ -106,7 +106,7 @@ const Skills = () => {
                                                         type="button"
                                                         onClick={() => choose(s)}
                                                         aria-pressed={on}
-                                                        className={`cap inline-flex h-10 items-center gap-2 px-3.5 font-bold ${on ? 'cap-solid down' : ''}`}
+                                                        className={`press inline-flex h-10 items-center gap-2 px-3.5 font-bold ${on ? 'press-solid' : ''}`}
                                                     >
                                                         {s.name}
                                                         {s.usedIn.length > 0 && (

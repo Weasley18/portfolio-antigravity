@@ -170,7 +170,7 @@ export default function AggregatorPanel() {
                 {decided && (
                     <div className="rounded-2xl border border-border bg-case p-4 text-white" role="status">
                         <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#e3b341]">secpipe gate · branch main · block_at_or_above: medium</p>
-                        <p className="mt-1 font-display text-6xl font-black">exit 1 · blocked</p>
+                        <p className="mt-1 font-display text-5xl font-extrabold">exit 1 · blocked</p>
                         <p className="mt-1 leading-snug text-white/85">
                             {blocking.length} of {groups.length} findings block. In the real run the same rules took 11,223 raw results to 7,516 unique (−33%).
                         </p>

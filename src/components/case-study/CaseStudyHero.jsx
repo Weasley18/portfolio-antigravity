@@ -1,44 +1,37 @@
 import { Link } from 'react-router-dom';
-import { ExternalLink, Github, PlayCircle } from 'lucide-react';
-import { keyStyle, projectKey } from '../../data/keys';
+import { ArrowLeft, ExternalLink, Github, PlayCircle } from 'lucide-react';
+import { looks } from '../../data/looks';
 import { buttonClass } from '../../lib/buttonClass';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
+import Glasses from '../ui/Glasses';
 import StickerTag from '../ui/StickerTag';
-import KeyCap from '../ui/KeyCap';
 
-/** The project's key, seen up close: one large plate in its colour. */
+/** The project seen through the glasses. The page around it takes its tint in Layout. */
 const CaseStudyHero = ({ slug, title, tagline, role, timeline, tags = [], links = {}, illustration }) => {
     const reduced = usePrefersReducedMotion();
-    const key = projectKey(slug);
     return (
-        <header className="pb-6">
-            <Link to="/" className="group mb-5 inline-flex min-h-[44px] items-center gap-3 font-bold">
-                <span aria-hidden="true" className="cap cap-mod inline-grid h-8 place-items-center px-2.5 text-[15px] leading-none">
-                    esc
-                </span>
-                <span className="decoration-2 underline-offset-4 group-hover:underline">Back to the keyboard</span>
+        <header className="pb-8">
+            <Link to="/work" className="mb-6 inline-flex min-h-[44px] items-center gap-2 font-bold underline-offset-4 hover:underline">
+                <ArrowLeft size={18} aria-hidden="true" />
+                All work
             </Link>
+            <div className="bleed mb-10 px-4 md:mb-12">
+                <Glasses arms lens={looks[slug]?.lens} className="mx-auto h-auto w-full max-w-[40rem]" />
+            </div>
 
-            <div style={keyStyle(key)} className="plate grid items-end gap-10 rounded-3xl p-6 md:p-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+            <div className="grid items-end gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
                 <div className="min-w-0">
-                    <div className="mb-8 flex items-start gap-4">
-                        {key.letter && (
-                            <KeyCap colour={key} className="plate-key h-16 w-16 text-3xl md:h-20 md:w-20 md:text-4xl">
-                                {key.letter}
-                            </KeyCap>
-                        )}
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                            {tags.map((tag) => (
-                                <StickerTag key={tag}>{tag}</StickerTag>
-                            ))}
-                        </div>
-                    </div>
-                    <h1 data-morph style={{ viewTransitionName: 'project-title' }} className="glow mb-5 w-fit font-display text-7xl font-black leading-[0.82] tracking-[-0.015em] sm:text-8xl lg:text-9xl">
+                    <h1 data-morph style={{ viewTransitionName: 'project-title' }} className="mb-5 w-fit font-display text-6xl font-extrabold leading-[0.95] tracking-[-0.035em] text-look md:text-8xl">
                         {title}
                     </h1>
-                    <p className="mb-7 max-w-xl text-xl leading-snug md:text-2xl md:leading-snug">{tagline}</p>
+                    <p className="mb-6 max-w-xl text-xl leading-snug md:text-2xl md:leading-snug">{tagline}</p>
+                    <div className="mb-7 flex flex-wrap gap-1.5">
+                        {tags.map((tag) => (
+                            <StickerTag key={tag}>{tag}</StickerTag>
+                        ))}
+                    </div>
 
-                    <dl className="mb-8 grid max-w-xl gap-x-8 gap-y-4 border-t-2 rule pt-5 sm:grid-cols-[1.6fr_1fr]">
+                    <dl className="mb-8 grid max-w-xl gap-x-8 gap-y-4 border-t-2 border-border pt-5 sm:grid-cols-[1.6fr_1fr]">
                         <div>
                             <dt className="font-extrabold">Role</dt>
                             <dd className="leading-snug">{role}</dd>
@@ -76,7 +69,6 @@ const CaseStudyHero = ({ slug, title, tagline, role, timeline, tags = [], links 
                         </div>
                     )}
                 </div>
-
                 <div className="w-full min-w-0">{illustration}</div>
             </div>
         </header>

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ExternalLink, Github, ArrowRight, PlayCircle } from 'lucide-react';
 import { projects, caseStudies } from '../data';
 import { capital, flagshipWords, simulationSummary } from '../lib/simulations';
-import ProjectCap from '../components/ui/ProjectCap';
+import ProjectPair from '../components/ui/ProjectPair';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../lib/motion';
 import SectionHeading from '../components/ui/SectionHeading';
@@ -22,7 +22,7 @@ const ProjectRow = ({ project, index, reduced, onVideo }) => (
     <motion.li {...revealOnView(reduced, { delay: index * 0.03 })} className="flex flex-col border-t-2 border-border py-7">
         <div className="flex h-full flex-col">
             <div className="mb-1 flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-4xl font-black leading-[0.95]">{project.title}</h3>
+                <h3 className="font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em]">{project.title}</h3>
                 <p className="shrink-0 text-muted tnum">{project.date}</p>
             </div>
             <p className="text-muted">{project.subtitle}</p>
@@ -65,15 +65,15 @@ const Work = () => {
     return (
         <div>
             <PageHeader
-                keycap="W"
+                lens={[projects.length, flagshipProjects.length].map(String)}
                 title={`${projects.length} projects. ${capital(flagshipWords)} of them written up in full.`}
                 lede={`The case studies cover the problem, the architecture and the numbers. ${simulationSummary} The rest are earlier builds and hackathon projects.`}
             />
 
-            <ul className="mb-20 grid gap-x-5 gap-y-6 sm:grid-cols-2 md:mb-28 lg:grid-cols-3">
+            <ul className="mb-20 grid gap-5 sm:grid-cols-2 md:mb-28 lg:grid-cols-3">
                 {flagshipProjects.map((project, i) => (
                     <motion.li key={project.slug} {...revealOnView(reduced, { delay: (i % 3) * 0.05 })}>
-                        <ProjectCap project={project} />
+                        <ProjectPair project={project} />
                     </motion.li>
                 ))}
             </ul>

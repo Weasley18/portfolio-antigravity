@@ -61,7 +61,7 @@ const Navbar = () => {
 
     return (
         <header
-            className="site-nav relative z-40"
+            className="site-nav sticky top-0 z-40 bg-bg transition-colors duration-300"
         >
             <a
                 href="#main"
@@ -74,9 +74,9 @@ const Navbar = () => {
             >
                 Skip to content
             </a>
-            <nav className="mx-auto flex h-[4.5rem] max-w-[82rem] items-center justify-between px-4 sm:px-6 md:px-10" aria-label="Primary">
-                <Link to="/" className="flex items-center gap-2.5" aria-label="Harsh Ringsia, home">
-                    <Mark className="h-8 w-8" />
+            <nav className="mx-auto flex h-16 max-w-[82rem] items-center justify-between px-4 sm:px-6 md:px-10" aria-label="Primary">
+                <Link to="/" className="flex items-center gap-3" aria-label="Harsh Ringsia, home">
+                    <Mark className="h-6 w-auto" />
                     <span className="text-lg font-extrabold tracking-[-0.015em]">Harsh Ringsia</span>
                 </Link>
 
@@ -122,7 +122,7 @@ const Navbar = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={reduced ? undefined : { opacity: 0, y: -6 }}
                         transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-                        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-bg pb-6 lg:hidden"
+                        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-bg pb-6 lg:hidden"
                     >
                         <ul className="mx-auto flex max-w-[82rem] flex-col px-4 sm:px-6">
                             {MOBILE_LINKS.map((link) => {
@@ -133,7 +133,7 @@ const Navbar = () => {
                                             to={link.path}
                                             onClick={() => setMenuOpen(false)}
                                             aria-current={active ? 'page' : undefined}
-                                            className={`flex items-center justify-between border-b border-border py-3 font-display text-4xl font-black leading-none ${active ? 'text-accent' : ''}`}
+                                            className={`flex items-center justify-between border-b border-border py-3 font-display text-2xl font-extrabold leading-tight tracking-[-0.02em] ${active ? 'text-accent' : ''}`}
                                         >
                                             {link.label}
                                         </Link>

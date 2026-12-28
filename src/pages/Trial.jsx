@@ -26,7 +26,7 @@ const Trial = () => {
     return (
         <div>
             <PageHeader
-                keycap="T"
+                lens={['For', 'Not']}
                 title="Should you hire me? Hear both sides."
                 lede="One counsel argues against hiring me. The other defends me with exhibits. You ask the questions, then you vote."
                 className="!mb-8"

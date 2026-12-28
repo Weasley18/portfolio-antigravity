@@ -8,7 +8,7 @@ import { revealOnView } from '../lib/motion';
 import SectionHeading from '../components/ui/SectionHeading';
 import ResumeButton from '../components/ui/ResumeButton';
 import PillLink from '../components/ui/PillLink';
-import KeyCap from '../components/ui/KeyCap';
+import Glasses from '../components/ui/Glasses';
 
 const FACTS = [
     ['Based in', personalInfo.location],
@@ -31,8 +31,8 @@ const About = () => {
         <div>
             <motion.section {...revealOnView(reduced)} className="mb-14 grid items-start gap-10 md:mb-16 lg:grid-cols-[1fr_21rem] lg:gap-14">
                 <div>
-                    <KeyCap className="mb-6 h-14 w-14 text-2xl">A</KeyCap>
-                    <h1 className="mb-6 font-display text-6xl font-black leading-[0.88] md:text-7xl lg:text-8xl">
+                    <Glasses className="mb-7 h-20 w-auto md:h-24" />
+                    <h1 className="mb-6 font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.025em] md:text-6xl md:leading-none">
                         I like systems that explain themselves when they fail.
                     </h1>
                     <div className="space-y-4 text-lg leading-relaxed text-muted">
@@ -83,8 +83,8 @@ const About = () => {
                 <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {INDEX.map((c, i) => (
                         <motion.li key={c.to} {...revealOnView(reduced, { delay: i * 0.04 })}>
-                            <Link to={c.to} className="cap cap-lg group flex h-[calc(100%-9px)] flex-col p-5 md:p-6">
-                                <span className="mb-3 flex items-center justify-between gap-3 font-display text-4xl font-black leading-[0.9]">
+                            <Link to={c.to} className="press press-lg group flex h-full flex-col p-6 pb-8">
+                                <span className="mb-3 flex items-center justify-between gap-3 font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em]">
                                     {c.title}
                                     <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5" />
                                 </span>

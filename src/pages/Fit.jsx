@@ -9,7 +9,7 @@ const Fit = () => {
     return (
         <div>
             <PageHeader
-                keycap="Space"
+                lens={['?', '!']}
                 title="Do I fit your role?"
                 lede="Paste a job description. You get the evidence for me and the evidence against me, line by line, each with a link."
                 className="!mb-8"

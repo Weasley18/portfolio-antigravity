@@ -6,7 +6,6 @@ import { failures } from '../data/failures';
 import { depthStore } from '../lib/stores';
 import { shortForm } from '../lib/shortForm';
 import useHydrated from '../lib/useHydrated';
-import useCaseStudyKeys from '../lib/useCaseStudyKeys';
 import NotFound from './NotFound';
 import DepthControl from '../components/case-study/DepthControl';
 import PillLink from '../components/ui/PillLink';
@@ -119,7 +118,7 @@ const Study = ({ slug, study }) => {
     const hasArchitecture = Boolean(study.exploded || diagramRows || study.architecture?.bullets || study.schema || study.apiCard);
     const Sim = study.simulation ? SIMS[study.simulation] : null;
 
-    // Sections present on this page, numbered in order, for the jump bar
+    // Sections present on this page, for the jump bar
     const sections = [
         { id: 'overview', label: 'Overview' },
         { id: 'how-it-works', label: 'How it works' },
@@ -128,10 +127,7 @@ const Study = ({ slug, study }) => {
         (study.incidents?.length > 0 || study.runTable) && { id: 'what-broke', label: study.incidents?.length ? 'What broke' : 'The numbers' },
         { id: 'lessons', label: 'Lessons' },
     ]
-        .filter((sec) => sec && RANK[MIN[sec.id]] <= RANK[depth])
-        .map((sec, i) => ({ ...sec, n: String(i + 1) }));
-    const num = (id) => sections.find((sec) => sec.id === id)?.n;
-    useCaseStudyKeys({ sections, prev, next });
+        .filter((sec) => sec && RANK[MIN[sec.id]] <= RANK[depth]);
 
     return (
         <div className="pt-4 md:pt-8">
@@ -147,11 +143,10 @@ const Study = ({ slug, study }) => {
             />
 
             {/* Jump bar */}
-            <div className="sticky top-0 z-20 -mx-4 flex flex-col gap-x-6 gap-y-1 bg-bg px-4 py-2 sm:-mx-6 sm:px-6 md:-mx-10 md:px-10 lg:flex-row lg:items-center lg:justify-between print:hidden">
+            <div className="sticky top-16 z-20 -mx-4 flex flex-col gap-x-6 gap-y-1 border-y-2 border-border bg-bg px-4 py-2 sm:-mx-6 sm:px-6 md:-mx-10 md:px-10 lg:flex-row lg:items-center lg:justify-between print:hidden">
                 <nav aria-label="On this page" className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none]">
                     {sections.map((sec) => (
-                        <a key={sec.id} href={`#${sec.id}`} className="group flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg px-1.5 font-bold">
-                            <span className="cap inline-grid h-7 w-7 place-items-center !rounded-lg text-[15px] leading-none [--depth:3px]">{sec.n}</span>
+                        <a key={sec.id} href={`#${sec.id}`} className="group flex min-h-[44px] shrink-0 items-center rounded-lg px-2.5 font-bold">
                             <span className="decoration-2 underline-offset-4 group-hover:underline">{sec.label}</span>
                         </a>
                     ))}
@@ -160,7 +155,7 @@ const Study = ({ slug, study }) => {
             </div>
 
             {/* Overview: problem + stats, video beside it */}
-            <CaseStudySection id="overview" index={num('overview')} title="Overview">
+            <CaseStudySection id="overview" title="Overview">
                 <div className={`grid gap-6 lg:gap-10 ${study.video ? 'lg:grid-cols-2' : ''} items-start`}>
                     <div className={study.video ? '' : 'grid gap-x-14 lg:grid-cols-[1fr_1.25fr]'}>
                         {study.villain && (
@@ -177,14 +172,14 @@ const Study = ({ slug, study }) => {
                         </div>
                     </div>
                     {study.video && (
-                        <div id="watch" data-min="5min" className="scroll-mt-40 lg:sticky lg:top-24 print:hidden">
+                        <div id="watch" data-min="5min" className="scroll-mt-40 lg:sticky lg:top-36 print:hidden">
                             <ProjectVideo video={study.video} title={study.title} />
                         </div>
                     )}
                 </div>
             </CaseStudySection>
 
-            <CaseStudySection id="how-it-works" min="5min" index={num('how-it-works')} title="How it works">
+            <CaseStudySection id="how-it-works" min="5min" title="How it works">
                 <ol className="grid gap-0.5 overflow-hidden rounded-2xl sm:grid-cols-2 lg:grid-cols-3">
                     {study.approach.map((beat, i) => (
                         <li key={i} className={`bg-card p-6 md:p-7 ${i === study.approach.length - 1 ? lastSpan(study.approach.length) : ''}`}>
@@ -198,7 +193,7 @@ const Study = ({ slug, study }) => {
             </CaseStudySection>
 
             {hasArchitecture && (
-                <CaseStudySection id="architecture" min="5min" index={num('architecture')} title="Architecture" aside={study.exploded ? 'Each row is one tier. Orange faces the outside, blue does the work, yellow holds the queue or the gate.' : null}>
+                <CaseStudySection id="architecture" min="5min" title="Architecture" aside={study.exploded ? 'Each row is one tier. The request comes in at the top.' : null}>
                     {(() => {
                         const diagram = study.exploded ? (
                             <LayerStack parts={study.exploded.parts} caption={study.exploded.caption} failures={failures[slug]} />
@@ -240,7 +235,7 @@ const Study = ({ slug, study }) => {
             )}
 
             {Sim && (
-                <CaseStudySection id="try-it" min="5min" index={num('try-it')} title="Try it yourself" aside={study.simIntro} className="print:hidden">
+                <CaseStudySection id="try-it" min="5min" title="Try it yourself" aside={study.simIntro} className="print:hidden">
                     <div className="@container">
                         {hydrated ? (
                             <Suspense fallback={<div className="panel h-[34rem]" aria-busy="true" aria-label="Loading simulation" />}>
@@ -256,7 +251,7 @@ const Study = ({ slug, study }) => {
             )}
 
             {(study.incidents?.length > 0 || study.runTable) && (
-                <CaseStudySection id="what-broke" min="5min" index={num('what-broke')} title={study.incidents?.length ? 'What broke' : 'The numbers'}>
+                <CaseStudySection id="what-broke" min="5min" title={study.incidents?.length ? 'What broke' : 'The numbers'}>
                     <div className={`grid gap-6 ${study.incidents?.length && study.runTable ? 'lg:grid-cols-2' : study.incidents?.length > 1 ? 'md:grid-cols-2' : ''} items-start`}>
                         {study.incidents?.length > 0 && (
                             <div className={`grid gap-4 ${!study.runTable && study.incidents.length > 1 ? 'md:col-span-2 md:grid-cols-2' : ''}`}>
@@ -288,13 +283,13 @@ const Study = ({ slug, study }) => {
                 </CaseStudySection>
             )}
 
-            <CaseStudySection id="lessons" index={num('lessons')} title="Lessons">
+            <CaseStudySection id="lessons" title="Lessons">
                 <div className="grid lg:grid-cols-[1.4fr_1fr] gap-8 items-start">
                     {study.lessons ? (
                         <ol className="space-y-4">
                             {study.lessons.map((l, i) => (
                                 <li key={i} data-min={i === 0 ? undefined : '5min'} className="flex gap-4">
-                                    <span className="w-6 shrink-0 font-display text-4xl font-black leading-[0.8] text-accent tnum">{i + 1}</span>
+                                    <span className="w-6 shrink-0 font-display text-3xl font-extrabold leading-none text-accent tnum">{i + 1}</span>
                                     <p className="leading-relaxed">{l}</p>
                                 </li>
                             ))}

@@ -22,7 +22,7 @@ const hasProof = existsSync(join(dist, 'deploy.json')); // written by CI after t
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // The two fonts above the fold on every page
-const preloads = [/^sofia-sans-extra-condensed-latin-wght-normal.*\.woff2$/, /^sofia-sans-latin-wght-normal.*\.woff2$/]
+const preloads = [/^gabarito-latin-wght-normal.*\.woff2$/]
     .map((re) => assets.find((f) => re.test(f)))
     .filter(Boolean)
     .map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`);
