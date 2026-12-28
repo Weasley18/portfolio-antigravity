@@ -51,10 +51,11 @@ const CommandPalette = ({ onClose }) => {
     return (
         <dialog
             ref={dialog}
-            // Escape closes through React, so a quick Ctrl+K afterwards can't arrive
-            // while the state still says open
+            // The browser reports a close a moment late. Closing both here means a
+            // quick Ctrl+K after Escape can't arrive while the state says open
             onCancel={(e) => {
                 e.preventDefault();
+                e.currentTarget.close(); // hands focus back
                 onClose();
             }}
             onClose={onClose}
