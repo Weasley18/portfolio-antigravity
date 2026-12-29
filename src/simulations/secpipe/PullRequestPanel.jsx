@@ -27,8 +27,8 @@ function Box({ state, title, sub, children }) {
     const style = {
         idle: 'border-border bg-bg-elevated text-text-secondary',
         running: 'border-border bg-[#e3b341] text-[#17191d] animate-pulse',
-        pass: 'border-border bg-[#BFF0C8]',
-        found: 'border-border bg-[#FFC4CC]',
+        pass: 'border-border bg-[#BFF0C8] on-pale',
+        found: 'border-border bg-[#FFC4CC] on-pale',
         block: 'border-border bg-case text-white',
         skipped: 'border-dashed border-border bg-bg-elevated text-text-secondary line-through decoration-2',
     }[state];
@@ -173,7 +173,7 @@ export default function PullRequestPanel() {
 
                 {done && (
                     <div className="rounded-2xl border border-border bg-bg-elevated" role="status">
-                        <div className={`flex items-center gap-2 rounded-t-xl border-b border-border px-4 py-2 font-bold ${r.block ? 'bg-[#FFC4CC]' : 'bg-[#BFF0C8]'}`}>
+                        <div className={`flex items-center gap-2 rounded-t-xl border-b border-border px-4 py-2 font-bold ${r.block ? 'bg-[#FFC4CC] on-pale' : 'bg-[#BFF0C8] on-pale'}`}>
                             {r.block ? <Ban size={18} aria-hidden="true" /> : <ShieldCheck size={18} aria-hidden="true" />}
                             secpipe-bot: {r.block ? 'merge blocked' : 'all checks passed'}
                         </div>

@@ -149,6 +149,17 @@
   border-radius: 9999px;
 }
 
+/* Fixed pale backgrounds (verdict strips, severity tags) stay pale in dark mode, so their ink stays dark. */
+.on-pale {
+  --text: #17191d;
+  --muted: #3d434d;
+  --link: #8f1b06;
+  --border: #8b929c;
+  --card: #ffffff;
+  --surface: #eef0f3;
+  color: #17191d;
+}
+
 @layer components {
   /* ---- Keycaps ----------------------------------------------------------- */
 

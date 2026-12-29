@@ -75,7 +75,7 @@ function dedupe(findings, upto) {
         .map((k) => groups[k]);
 }
 
-const sevStyle = { critical: 'bg-garnet text-white text-white', high: 'bg-[#FFC4CC]', medium: 'bg-[#e3b341] text-[#17191d]', low: 'bg-bg-secondary' };
+const sevStyle = { critical: 'bg-garnet text-white text-white', high: 'bg-[#FFC4CC] on-pale', medium: 'bg-[#e3b341] text-[#17191d]', low: 'bg-bg-secondary' };
 
 export default function AggregatorPanel() {
     const [step, setStep] = useState(0);
