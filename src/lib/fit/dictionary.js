@@ -30,7 +30,7 @@ const MINE = {
     'LLM Evals': ['evals', 'evaluations', 'eval', 'llm evaluation', 'model evaluation', 'evaluation'],
     QLoRA: ['qlora', 'lora', 'fine-tuning', 'fine tuning', 'finetuning'],
     'OpenAI/Gemini APIs': ['openai', 'gemini', 'llm', 'llms', 'large language models', 'large language model', 'gpt', 'claude', 'generative ai', 'genai', 'prompt engineering'],
-    'LLM agents': ['agents', 'ai agents', 'agentic', 'tool calling', 'function calling', 'mcp'],
+    'LLM agents': ['agents', 'ai agents', 'agentic', 'tool calling', 'function calling'],
     'Prompt injection defence': ['prompt injection', 'guardrails', 'llm security'],
     PostgreSQL: ['postgresql', 'postgres', 'psql'],
     MySQL: ['mysql', 'mariadb'],

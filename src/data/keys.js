@@ -15,7 +15,7 @@ export const keys = {
     d: { name: 'The Docket', short: 'Docket', slug: 'the-docket', c: '#b08cff', cs: '#6a43c4', line: 'Two AI lawyers argue the case, and people in the room are the jury. The AI is never told the verdict.' },
     s: { name: 'SecPipe', slug: 'secpipe', c: '#ffc83d', cs: '#b07f00', line: 'Eighteen security scanners and one verdict. It stopped a bad pull request in 1 minute 52 seconds.' },
     u: { name: 'Unmaad', slug: 'unmaad', c: '#5fb0ff', cs: '#1f66ad', line: 'A sample season of festival sponsorship: 321 cold attempts, no deals. Next season’s plan follows from the numbers.' },
-    f: { name: 'FinSaathi', slug: 'finsaathi', c: '#a4d94a', cs: '#618a1a', line: 'Money advice in 12 Indian languages. Python does the sums, and the LLM does the talking.' },
+    f: { name: 'FinSaathi', slug: 'finsaathi', c: '#a4d94a', cs: '#618a1a', line: 'Money advice in 12 languages. Python does the sums, and the LLM does the talking.' },
     p: { name: 'Para Football', short: 'Football', slug: 'para-football', c: '#ff9fc6', cs: '#b8517f', line: 'Kolkata street football in a browser tab, with hand-written physics. It took five hours and uses no asset files.' },
 
     w: { name: 'All the work', short: 'Work', to: '/work', line: `${projects.length} projects. ${count} are written up in full, each with something you can run or break.` },

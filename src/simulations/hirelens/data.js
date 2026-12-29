@@ -1,9 +1,12 @@
 // HireLens simulation data.
 //
-// The job description is the one HireLens ships as its own demo. The
-// candidates are made up for this page, each modelled on a case from the
-// real 24-case eval suite. Their assessments follow the real output schema
-// (packages/shared/analysis.schema.json) and the real scoring rubric. The
+// The job description is the one HireLens ships as its own demo. The first
+// resume is Harsh's own, in the words of public/Harsh_Ringsia_Resume.pdf. The
+// other candidates are made up, each modelled on a case from the real 24-case
+// eval suite. All the assessments are written for this page. They follow the
+// real output schema (packages/shared/analysis.schema.json) and the scoring
+// rubric in apps/ml-service/inference/prompt.py, which puts a resume that only
+// weakly shows a core requirement between 40 and 64. The
 // `cites` on each item are this page's way of showing which lines an item
 // is grounded in; they are not a field in the real output.
 
@@ -23,42 +26,46 @@ export const job = {
 
 export const candidates = [
     {
-        id: 'ronak',
-        name: 'Ronak',
-        blurb: 'The demo resume',
-        evalCase: 'Like the real app’s one-click sample',
+        id: 'harsh',
+        name: 'Harsh',
+        blurb: 'That’s me, for real',
+        evalCase: 'Real resume, scripted assessment',
         lines: [
-            { id: 'r1', text: 'Backend Engineer, field service platform (2024 to present).' },
-            { id: 'r2', text: 'Designed PostgreSQL schemas for audit, training and inventory modules: about 40 tables.' },
-            { id: 'r3', text: 'Built a Fastify + TypeScript API with validation at the boundary; malformed-payload incidents fell to zero.' },
-            { id: 'r4', text: 'Moved report generation onto a Redis-backed BullMQ queue: p95 latency 800 ms to 120 ms.' },
-            { id: 'r5', text: 'Containerised the stack with Docker and shipped it through GitHub Actions.' },
-            { id: 'r6', text: 'Intern, industrial monitoring (2023 to 2024): wrote a zero-downtime migration that backfilled two years of readings.' },
-            { id: 'r7', text: 'Skills: TypeScript, Node.js, Fastify, Python, PostgreSQL, Redis, BullMQ, Docker, React.' },
+            { id: 'h1', text: 'B.E. in CSE (Cyber Security), R.N. Shetty Institute of Technology, 2027.' },
+            { id: 'h2', text: 'Software Engineering Intern, Firedesk (September 2025 to June 2026).' },
+            { id: 'h3', text: 'Engineered 10+ scalable RESTful APIs in Node.js, Express.js with JWT authentication and RBAC authorization across roles.' },
+            { id: 'h4', text: 'Owned PostgreSQL schema design for 10+ modules; query optimization via indexing and ORM migrations cut latency by 40%.' },
+            { id: 'h5', text: 'HireLens: a Fastify API, BullMQ asynchronous job queues and a FastAPI RAG service behind a reverse proxy. Jobs have timeouts and retries.' },
+            { id: 'h6', text: 'SecPipe: provisioned AWS (IAM, ECR, S3) and Kubernetes via Terraform, with Loki logging, Prometheus alerting, Grafana monitoring.' },
+            { id: 'h7', text: 'Backend & APIs: Node.js, Express.js, Fastify, FastAPI, Flask. Languages: Python, Java, TypeScript/JavaScript, C, SQL.' },
+            { id: 'h8', text: 'Delivered GitHub and competitive coding workshops as invited speaker, mentoring 200+ batchmates and juniors.' },
         ],
         retrieved: [
-            'Docker, Kubernetes and container operations: Probing a candidate whose experience stops at Docker Compose',
-            'Backend services, APIs and queues: Job queues and background work',
-            'PostgreSQL and relational data modelling: Migrations against a live table',
-            'Writing good interview questions: Quantified claims deserve follow-up',
+            'Engineering competency expectations by level: Reading a resume for level, not years',
+            'PostgreSQL and relational data modelling: Indexing and query plans',
+            'Docker, Kubernetes and container operations: Kubernetes core objects',
+            'Cloud, AWS and operations: Infrastructure as code',
         ],
+        note: 'All eight keywords are on my resume, so a keyword screen waves me through. This job wants 3+ years, and I have a ten-month internship. I would rather you saw that here than found out later.',
         analysis: {
-            fitScore: 61,
-            verdict: 'Strong API and PostgreSQL work with a measured latency win, but no Kubernetes or infrastructure-as-code yet.',
+            fitScore: 62,
+            verdict: 'Evidence for most of the stack, from PostgreSQL to Terraform and queues, but a ten-month internship where the job asks for 3+ years in production.',
             gaps: [
-                { skill: 'Kubernetes', severity: 'severe', note: 'The JD needs 2+ years running services on Kubernetes; the resume shows Docker and GitHub Actions only.', cites: { jd: ['j4'], resume: ['r5'] } },
-                { skill: 'Terraform', severity: 'moderate', note: 'The JD asks for infrastructure-as-code; nothing on the resume says how infrastructure is defined.', cites: { jd: ['j5'], resume: [] } },
-                { skill: 'Mentoring', severity: 'minor', note: 'The JD mentions mentoring juniors; the resume shows individual work only.', cites: { jd: ['j8'], resume: [] } },
+                { skill: 'Years in production', severity: 'severe', note: 'The JD needs 3+ years building production services; the resume shows a ten-month internship and personal projects.', cites: { jd: ['j1'], resume: ['h2'] } },
+                { skill: 'Kubernetes in production', severity: 'moderate', note: 'The JD needs 2+ years running services on Kubernetes; the resume shows a cluster provisioned for one project.', cites: { jd: ['j4'], resume: ['h6'] } },
+                { skill: 'Live migrations', severity: 'minor', note: 'The resume mentions ORM migrations, but not whether any of them ran against a live table.', cites: { jd: ['j3'], resume: ['h4'] } },
             ],
             strengths: [
-                { text: 'PostgreSQL schema design across about 40 tables, plus a zero-downtime backfill', cites: { jd: ['j3'], resume: ['r2', 'r6'] } },
-                { text: 'Fastify + TypeScript API with validation at the boundary', cites: { jd: ['j2'], resume: ['r3'] } },
-                { text: 'Measured win: p95 latency cut from 800 ms to 120 ms with a BullMQ queue', cites: { jd: ['j6', 'j7'], resume: ['r4'] } },
+                { text: 'Owned PostgreSQL schemas for 10+ modules, and cut latency by 40% with indexing and migrations', cites: { jd: ['j3', 'j6'], resume: ['h4'] } },
+                { text: '10+ REST APIs in Node.js with JWT authentication and role-based access', cites: { jd: ['j2'], resume: ['h3'] } },
+                { text: 'AWS and Kubernetes provisioned through Terraform, with alerting and monitoring', cites: { jd: ['j5'], resume: ['h6'] } },
+                { text: 'Runs LLM work on BullMQ queues, with timeouts and retries', cites: { jd: ['j7'], resume: ['h5'] } },
+                { text: 'Has mentored 200+ students through workshops', cites: { jd: ['j8'], resume: ['h8'] } },
             ],
             interviewQuestions: [
-                { question: 'Your BullMQ worker crashes halfway through a report. What happens to that job, and what would you change if losing it were unacceptable?', targets: 'Job queues / failure handling', difficulty: 'mid', cites: { jd: ['j7'], resume: ['r4'] } },
-                { question: 'You have shipped with Docker but not Kubernetes. What do you expect to be genuinely different about running this API on Kubernetes?', targets: 'Kubernetes (gap probe)', difficulty: 'mid', cites: { jd: ['j4'], resume: ['r5'] } },
-                { question: 'How did you backfill two years of readings without downtime, and what would make you drop that approach on a much bigger table?', targets: 'PostgreSQL / live migrations', difficulty: 'mid', cites: { jd: ['j3'], resume: ['r6'] } },
+                { question: 'You cut query latency by 40% at Firedesk. Pick one query: what did its plan look like before the index, and after?', targets: 'PostgreSQL / query plans', difficulty: 'mid', cites: { jd: ['j3', 'j6'], resume: ['h4'] } },
+                { question: 'You have built a Kubernetes cluster for a project. What would worry you about running it for real users for two years?', targets: 'Kubernetes (gap probe)', difficulty: 'mid', cites: { jd: ['j4'], resume: ['h6'] } },
+                { question: 'A HireLens worker dies halfway through a job. What happens to that job, and how do you avoid paying for it twice?', targets: 'Job queues / failure handling', difficulty: 'mid', cites: { jd: ['j7'], resume: ['h5'] } },
             ],
         },
     },

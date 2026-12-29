@@ -44,7 +44,7 @@ const headline = {
     'the-docket': ['0', 'frames carrying the verdict before the vote'],
     secpipe: ['1:52', 'minutes to block a bad pull request'],
     unmaad: ['24 to 0', 'deals from warm introductions, and from cold ones'],
-    finsaathi: ['12', 'Indian languages, one backend'],
+    finsaathi: ['12', 'languages, one backend'],
 };
 const cards = {
     default: homeCard,

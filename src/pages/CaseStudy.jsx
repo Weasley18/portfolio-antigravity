@@ -198,7 +198,7 @@ const Study = ({ slug, study }) => {
             </CaseStudySection>
 
             {hasArchitecture && (
-                <CaseStudySection id="architecture" min="5min" index={num('architecture')} title="Architecture" aside={study.exploded ? 'Each row is one tier. Orange faces the outside, blue does the work, yellow holds the queue or the gate.' : null}>
+                <CaseStudySection id="architecture" min="5min" index={num('architecture')} title="Architecture" aside={study.exploded ? 'Each row is one tier. Orange faces the outside, blue does the work, yellow holds the queue, the gate or the tools.' : null}>
                     {(() => {
                         const diagram = study.exploded ? (
                             <LayerStack parts={study.exploded.parts} caption={study.exploded.caption} failures={failures[slug]} />

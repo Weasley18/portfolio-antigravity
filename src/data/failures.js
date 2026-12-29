@@ -221,7 +221,7 @@ export const failures = {
                 state: 'An SMS matches no rule',
                 steps: [
                     { at: 'api', text: 'A bank message arrives, and no rule can read the amount.', tone: 'bad' },
-                    { at: 'api', text: 'It is not a one-time password or a promotion, so it goes to the LLM.', tone: 'warn' },
+                    { at: 'api', text: 'It is not a one-time password, a reminder or a failed payment, so it goes to the LLM.', tone: 'warn' },
                     { at: 'pg', text: 'The transaction is saved with 0.60 confidence.', tone: 'good' },
                 ],
                 outcome: { tone: 'good', title: 'Read, with a caveat', body: 'Anything the LLM reads is marked as less certain than what the rules read.' },
