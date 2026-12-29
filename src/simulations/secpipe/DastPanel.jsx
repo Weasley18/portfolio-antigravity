@@ -94,7 +94,7 @@ export default function DastPanel() {
                     <div className={`flex gap-3 rounded-2xl border border-border p-4 ${mode.outcome.tone === 'good' ? 'bg-[#BFF0C8]' : 'bg-[#FFC4CC]'}`} role="status">
                         {mode.outcome.tone === 'good' ? <Check size={26} aria-hidden="true" className="shrink-0" /> : <X size={26} aria-hidden="true" className="shrink-0" />}
                         <div>
-                            <p className="font-display text-4xl font-extrabold">{mode.outcome.title}</p>
+                            <p className="font-display text-2xl font-extrabold">{mode.outcome.title}</p>
                             <p className="mt-1 leading-relaxed">{mode.outcome.body}</p>
                         </div>
                     </div>

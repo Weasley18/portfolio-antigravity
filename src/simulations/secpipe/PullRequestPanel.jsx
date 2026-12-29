@@ -95,7 +95,7 @@ export default function PullRequestPanel() {
                         {flaws.map((f) => (
                             <li key={f.n}>
                                 <label className={`flex min-h-[40px] cursor-pointer items-start gap-2 rounded-lg border px-2 py-1.5 text-sm leading-snug ${selected.includes(f.n) ? 'border-border bg-bg-elevated' : 'border-border bg-bg-elevated text-text-secondary'}`}>
-                                    <input type="checkbox" checked={selected.includes(f.n)} onChange={() => toggle(f.n)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#ff7452]" />
+                                    <input type="checkbox" checked={selected.includes(f.n)} onChange={() => toggle(f.n)} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--fill)]" />
                                     <span className="w-6 shrink-0 font-mono text-xs font-bold">#{f.n}</span>
                                     <span>{f.label}</span>
                                 </label>

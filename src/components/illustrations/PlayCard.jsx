@@ -44,7 +44,7 @@ const PlayCard = ({ url }) => (
             <circle cx="186" cy="114" r="3.5" fill="#e3b341" />
         </svg>
         <div className="flex items-center justify-between gap-4 px-5 py-4 bg-case text-case-ink">
-            <span className="text-lg font-extrabold tracking-[-0.015em]">Play it in your browser</span>
+            <span className="title-item">Play it in your browser</span>
             <span className="inline-flex items-center gap-1.5 font-bold text-[#ffc83d]">
                 Kick off <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </span>

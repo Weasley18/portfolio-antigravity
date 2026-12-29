@@ -20,11 +20,11 @@ const states = {
         await page.keyboard.press('Control+k');
         await page.getByRole('combobox').fill('re');
     },
-    'a project looked at': async (page) => {
+    'a project pointed at': async (page) => {
         await page.goto('/');
         await page.waitForLoadState('networkidle');
         await page.getByRole('list', { name: 'Projects' }).getByRole('link', { name: 'SecPipe' }).hover();
-        await page.getByRole('img', { name: /Glasses showing/ }).waitFor();
+        await page.getByRole('img', { name: /a closed padlock/ }).waitFor();
     },
     'Vaani with the line cut': async (page) => {
         await page.goto('/work/vaani#try-it');

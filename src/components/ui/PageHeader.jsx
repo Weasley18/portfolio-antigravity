@@ -1,20 +1,19 @@
 import { motion } from 'framer-motion';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../../lib/motion';
-import Glasses from './Glasses';
+import Swarm from './Swarm';
 
-/**
- * Inner-page header: a pair of glasses that hints at the page (or just looks
- * around), a large title, the lede beside it, and optional tabs underneath.
- */
-const PageHeader = ({ lens, title, lede, children, className = '' }) => {
+/** Inner-page header: the title and lede, with the swarm beside them. */
+const PageHeader = ({ shape, title, lede, children, className = '' }) => {
     const reduced = usePrefersReducedMotion();
     return (
-        <motion.header {...revealOnView(reduced)} className={`${children ? 'mb-8 md:mb-10' : 'mb-10 md:mb-14'} ${className}`}>
-            <Glasses lens={lens} className="mb-7 h-20 w-auto md:h-24" />
-            <div className="grid gap-5 md:grid-cols-[1.45fr_1fr] md:items-end md:gap-12">
-                <h1 className="font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.025em] md:text-6xl md:leading-none">{title}</h1>
-                {lede && <p className="text-lg leading-relaxed text-muted md:pb-1">{lede}</p>}
+        <motion.header {...revealOnView(reduced)} className={`${children ? 'mb-8 md:mb-10' : 'mb-12 md:mb-16'} ${className}`}>
+            <div className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-[1.25fr_1fr]">
+                <div className="lg:py-10">
+                    <h1 className="title-page">{title}</h1>
+                    {lede && <p className="mt-5 max-w-[36em] text-lg leading-relaxed text-muted">{lede}</p>}
+                </div>
+                {shape && <Swarm shape={shape} className="order-first h-44 sm:h-56 lg:order-none lg:h-72" />}
             </div>
             {children && <div className="mt-8">{children}</div>}
         </motion.header>

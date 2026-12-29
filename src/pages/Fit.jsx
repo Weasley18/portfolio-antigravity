@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { shapes } from '../lib/swarm/shapes';
 import PageHeader from '../components/ui/PageHeader';
 import useHydrated from '../lib/useHydrated';
 
@@ -9,17 +10,17 @@ const Fit = () => {
     return (
         <div>
             <PageHeader
-                lens={['?', '!']}
+                shape={shapes.ask}
                 title="Do I fit your role?"
                 lede="Paste a job description. You get the evidence for me and the evidence against me, line by line, each with a link."
                 className="!mb-8"
             />
             {hydrated ? (
-                <Suspense fallback={<div className="min-h-[26rem] rounded-xl bg-card" aria-busy="true" aria-label="Loading the fit check" />}>
+                <Suspense fallback={<div className="min-h-[26rem] bg-card" aria-busy="true" aria-label="Loading the fit check" />}>
                     <FitCheck />
                 </Suspense>
             ) : (
-                <div className="min-h-[26rem] rounded-xl bg-card p-6">
+                <div className="min-h-[26rem] bg-card p-6">
                     <noscript>
                         <p>
                             This check runs in your browser, so it needs JavaScript. Without it, <a href="/skills" className="text-link underline">the skills page</a> lists the evidence behind each skill.
@@ -34,7 +35,7 @@ const Fit = () => {
                     ['It leans against me', 'There is no score, because a candidate scoring himself means little. Years of experience never count in full, and project work is not called job experience.'],
                 ].map(([title, body]) => (
                     <div key={title}>
-                        <h2 className="mb-2 text-lg font-extrabold tracking-[-0.015em]">{title}</h2>
+                        <h2 className="mb-2 title-item">{title}</h2>
                         <p className="text-sm leading-relaxed text-muted">{body}</p>
                     </div>
                 ))}

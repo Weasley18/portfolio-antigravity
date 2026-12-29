@@ -8,12 +8,17 @@ import { personalInfo } from '../../data/personalInfo';
 import { initial, reduce, SCRIPT_LENGTH, seenExhibits, transcript } from '../../lib/trial';
 import { buttonClass } from '../../lib/buttonClass';
 import { EASE_OUT } from '../../lib/motion';
+import { scales } from '../../lib/swarm/shapes';
+import Swarm from '../ui/Swarm';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 
 const SIDE = {
     prosecution: { edge: 'border-accent', text: 'text-accent' },
     defence: { edge: 'border-link', text: 'text-link' },
 };
+
+// Which way the scales lean: towards whoever spoke last, then towards the vote
+const TILT = { level: scales(0), prosecution: scales(-0.8), defence: scales(0.8), ready: scales(1.2), notReady: scales(-1.2), hung: scales(0.05) };
 
 const Bench = ({ side, speaking }) => {
     const c = counsel[side];
@@ -110,12 +115,13 @@ export default function Courtroom() {
     return (
         <div className="overflow-hidden rounded-2xl bg-card">
             <div className="flex flex-wrap items-center justify-between gap-2 bg-case px-5 py-3.5 text-case-ink">
-                <p className="text-lg font-extrabold tracking-[-0.015em]">{charge}</p>
+                <p className="title-item">{charge}</p>
                 <p className="text-[15px] text-case-muted">Scripted counsel · real evidence</p>
             </div>
 
             <div className="flex border-b border-border bg-card">
                 <Bench side="prosecution" speaking={last?.by === 'prosecution'} />
+                <Swarm shape={TILT[verdict ? state.verdict : last?.by] ?? TILT.level} want={phase !== 'charge'} className="my-3 h-14 w-24 shrink-0 self-center md:h-20 md:w-36" />
                 <Bench side="defence" speaking={last?.by === 'defence'} />
             </div>
 
@@ -124,7 +130,7 @@ export default function Courtroom() {
                     <div ref={log} role="log" aria-label="Transcript" tabIndex={0} className="h-[21rem] overflow-y-auto px-5 py-6 md:px-7 [scrollbar-width:thin]">
                         {phase === 'charge' ? (
                             <div className="flex h-full max-w-lg flex-col justify-center">
-                                <p className="mb-2 font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em]">You are the jury.</p>
+                                <p className="mb-2 title-item !text-[1.35rem]">You are the jury.</p>
                                 <p className="leading-relaxed text-muted">
                                     Six short speeches, up to three questions from you, then a vote. It takes about 90 seconds, and nothing moves until you say so.
                                 </p>
@@ -205,7 +211,7 @@ export default function Courtroom() {
 
                         {phase === 'vote' && (
                             <div>
-                                <p className="mb-3 text-xl font-extrabold tracking-[-0.015em]">Is he ready to ship on your backend team?</p>
+                                <p className="mb-3 title-item">Is he ready to ship on your backend team?</p>
                                 <div className="flex flex-wrap gap-3">
                                     {Object.entries(verdicts).map(([id, v]) => (
                                         <button key={id} type="button" onClick={send('vote', { verdict: id })} className={buttonClass('outline')}>
@@ -222,7 +228,7 @@ export default function Courtroom() {
 
                         {phase === 'verdict' && (
                             <div>
-                                <h2 ref={verdictRef} tabIndex={-1} className="mb-2 font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em] outline-none">
+                                <h2 ref={verdictRef} tabIndex={-1} className="mb-2 title-item !text-[1.35rem] outline-none">
                                     {verdict.title}
                                 </h2>
                                 <p className="mb-5 max-w-prose leading-relaxed text-muted">{verdict.body}</p>

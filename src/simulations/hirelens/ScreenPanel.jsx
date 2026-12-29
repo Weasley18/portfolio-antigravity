@@ -348,7 +348,7 @@ export default function ScreenPanel() {
                     <div className="grid gap-3 @lg:grid-cols-2">
                         <div className="rounded-xl border border-border bg-bg-elevated p-3">
                             <p className="font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">A keyword screen says</p>
-                            <p className="mt-1 font-display text-4xl font-extrabold">
+                            <p className="mt-1 font-display text-2xl font-extrabold">
                                 {keywordHits.length}/{job.lines.length} keywords
                             </p>
                             <p className="mt-1 flex flex-wrap gap-1">

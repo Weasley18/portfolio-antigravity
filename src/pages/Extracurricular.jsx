@@ -3,6 +3,7 @@ import { maverick, workshops, munsoc } from '../data';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView, EASE_OUT } from '../lib/motion';
 import SectionHeading from '../components/ui/SectionHeading';
+import { shapes } from '../lib/swarm/shapes';
 import PageHeader from '../components/ui/PageHeader';
 import CareerTabs from '../components/ui/CareerTabs';
 
@@ -38,7 +39,7 @@ const Extracurricular = () => {
     return (
         <div>
             <PageHeader
-               
+                shape={shapes.megaphone}
                 title="Pitching, teaching and organising."
                 lede="A startup pitch to six angel investors, workshops for 200+ students, and organising roles at MUNSoc."
             >
@@ -59,7 +60,7 @@ const Extracurricular = () => {
                             <div key={k}>
                                 <dt className="sr-only">{k}</dt>
                                 <dd>
-                                    <span className="block font-display text-4xl font-extrabold leading-none tracking-[-0.025em]">{v}</span>
+                                    <span className="block font-display text-2xl font-extrabold leading-none tracking-[-0.05em]">{v}</span>
                                     <span className="block text-sm text-muted">{k}</span>
                                 </dd>
                             </div>
@@ -76,7 +77,7 @@ const Extracurricular = () => {
                 <SectionHeading title="Workshops" />
                 <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
                     <motion.div {...revealOnView(reduced)}>
-                        <p className="mb-6 font-display text-7xl font-extrabold leading-none tracking-[-0.03em] md:text-8xl">
+                        <p className="mb-6 font-display text-5xl font-extrabold leading-none tracking-[-0.05em]">
                             {workshops.count}+
                             <span className="mt-1 block font-sans text-base font-normal tracking-normal text-muted">students mentored</span>
                         </p>
@@ -86,7 +87,7 @@ const Extracurricular = () => {
                         <p className="mb-4 text-[15px] text-muted">Topics</p>
                         <ul className="divide-y divide-border">
                             {workshops.topics.map((t) => (
-                                <li key={t} className="py-3 text-lg font-extrabold tracking-[-0.015em] first:pt-0 last:pb-0">
+                                <li key={t} className="py-3 title-item first:pt-0 last:pb-0">
                                     {t}
                                 </li>
                             ))}
@@ -99,7 +100,7 @@ const Extracurricular = () => {
             <section>
                 <SectionHeading title="Organiser" />
                 <motion.div {...revealOnView(reduced)} className="rounded-xl bg-card p-6 md:p-8">
-                    <h3 className="mb-2 text-xl font-extrabold tracking-[-0.015em]">{munsoc.org}</h3>
+                    <h3 className="mb-2 title-item">{munsoc.org}</h3>
                     <p className="max-w-prose leading-relaxed text-muted">{munsoc.body}</p>
                 </motion.div>
             </section>

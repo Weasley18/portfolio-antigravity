@@ -6,7 +6,7 @@ export function SimFrame({ title, label, tabs, active, onTab, footer, children }
     return (
         <div className="panel overflow-hidden">
             <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-border bg-case px-5 py-4 text-case-ink">
-                <span className="flex items-center gap-3 text-xl font-extrabold tracking-[-0.015em]">
+                <span className="flex items-center gap-3 title-item">
                     <span className="h-2 w-2 rounded-full bg-[#3fbf86]" aria-hidden="true" />
                     {title}
                 </span>

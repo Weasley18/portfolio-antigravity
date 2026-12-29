@@ -54,11 +54,11 @@ export default function ProjectVideo({ video, title }) {
                         className="group halftone-accent absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-white"
                     >
                         <span className="relative flex h-14 w-14 md:h-16 md:w-16 items-center justify-center">
-                            <span className="relative flex h-full w-full items-center justify-center rounded-full bg-[#ff7452] text-[#17191d] transition-transform duration-150 group-hover:scale-105">
+                            <span className="relative flex h-full w-full items-center justify-center rounded-full bg-[#ff2d8a] text-[#0a0733] transition-transform duration-150 group-hover:scale-105">
                                 <Play size={26} className="translate-x-0.5" fill="currentColor" aria-hidden="true" />
                             </span>
                         </span>
-                        <span className="text-lg md:text-xl font-extrabold tracking-[-0.015em]">
+                        <span className="text-lg md:title-item">
                             <span className="sr-only">Play </span>
                             {label}
                         </span>

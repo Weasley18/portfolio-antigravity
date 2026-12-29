@@ -23,7 +23,7 @@ const PenaltyCard = () => {
                 <Play size={18} fill="currentColor" aria-hidden="true" className="translate-x-px" />
             </span>
             <span>
-                <span className="block text-lg font-extrabold tracking-[-0.015em] transition-colors group-hover:text-link">Or take a penalty</span>
+                <span className="block title-item transition-colors group-hover:text-link">Or take a penalty</span>
                 <span className="block text-sm text-muted">Five kicks on a Kolkata street, from the maker of Para Football.</span>
             </span>
         </button>

@@ -23,12 +23,12 @@ const Timeline = ({ items, topRule = true }) => {
                         <p className="mt-1 text-sm text-muted">{item.location}</p>
                     </div>
                     <div>
-                        <h3 className="text-xl font-extrabold tracking-[-0.015em]">{item.role}</h3>
+                        <h3 className="title-item">{item.role}</h3>
                         <p className="mb-4 text-muted">{item.company}</p>
                         <ul className="space-y-2.5 leading-relaxed">
                             {item.description.map((line, i) => (
                                 <li key={i} className="flex gap-3">
-                                    <span className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
+                                    <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-ink" aria-hidden="true" />
                                     <span>{line}</span>
                                 </li>
                             ))}

@@ -36,7 +36,7 @@ const VideoModal = ({ link, title, onClose }) => {
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="flex items-center justify-between mb-3 text-case-ink">
-                    <p className="text-xl font-extrabold tracking-[-0.015em]">{title}</p>
+                    <p className="title-item">{title}</p>
                     <button type="button" onClick={onClose} aria-label="Close video" className="p-2 rounded-md hover:bg-white/10" autoFocus>
                         <X size={22} />
                     </button>

@@ -7,7 +7,7 @@ import { matchSkill } from './fit/dictionary';
 
 // One registry for the terminal on the home page and the Cmd+K palette.
 //
-// run(args) returns { lines, action }. Lines are { text, tone, to }; actions
+// run(args) returns { lines, action, say }. `say` is for the dots to spell. Lines are { text, tone, to }; actions
 // are plain data ({ go }, { theme }, { copy }, { open }, { clear }) that the
 // caller carries out, so everything here can be tested without a browser.
 
@@ -45,6 +45,7 @@ const row = (slug, key) => study(slug).runTable.rows.find(([k]) => k === key)[1]
 
 const WHY = {
     '21/24': () => ({
+        say: '21/24',
         lines: [
             line('hirelens: 21 of 24 eval cases passed. The other 3 were flagged, and I left them on the page.'),
             line(`flagged   ${row('hirelens', 'Flagged')}`, 'warn'),
@@ -53,6 +54,7 @@ const WHY = {
         ],
     }),
     '13/14': () => ({
+        say: '13/14',
         lines: [
             line('secpipe: 13 of 14 planted flaws were caught, 11 of them by two or more tools.'),
             line('missed    #11, no failed-login logging or rate limit. No scanner can see it.', 'warn'),
@@ -128,6 +130,15 @@ export const COMMANDS = [
                     ...found.slice(0, 4).map((e) => line(`[${LEVEL_LABEL[e.level].toLowerCase()}] ${e.claim}`, 'link', e.source.path)),
                 ],
             };
+        },
+    },
+    {
+        name: 'spell',
+        usage: 'spell <word>',
+        summary: 'write it in dots',
+        run: (args) => {
+            const word = args.join(' ').slice(0, 9).toUpperCase();
+            return word ? { lines: [line(`spelling ${word}`, 'pass')], say: word } : { lines: [line('spell what? Try your name.', 'warn')] };
         },
     },
     { name: 'fit', summary: 'check me against your job description', run: () => go(findTarget('fit')) },

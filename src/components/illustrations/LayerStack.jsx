@@ -3,8 +3,9 @@ import { motion } from 'framer-motion';
 import { Check, RotateCcw, TriangleAlert, Zap } from 'lucide-react';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import { EASE_OUT } from '../../lib/motion';
-import { refresh } from '../../lib/gaze';
-import Glasses from '../ui/Glasses';
+import { burst } from '../../lib/swarm/places';
+import { shapes } from '../../lib/swarm/shapes';
+import Swarm from '../ui/Swarm';
 
 const STEP_TEXT = { bad: 'text-accent', warn: 'text-warn', good: 'text-ok' };
 const STEP_MS = 950;
@@ -15,8 +16,9 @@ const STEP_MS = 950;
  * `exploded.parts` (grouped by `stage`, top stage first).
  *
  * Parts with an entry in `failures` can be broken. The steps then light up
- * the part they happen in, and the glasses on top watch it happen. With reduced
- * motion the whole list shows at once.
+ * the part they happen in. The dots are the request: they travel to that part,
+ * fly apart where it fails, and end as a tick or a warning. With reduced motion
+ * the whole list shows at once.
  */
 const LayerStack = ({ parts = [], caption, failures = {} }) => {
     const reduced = usePrefersReducedMotion();
@@ -54,16 +56,27 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
     const done = mode && step >= mode.steps.length;
     const live = done ? null : now?.at;
 
-    // The eyes follow the trouble from part to part
+    // Move the request to the part that has it. It rests on the top right corner.
     const list = useRef(null);
-    useEffect(refresh, [live]);
-    const watch = () => (live ? list.current?.querySelector(`[data-part="${live}"]`) : null);
-    const lens = done && mode.outcome.tone === 'good' ? ['^', '^'] : undefined;
+    const request = useRef(null);
+    useEffect(() => {
+        const part = live && list.current?.querySelector(`[data-part="${live}"]`);
+        if (!part) {
+            request.current.removeAttribute('style');
+            return;
+        }
+        const [box, from] = [part.getBoundingClientRect(), list.current.parentElement.getBoundingClientRect()];
+        Object.assign(request.current.style, { left: `${box.right - from.left - 46}px`, top: `${box.top - from.top - 22}px`, right: 'auto', width: '52px', height: '52px' });
+        if (now.tone === 'bad') burst(0.8);
+    }, [live, now]);
+    const shape = done ? (mode.outcome.tone === 'good' ? shapes.tick : shapes.bang) : shapes.request;
 
     return (
-        <figure className="relative mt-10 rounded-[22px_22px_44px_44px] border-[5px] border-ink bg-card p-4 pb-7 pt-12 md:p-6 md:pb-9 md:pt-14">
-            <Glasses lens={lens} target={watch} className="absolute -top-11 right-6 h-auto w-32 md:-top-14 md:right-9 md:w-40" />
-            <ol ref={list} className="flex flex-col gap-2.5">
+        <figure className="relative mt-16 border-t-[3px] border-ink bg-card p-4 pt-8 md:mt-20 md:p-6 md:pt-10">
+            <div ref={request} className="pointer-events-none absolute -top-12 right-4 z-10 h-20 w-20 md:-top-14 md:right-6 md:h-24 md:w-24">
+                <Swarm shape={shape} want={Boolean(mode)} className="h-full" />
+            </div>
+            <ol ref={list} className="flex flex-col gap-3">
                 {stages.map((stage, i) => {
                     const row = parts.filter((p) => p.stage === stage).sort((a, b) => a.pos[0] - b.pos[0]);
                     return (
@@ -84,7 +97,7 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                                 const body = (
                                     <>
                                         <span className="flex items-start justify-between gap-2">
-                                            <span className="font-extrabold leading-tight md:text-lg md:leading-tight">
+                                            <span className="font-bold leading-tight md:text-lg md:leading-tight">
                                                 {can && <span className="sr-only">Break </span>}
                                                 {part.label}
                                             </span>
@@ -98,7 +111,7 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                                         {body}
                                     </button>
                                 ) : (
-                                    <div key={part.id} data-part={part.id} className={`rounded-[11px_11px_18px_18px] bg-surface ${cls}`}>
+                                    <div key={part.id} data-part={part.id} className={`border-2 border-transparent bg-surface ${cls}`}>
                                         {body}
                                     </div>
                                 );
@@ -112,7 +125,7 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                 <div ref={panel} className="js-only mt-5" aria-live="polite">
                     {!picked && (
                         <p className="flex items-center gap-2 text-muted">
-                            <Zap size={14} aria-hidden="true" className="shrink-0" /> Press a part with this mark to break it, and watch what the system does.
+                            <Zap size={14} aria-hidden="true" className="shrink-0" /> Press a part with this mark to break it. The dots are the request, so watch where they go.
                         </p>
                     )}
                     {picked && (
@@ -153,7 +166,7 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                                         <TriangleAlert size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-warn" />
                                     )}
                                     <div>
-                                        <p className="font-extrabold tracking-tight">{mode.outcome.title}</p>
+                                        <p className="title-item !text-base">{mode.outcome.title}</p>
                                         <p className="leading-relaxed text-muted">{mode.outcome.body}</p>
                                     </div>
                                 </div>

@@ -18,7 +18,7 @@ test.describe('addresses', () => {
     });
     test('each page updates the title, and Back returns to the same place', async ({ page }) => {
         await page.goto('/');
-        const link = page.getByRole('link', { name: /SecPipe Eighteen/ });
+        const link = page.getByRole('link', { name: 'Open SecPipe' });
         await link.scrollIntoViewIfNeeded();
         await page.waitForTimeout(100);
         const y = await page.evaluate(() => window.scrollY);
@@ -42,57 +42,106 @@ test('without JavaScript, the case studies are complete', async ({ browser }) =>
     await context.close();
 });
 
-test.describe('the glasses', () => {
+test.describe('the swarm', () => {
+    // The place the dots are at, and how much of the canvas they cover
+    const live = (page, shape) => page.locator(`[data-live][data-shape="${shape}"]`);
+    const ink = (page) =>
+        page.locator('canvas').first().evaluate((c) => {
+            const { data } = c.getContext('2d').getImageData(0, 0, c.width, c.height);
+            let sum = 0;
+            for (let i = 3; i < data.length; i += 4) if (data[i]) sum += i % 9973;
+            return sum;
+        });
     const start = async (page) => {
         await page.goto('/');
-        await page.waitForLoadState('networkidle');
+        await expect(live(page, 'harsh')).toBeVisible();
         return { list: page.getByRole('list', { name: 'Projects' }), big: page.getByRole('region', { name: 'Start here' }).getByRole('img') };
     };
-    const ground = (page) => page.locator('#top').evaluate((el) => getComputedStyle(el).backgroundColor);
 
-    test('pointing at a project changes the lenses and tints the page', async ({ page }) => {
+    test('spells the name, and turns into what is pointed at', async ({ page }) => {
         const { list, big } = await start(page);
-        await expect(big).toHaveAccessibleName('A pair of glasses, looking at you');
-        const before = await ground(page);
-        await list.getByRole('link', { name: 'Unmaad' }).hover();
-        await expect(big).toHaveAccessibleName('Glasses showing 321 and 0');
-        await expect(page.getByText('321 cold attempts, no deals.')).toBeVisible();
-        await expect.poll(() => ground(page)).not.toBe(before);
+        await expect(big).toHaveAccessibleName('Thousands of dots spelling Harsh');
+        await expect.poll(() => ink(page)).toBeGreaterThan(0);
+        const size = await big.boundingBox();
+        await list.getByRole('link', { name: 'SecPipe' }).hover();
+        await expect(big).toHaveAccessibleName('Thousands of dots in the shape of a closed padlock');
+        await expect(page.getByText('the gate stays shut')).toBeVisible();
+        await expect(live(page, 'secpipe')).toHaveCount(1);
+        expect(await big.boundingBox()).toEqual(size); // nothing else on the page moved
         await page.mouse.move(5, 5);
-        await expect(big).toHaveAccessibleName('A pair of glasses, looking at you');
-        await expect.poll(() => ground(page)).toBe(before);
+        await expect(big).toHaveAccessibleName('Thousands of dots spelling Harsh');
     });
-    test('works the same by keyboard, and Enter opens the project', async ({ page }) => {
+    test('works the same by keyboard, and goes along to the project', async ({ page }) => {
         const { list, big } = await start(page);
         await page.getByRole('button', { name: /Switch to/ }).focus();
         await page.keyboard.press('Tab');
         await expect(list.getByRole('link', { name: 'HireLens' })).toBeFocused();
-        await expect(big).toHaveAccessibleName('Glasses showing 21 and 24');
+        await expect(big).toHaveAccessibleName(/a page under a magnifying glass/);
         await page.keyboard.press('Tab');
-        await expect(big).toHaveAccessibleName('Glasses showing आ and A');
+        await expect(big).toHaveAccessibleName(/a sound wave/);
         await page.keyboard.press('Enter');
         await expect(page).toHaveURL('/work/vaani');
-        // The tint belongs to the project page now, and is gone after leaving it
-        const tinted = await ground(page);
-        await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'About' }).click();
-        await expect(page).toHaveURL('/about');
-        await expect.poll(() => ground(page)).not.toBe(tinted);
+        await expect(live(page, 'vaani')).toBeInViewport();
     });
-    test('the eyes follow the pointer, and whoever is using the keyboard', async ({ page }) => {
+    test('follows the project being read', async ({ page }) => {
         await start(page);
-        const gaze = () => page.locator('#top section .eyes').first().evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).e);
-        await page.mouse.move(20, 700);
-        await expect.poll(gaze).toBeLessThan(-30);
-        await page.mouse.move(1250, 700);
-        await expect.poll(gaze).toBeGreaterThan(30);
-        await page.keyboard.press('Tab'); // the skip link, top left
-        await expect.poll(gaze).toBeLessThan(0);
+        for (const [name, shape] of [['The Docket', 'scales-0.35'], ['FinSaathi', 'finsaathi']]) {
+            await page.getByRole('heading', { name, exact: true }).evaluate((h) => h.scrollIntoView({ block: 'center' }));
+            await expect(live(page, shape)).toBeInViewport();
+        }
     });
-    test('they watch a broken part, and smile when it recovers', async ({ page }) => {
+    test('stops working when nothing moves', async ({ page }) => {
+        await page.addInitScript(() => {
+            const real = window.requestAnimationFrame.bind(window);
+            window.frames_ = 0;
+            window.requestAnimationFrame = (fn) => real((t) => ((window.frames_ += 1), fn(t)));
+        });
+        await start(page);
+        await expect
+            .poll(
+                async () => {
+                    const before = await page.evaluate(() => window.frames_);
+                    await page.waitForTimeout(500);
+                    return (await page.evaluate(() => window.frames_)) - before;
+                },
+                { timeout: 15000 },
+            )
+            .toBe(0);
+    });
+    test('stays still for people who asked for less motion', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        const { big } = await start(page);
+        await page.waitForTimeout(600);
+        const before = await ink(page);
+        const box = await big.boundingBox();
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 });
+        await page.waitForTimeout(300);
+        expect(await ink(page)).toBe(before);
+    });
+    test('carries the request through a diagram, and ends as a tick', async ({ page }) => {
         await page.goto('/work/hirelens#architecture');
         await page.getByRole('button', { name: /^Break BullMQ/ }).click();
-        await expect(page.locator('#architecture .signs path')).toHaveCount(2, { timeout: 8000 });
+        await expect(live(page, 'request')).toBeVisible();
+        await expect(live(page, 'tick')).toBeVisible({ timeout: 9000 });
         await expect(page.getByText('Nobody pays twice')).toBeVisible();
+    });
+    test('writes what the terminal tells it to', async ({ page }) => {
+        await start(page);
+        await page.waitForLoadState('networkidle');
+        await page.keyboard.press('/');
+        await page.keyboard.type('spell hello there');
+        await page.keyboard.press('Enter');
+        await expect(live(page, 'text:HELLO THE')).toBeVisible();
+    });
+    test('can draw the portrait, and give the photograph back', async ({ page }) => {
+        await page.goto('/about');
+        const swap = page.getByRole('button', { name: 'Turn me into dots' });
+        await page.waitForLoadState('networkidle');
+        await swap.click();
+        const photo = page.locator('aside .swarm');
+        await expect(photo).toHaveAttribute('data-live', '');
+        await swap.click();
+        await expect(photo).not.toHaveAttribute('data-live', '');
     });
 });
 

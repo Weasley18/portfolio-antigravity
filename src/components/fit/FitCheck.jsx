@@ -7,7 +7,8 @@ import { sampleJobs } from '../../data/sampleJobs';
 import { LEVEL_LABEL } from '../../data/evidence';
 import { personalInfo } from '../../data/personalInfo';
 import { buttonClass } from '../../lib/buttonClass';
-import Glasses from '../ui/Glasses';
+import Swarm from '../ui/Swarm';
+import { tally } from '../../lib/swarm/shapes';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 
 const STATE = {
@@ -95,6 +96,7 @@ export default function FitCheck() {
     const area = useRef(null);
     const fit = useMemo(() => (text === null ? null : checkFit(text)), [text]);
     const showResults = fit?.enough;
+    const count = useMemo(() => fit && tally('fit', [{ n: fit.counts.total, pale: fit.counts.partial, hot: fit.counts.none }], fit.counts.total > 12 ? 2 : 1), [fit]);
 
     const check = (value) => {
         setDraft(value);
@@ -175,7 +177,7 @@ export default function FitCheck() {
         <div>
             {fit.injection && (
                 <div className="mb-5 rounded-lg border border-border border-l-[3px] border-l-warn bg-card p-5">
-                    <p className="mb-1 text-lg font-extrabold tracking-[-0.015em]">Nice try.</p>
+                    <p className="mb-1 title-item">Nice try.</p>
                     <p className="text-sm leading-relaxed text-muted">
                         I skipped “{fit.injection}”. This matcher is a lookup, so there is no prompt to inject.{' '}
                         <Link to="/work/hirelens#try-it" className="text-link underline underline-offset-4">
@@ -186,10 +188,14 @@ export default function FitCheck() {
                 </div>
             )}
 
-            <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-                <Glasses lens={[String(counts.evidence), String(counts.total)]} className="h-auto w-36" />
+            <figure className="mb-8">
+                <Swarm shape={count} want className="-ml-[4%] w-full" style={{ aspectRatio: `${count.box[2]} / ${count.box[3]}`, maxWidth: `${Math.round((6 * count.box[2]) / count.box[3])}rem` }} />
+                <figcaption className="mt-4 text-base text-muted">Every square is one requirement: solid for evidence, faint for partial, pink for none.</figcaption>
+            </figure>
+
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
                 <div className="mr-auto">
-                    <h2 ref={heading} tabIndex={-1} className="font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em] outline-none md:text-3xl">
+                    <h2 ref={heading} tabIndex={-1} className="title-item !text-[1.35rem] outline-none md:text-3xl">
                         Evidence for {counts.evidence} of {counts.total} requirements
                     </h2>
                     <p className="mt-1 text-muted">
@@ -205,11 +211,6 @@ export default function FitCheck() {
                         <Copy size={15} aria-hidden="true" /> <span aria-live="polite">{copied ? 'Copied' : 'Copy summary'}</span>
                     </button>
                 </div>
-            </div>
-
-            <div className="mb-8 flex h-2 overflow-hidden rounded-full bg-surface" aria-hidden="true">
-                <span className="bg-ok" style={{ width: `${(counts.evidence / counts.total) * 100}%` }} />
-                <span className="border-l-2 border-bg bg-warn" style={{ width: `${(counts.partial / counts.total) * 100}%` }} />
             </div>
 
             <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.35fr]">
@@ -239,13 +240,13 @@ export default function FitCheck() {
 
             <div className="mt-10 grid gap-8 border-t border-border pt-8 md:grid-cols-2 md:gap-12">
                 <section>
-                    <h2 className="mb-4 text-xl font-extrabold tracking-[-0.015em]">Read these first</h2>
+                    <h2 className="mb-4 title-item">Read these first</h2>
                     <ul className="border-t border-border">
                         {fit.strongest.map((e) => (
                             <li key={e.id} className="border-b border-border">
                                 <Link to={e.source.path} className="group flex items-center justify-between gap-4 py-3.5">
                                     <span>
-                                        {e.metric && <span className="block text-lg font-extrabold tracking-[-0.015em]">{e.metric}</span>}
+                                        {e.metric && <span className="block title-item">{e.metric}</span>}
                                         <span className="block text-sm leading-snug text-muted">{e.claim}</span>
                                     </span>
                                     <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-link transition-transform group-hover:translate-x-0.5" />
@@ -256,7 +257,7 @@ export default function FitCheck() {
                     </ul>
                 </section>
                 <section>
-                    <h2 className="mb-4 text-xl font-extrabold tracking-[-0.015em]">Worth asking me</h2>
+                    <h2 className="mb-4 title-item">Worth asking me</h2>
                     <ol className="space-y-4">
                         {fit.questions.map((q, i) => (
                             <li key={q} className="flex gap-4">

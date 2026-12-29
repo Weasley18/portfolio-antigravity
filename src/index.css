@@ -1,37 +1,41 @@
-/* The site wears Harsh's glasses. Eyes follow the visitor, the lenses show what
- * a project is about, and each project tints the page like a coloured lens.
- * In dark mode the lights are off and the pupils are wide open.
- * The rules are in .tastemaker/style-lock.md. */
+/* One swarm of small squares runs through the whole site, so everything else is
+ * made like it: one ink, flat, square corners. Pink means something is moving,
+ * chosen, or worth a look. The rules are in .tastemaker/style-lock.md. */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg: #9fd0ff;
-  --card: #ffffff;
-  --text: #0e1a3a;
-  --muted: #2b3a62;
-  --primary: #0e1a3a;
+  --bg: #e6e8ff;
+  --surface: #d8dbff;
+  --card: #f5f5ff;
+  --text: #1a12d8;
+  --muted: #3a3796;
+  --primary: #1a12d8;
   --on-primary: #ffffff;
-  --link: #0b3a9e;
-  --accent: #8f1b06;
-  --tint: rgba(11, 58, 158, 0.12);
-  --accent-tint: rgba(179, 36, 13, 0.13);
-  --ok: #06502f;
-  --warn: #5c3b00;
-  --case: #0e1a3a;
-  --case-line: #33426f;
-  --code-bg: #0e1a3a;
-  --fill: #0e1a3a; /* behind white text */
+  --link: #1a12d8;
+  --accent: #b8005a;
+  --on-accent: #ffffff;
+  --tint: rgba(26, 18, 216, 0.1);
+  --accent-tint: rgba(255, 45, 138, 0.16);
+  --ok: #005c3c;
+  --warn: #744000;
+  --border: #a7aaf0;
+  --case: #0d0a3c;
+  --case-line: #312d7d;
+  --code-bg: #0d0a3c;
+  --fill: #1a12d8; /* behind white text */
 
-  --frame: #0e1a3a;
-  --lens: #ffffff;
-  --pupil: #0e1a3a;
-  --look: #0e1a3a; /* the colour of the project being looked at */
+  --dot-front: #1a12d8;
+  --dot-back: #8d8bff;
+  --dot-mid: #a800c9; /* on the move */
+  --dot-fast: #ff2d8a;
+  --dot-mark: #e0006d; /* the ones to look at */
 
   /* Older names, still used inside the simulations */
   --bg-primary: var(--bg);
+  --bg-secondary: var(--surface);
   --bg-elevated: var(--card);
   --text-primary: var(--text);
   --text-secondary: var(--muted);
@@ -46,49 +50,31 @@
 }
 
 [data-theme='dark'] {
-  --bg: #0b1330;
-  --text: #eef5ff;
-  --muted: #b0bfdf;
-  --primary: #eef5ff;
-  --on-primary: #0e1a3a;
-  --link: #9fd0ff;
-  --accent: #ffab97;
-  --tint: rgba(159, 208, 255, 0.16);
-  --accent-tint: rgba(255, 171, 151, 0.17);
+  --bg: #0a0733;
+  --surface: #14104a;
+  --card: #1a1658;
+  --text: #dedfff;
+  --muted: #b0b0ec;
+  --primary: #dedfff;
+  --on-primary: #0a0733;
+  --link: #c3c2ff;
+  --accent: #ff94c8;
+  --on-accent: #0a0733;
+  --tint: rgba(176, 176, 255, 0.16);
+  --accent-tint: rgba(255, 95, 174, 0.2);
   --ok: #6fe0ae;
   --warn: #ffd257;
-  --code-bg: #060b1f;
-  --fill: #40518a;
+  --border: #403b94;
+  --case: #05031f;
+  --case-line: #2c2878;
+  --code-bg: #05031f;
+  --fill: #3f37dd;
 
-  --frame: #3a4c86;
-  --lens: #f2f8ff;
-  --look: #eef5ff;
-}
-
-/* Inside a project, its colours take over. `.ground` tints the whole page,
-   `.tinted` only what belongs to the project. */
-.tinted, .ground { --look: var(--tint-light, #0e1a3a); }
-[data-theme='dark'] :is(.tinted, .ground) { --look: var(--tint-dark, #eef5ff); }
-.ground { --bg: var(--ground-light, #9fd0ff); }
-[data-theme='dark'] .ground { --bg: var(--ground-dark, #0b1330); }
-
-/* Mixed from the ground, so they suit whichever one it is */
-:root, .ground {
-  --surface: color-mix(in srgb, var(--bg) 50%, white);
-  --bg-secondary: var(--surface);
-  --border: color-mix(in srgb, var(--text) 34%, var(--bg));
-}
-[data-theme='dark'], [data-theme='dark'] .ground {
-  --card: color-mix(in srgb, var(--bg) 88%, white);
-  --bg-elevated: var(--card);
-  --surface: color-mix(in srgb, var(--bg) 94%, white);
-  --bg-secondary: var(--surface);
-  --border: color-mix(in srgb, var(--text) 28%, var(--bg));
-  --case: color-mix(in srgb, var(--bg) 55%, black);
-  --case-line: color-mix(in srgb, var(--bg) 78%, white);
-}
-[data-theme='dark'] .ground {
-  --frame: color-mix(in srgb, var(--look) 46%, var(--bg));
+  --dot-front: #c9c8ff;
+  --dot-back: #4d47c4;
+  --dot-mid: #c86bff;
+  --dot-fast: #ff5fae;
+  --dot-mark: #ff5fae;
 }
 
 @layer base {
@@ -113,12 +99,13 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--link);
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--tint);
+    background: var(--accent);
+    color: var(--on-accent);
   }
 }
 
@@ -152,61 +139,59 @@
 }
 ::-webkit-scrollbar-thumb {
   background-color: var(--border);
-  border-radius: 9999px;
 }
 
-/* ---- Glasses ----------------------------------------------------------- */
+/* ---- The swarm --------------------------------------------------------- */
 
-.glasses { overflow: visible; font-family: 'Gabarito Variable', 'IBM Plex Sans', 'Noto Sans Devanagari', system-ui, sans-serif; }
-.glasses .signs { color: var(--tint-light, #0e1a3a); } /* lenses are pale in both themes */
-.eyes { transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.pupil { transition: r 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-[data-theme='dark'] .pupil { r: 104px; } /* pupils open up in the dark */
-.lids { transform-origin: 0 238px; animation: blink 5.2s infinite; }
-@keyframes blink {
-  0%, 95.5%, 100% { transform: scaleY(1); }
-  97.5% { transform: scaleY(0.05); }
-}
-.signs { transform-origin: 720px 238px; animation: focus-in 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
-@keyframes focus-in {
-  from { opacity: 0; transform: scale(0.82); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lids, .signs { animation: none !important; }
-  .eyes, .pupil { transition: none !important; }
-}
+/* The still picture gives way while the live dots are here, and comes back */
+.swarm { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.swarm > .dots { position: absolute; inset: 4%; width: 92%; height: 92%; } /* never decides how tall the place is */
+.swarm > * { transition: opacity 0.3s ease-out; }
+.swarm[data-live] > * { opacity: 0; transition-duration: 0.12s; }
+/* Lighter while it waits for the dots */
+.swarm-waits > .dots { opacity: 0.6; }
+.swarm-waits[data-live] > .dots { opacity: 0; }
 
 @layer components {
-  /* Anything you can press: a frame around it, and corners like a lens */
+  /* Page titles, section titles and project names. Unbounded is wide, so it is
+     set smaller and tighter than another face would be. */
+  .title-page, .title-section, .title-item, .title-name {
+    font-family: 'Unbounded Variable', 'IBM Plex Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+  .title-page { font-weight: 600; font-size: clamp(1.7rem, 1.1rem + 2.2vw, 3rem); line-height: 1.14; letter-spacing: -0.045em; }
+  .title-section { font-weight: 600; font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2.15rem); line-height: 1.16; letter-spacing: -0.04em; }
+  .title-item { font-weight: 600; font-size: 1.18rem; line-height: 1.25; letter-spacing: -0.03em; }
+  .title-name { font-weight: 800; line-height: 1.02; letter-spacing: -0.055em; }
+
+  /* Anything you can press */
   .press {
-    background: var(--card);
+    background: transparent;
     color: var(--text);
-    border: 3px solid var(--text);
-    border-radius: 11px 11px 18px 18px;
-    transition: background-color 0.14s ease-out, color 0.14s ease-out, transform 0.1s ease-out;
+    border: 2px solid var(--text);
+    transition: background-color 0.14s ease-out, color 0.14s ease-out, border-color 0.14s ease-out;
   }
-  .press-solid { background: var(--text); color: var(--card); }
-  .press-lg { border-width: 5px; border-radius: 22px 22px 52px 52px; }
+  .press-solid { background: var(--primary); color: var(--on-primary); }
+  /* A larger thing to press hangs from a thick line */
+  .press-lg { border-width: 4px 0 0; }
   @media (hover: hover) {
-    :is(a, button).press:hover:not(:disabled) { background: var(--text); color: var(--card); }
-    :is(a, button).press-solid:hover:not(:disabled) { background: var(--link); color: var(--card); border-color: var(--link); }
-    :is(a, button).press-lg:hover:not(:disabled) { background: var(--card); color: var(--text); transform: translateY(-4px); }
+    :is(a, button).press:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    :is(a, button).press-lg:hover:not(:disabled) { background: transparent; color: var(--accent); }
   }
-  :is(a, button).press:active:not(:disabled) { transform: translateY(2px); }
+  :is(a, button).press-lg:focus-visible { color: var(--accent); border-color: var(--accent); }
+  :is(a, button).press:active:not(:disabled) { transform: translateY(1px); }
   .press:disabled { opacity: 0.5; cursor: not-allowed; }
-  .press:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 
   /* From one edge of the window to the other, from inside the page's column */
   .bleed { margin-inline: calc(50% - 50vw); }
 
   /* A line in the colour of the text around it */
-  .rule { border-color: color-mix(in srgb, currentColor 34%, transparent); }
+  .rule { border-color: color-mix(in srgb, currentColor 45%, transparent); }
 }
 
 /* Shared surface for simulations and players */
 .panel {
   background: var(--card);
-  border-radius: 18px 18px 34px 34px;
 }
 
 /* Buttons and chips used by the simulations */
@@ -220,45 +205,41 @@
   gap: 0.5rem;
   min-height: 44px;
   padding: 0 1.1rem;
-  border: 3px solid var(--text);
-  border-radius: 11px 11px 18px 18px;
+  border: 2px solid var(--text);
   background: var(--card);
   color: var(--text);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1rem;
   transition: background-color 0.14s ease-out, color 0.14s ease-out, transform 0.1s ease-out;
   user-select: none;
 }
 :is(.btn, .btn-primary, .btn-ghost, .btn-pop):active:not(:disabled) { transform: translateY(2px); }
 :is(.btn, .btn-primary, .btn-ghost, .btn-pop):disabled { opacity: 0.45; cursor: not-allowed; }
-:is(.btn, .btn-primary, .btn-ghost, .btn-pop):focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
-.btn-primary { background: var(--text); color: var(--card); }
-.btn-pop { background: #ffd257; border-color: #ffd257; color: #0e1a3a; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-pop { background: #ff2d8a; border-color: #ff2d8a; color: #0a0733; }
 @media (hover: hover) {
-  :is(.btn, .btn-ghost):not(.btn-primary):hover:not(:disabled) { background: var(--text); color: var(--card); }
-  .btn-primary:hover:not(:disabled) { background: var(--link); border-color: var(--link); }
+  :is(.btn, .btn-ghost):not(.btn-primary):hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 }
 .chip {
   display: inline-flex; align-items: center; gap: 0.375rem;
-  padding: 0.3rem 0.6rem; border-radius: 4px;
-  background: var(--code-bg); color: #eef5ff;
+  padding: 0.3rem 0.6rem;
+  background: var(--code-bg); color: #e6e8ff;
   font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 500;
   letter-spacing: 0.02em;
 }
 .tag {
   display: inline-flex; align-items: center;
-  padding: 0.2rem 0.55rem; border-radius: 4px;
+  padding: 0.2rem 0.55rem;
   border: 1px solid var(--border); background: var(--card); color: var(--text);
   font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 500;
 }
-.board-wrap:fullscreen { display: flex; align-items: center; justify-content: center; border: 0; border-radius: 0; background: #060b1f; }
+.board-wrap:fullscreen { display: flex; align-items: center; justify-content: center; border: 0; border-radius: 0; background: #05031f; }
 .board-wrap:fullscreen canvas { width: min(100vw, calc(100vh * 2.2)); }
 
 /* Dark poster surface behind video and game "play" buttons */
 .halftone-accent {
-  background-color: #0e1a3a;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.4px);
-  background-size: 14px 14px;
+  background-color: #0d0a3c;
 }
 
 /* Reduced motion: keep state changes, drop movement */

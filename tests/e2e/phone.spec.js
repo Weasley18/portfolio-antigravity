@@ -18,13 +18,14 @@ test('the menu lists the new pages', async ({ page, isMobile }) => {
     await expect(page).toHaveURL('/trial');
 });
 
-test('the first tap looks at a project, the second opens it', async ({ page, isMobile }) => {
+test('the first tap shows a project in dots, the second opens it', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'touch only');
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     const link = page.getByRole('list', { name: 'Projects' }).getByRole('link', { name: 'SecPipe' });
     await link.tap();
-    await expect(page.getByRole('img', { name: 'Glasses showing × and ×' })).toBeVisible();
+    await expect(page.getByRole('img', { name: /a closed padlock/ })).toBeVisible();
+    await expect(page.getByText('Tap it again to open it.')).toBeVisible();
     await expect(page).toHaveURL('/');
     await link.tap();
     await expect(page).toHaveURL('/work/secpipe');

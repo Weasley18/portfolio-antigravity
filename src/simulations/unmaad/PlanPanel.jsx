@@ -31,7 +31,7 @@ export default function PlanPanel() {
                     {KNOBS.map((k) => (
                         <div key={k.id}>
                             <label htmlFor={`plan-${k.id}`} className="flex items-baseline justify-between gap-3 font-medium">
-                                {k.label} <span className="text-xl font-extrabold tracking-[-0.015em] tnum">{k.show(a[k.id])}</span>
+                                {k.label} <span className="title-item tnum">{k.show(a[k.id])}</span>
                             </label>
                             <input id={`plan-${k.id}`} type="range" min={k.min} max={k.max} step={k.step} value={a[k.id]} onChange={(e) => setA({ ...a, [k.id]: Number(e.target.value) })} className="h-10 w-full cursor-pointer accent-[var(--accent)]" />
                             <p className="text-sm text-text-secondary">{k.note}</p>
@@ -41,7 +41,7 @@ export default function PlanPanel() {
             </div>
             <div>
                 <div aria-live="polite" className="mb-5">
-                    <p className="font-display text-6xl font-extrabold leading-none tracking-[-0.03em] tnum">{lakh(p.collected)}</p>
+                    <p className="font-display text-4xl font-extrabold leading-none tracking-[-0.05em] tnum">{lakh(p.collected)}</p>
                     <p className="mt-1 text-text-secondary">
                         collected before the 2027 festival, {change >= 0 ? `${change}% above` : `${-change}% below`} the simulated {lakh(LAST_YEAR)} of 2025
                     </p>

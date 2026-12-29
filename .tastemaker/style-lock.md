@@ -1,37 +1,37 @@
-# Style lock: Harsh Ringsia portfolio, glasses version
+# Style lock: Harsh Ringsia portfolio, swarm version
 
-Established 2026-12-28, from "5. The glasses" on the design canvas. Harsh asked for it as a second version next to the keyboard one, on its own branch. Harsh wears glasses, so the logo does too.
+Established 2026-12-29, from "15. The swarm" on the design canvas. Harsh picked it from five futuristic ideas. It is a third version, next to the keyboard and the glasses, on its own branch.
 
 ## The idea
-Someone is looking at this with you. One pair of glasses runs through the whole site.
+One swarm of dots runs through the whole site. There is only ever one, so it travels.
 
-- With nothing to show, there are eyes behind them. They follow the pointer, or the focused element for people using a keyboard, and look around when nobody is there.
-- When there is something to show, the lenses show it: 21 and 24 for HireLens, two crosses for SecPipe.
-- Each project is a tinted lens. Its colour covers the whole page, on its case study and when it is pointed at on the home page.
-- They react to what happens. They watch a broken part of a diagram and smile when it recovers.
-- In dark mode the pupils open wide.
-- Puns are allowed where they are also true (the small print, the eye chart). Everything else is plain.
+- It spells his name, and turns into whatever is pointed at or being read.
+- It goes along from page to page. Opening a project takes the same dots with it.
+- It carries information wherever it can: 24 squares with 3 in pink, a request on its way through a diagram, scales that lean towards whoever is speaking.
+- It can be played with. Push through it, or hold to pull it in and let go.
+- When it is elsewhere, a paler still picture stays behind. No place is ever empty.
 
 ## Colour
-Tokens are in `src/index.css`, project colours in `src/data/looks.js`. Text pairs were measured at 4.5 or better on every tint, surface and card, in both themes.
+Tokens are in `src/index.css`.
 
-- Light: sky #9fd0ff, navy #0e1a3a, white lenses. Dark: #0b1330, with cards and lines mixed from the page colour so they suit each tint.
-- `--look` is the colour of the project in view. It is for large text, frames and lens contents.
-- Lenses stay pale in dark mode, so what they show always uses the light tint.
+- One ink: ultramarine #1a12d8 on #e6e8ff. In dark mode, #dedfff on #0a0733.
+- Pink means something is moving, chosen, or worth a look. It is never decoration. #b8005a for text, brighter for dots.
+- Dots at the back of a shape are paler. Dots turn violet, then pink, as they speed up.
+- Green and amber appear only as status, next to words that say the same.
 
 ## Type
-Gabarito for everything, 800 for titles and 400 to 700 for text. IBM Plex Mono only for terminals, code and logs. ₹ comes from IBM Plex Sans, because Gabarito doesn't have it. Page titles top out around 60px, project names around 96px. No labels above headings.
+Unbounded for titles, project names and numbers. It is wide, so it is set small and tight: about 48px at most for page titles, 84px for a project's name on its own page. Onest for everything to be read. IBM Plex Mono only for terminals, code and logs. ₹ in text comes from IBM Plex Sans, because Onest doesn't have it. No labels above headings.
 
 ## Shape
-- A frame is a thick navy outline: 3px on buttons, 5px on cards. It means the thing can be pressed.
-- Things that can't be pressed are plain white or tinted panels.
-- Corners are cut like a lens: small at the top, large at the bottom.
-- Flat only. No shadows, gradients or 3D.
+- Square corners everywhere, because the dots are squares. Only true circles are round.
+- Things to press hang from a thick line, or have a 2px outline if they are buttons. They turn pink.
+- Flat only. The swarm is the one thing with depth.
 
 ## Motion
-- Eyes move in 160ms and blink every five seconds or so. Lens contents settle in 200ms. The page tint fades in 300ms.
-- With reduced motion they still look, but nothing blinks, wanders or eases.
-- One listener moves every pair directly (`src/lib/gaze.js`). React does not render when the pointer moves.
+- The dots do the moving. Everything around them stays quiet: short fades, no hover lifts.
+- A flight takes about a second. Shapes that move by themselves stop after six seconds without a visitor.
+- Things meant to be counted face the visitor and never tilt.
+- With reduced motion the dots are simply where they belong.
 
 ## Rules that predate this look
 - Every claim traces to `src/data/evidence.js`. Known gaps are shown, not rounded up.

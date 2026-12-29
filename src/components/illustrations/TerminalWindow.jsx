@@ -1,7 +1,7 @@
 const TONE_CLASSES = {
-    prompt: "text-[#8ab8e6]",
-    pass: "text-[#3fbf86]",
-    warn: "text-[#e3b341]",
+    prompt: "text-[#b9b8ff]",
+    pass: "text-[#5fdca6]",
+    warn: "text-[#ffd257]",
     comment: "text-case-muted",
     plain: "text-case-muted",
 };

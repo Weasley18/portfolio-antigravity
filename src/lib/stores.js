@@ -26,20 +26,19 @@ function attributeStore(name, fallback) {
 export const themeStore = attributeStore('theme', 'light');
 export const depthStore = attributeStore('depth', '5min');
 
-// The project being looked at on the home page. It tints the whole page, so the
-// layout has to know.
-let looking = null;
-const lookers = new Set();
-export const lookStore = {
+// What the dots beside the terminal spell. Commands can set it.
+let word = null;
+const readers = new Set();
+export const wordStore = {
     subscribe(cb) {
-        lookers.add(cb);
-        return () => lookers.delete(cb);
+        readers.add(cb);
+        return () => readers.delete(cb);
     },
-    get: () => looking,
+    get: () => word,
     getServer: () => null,
-    set(slug) {
-        if (slug === looking) return;
-        looking = slug;
-        lookers.forEach((cb) => cb());
+    set(next) {
+        if (next === word) return;
+        word = next;
+        readers.forEach((cb) => cb());
     },
 };

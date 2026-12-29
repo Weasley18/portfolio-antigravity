@@ -15,10 +15,12 @@ module.exports = {
     ],
     darkMode: ['class', '[data-theme="dark"]'],
     theme: {
+        // Square, like the dots. Only true circles are round.
+        borderRadius: { none: '0', sm: '0', DEFAULT: '0', md: '0', lg: '0', xl: '0', '2xl': '0', '3xl': '0', full: '9999px' },
         extend: {
             fontFamily: {
-                sans: ['"Gabarito Variable"', 'Gabarito', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
-                display: ['"Gabarito Variable"', 'Gabarito', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                sans: ['"Onest Variable"', 'Onest', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                display: ['"Unbounded Variable"', 'Unbounded', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
                 mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
             },
             colors: {
@@ -51,7 +53,6 @@ module.exports = {
                     coolSoft: 'var(--accent-tint)',
                 },
                 tint: 'var(--tint)',
-                look: 'var(--look)',
                 ok: token('--ok'),
                 warn: token('--warn'),
                 sage: token('--ok'),
@@ -63,8 +64,8 @@ module.exports = {
                 case: {
                     DEFAULT: token('--case'),
                     line: token('--case-line'),
-                    ink: '#eef5ff',
-                    muted: '#b0bfdf',
+                    ink: '#e6e8ff',
+                    muted: '#aeaef0',
                 },
             },
             maxWidth: {

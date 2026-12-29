@@ -127,7 +127,7 @@ export default function AggregatorPanel() {
             <div className="flex min-w-0 flex-col gap-3" aria-live="polite">
                 <div className="flex flex-wrap items-end justify-between gap-2">
                     <Eyebrow className="!mb-0">findings.json</Eyebrow>
-                    <p className="font-display text-3xl leading-none tracking-wide">
+                    <p className="font-display text-xl leading-none tracking-wide">
                         {rawFindings.length} raw → {groups.length} unique
                     </p>
                 </div>
@@ -170,7 +170,7 @@ export default function AggregatorPanel() {
                 {decided && (
                     <div className="rounded-2xl border border-border bg-case p-4 text-white" role="status">
                         <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#e3b341]">secpipe gate · branch main · block_at_or_above: medium</p>
-                        <p className="mt-1 font-display text-5xl font-extrabold">exit 1 · blocked</p>
+                        <p className="mt-1 font-display text-3xl font-extrabold">exit 1 · blocked</p>
                         <p className="mt-1 leading-snug text-white/85">
                             {blocking.length} of {groups.length} findings block. In the real run the same rules took 11,223 raw results to 7,516 unique (−33%).
                         </p>

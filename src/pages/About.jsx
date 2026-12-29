@@ -8,7 +8,9 @@ import { revealOnView } from '../lib/motion';
 import SectionHeading from '../components/ui/SectionHeading';
 import ResumeButton from '../components/ui/ResumeButton';
 import PillLink from '../components/ui/PillLink';
-import Glasses from '../components/ui/Glasses';
+import Portrait from '../components/ui/Portrait';
+import Swarm from '../components/ui/Swarm';
+import { shapes } from '../lib/swarm/shapes';
 
 const FACTS = [
     ['Based in', personalInfo.location],
@@ -31,8 +33,8 @@ const About = () => {
         <div>
             <motion.section {...revealOnView(reduced)} className="mb-14 grid items-start gap-10 md:mb-16 lg:grid-cols-[1fr_21rem] lg:gap-14">
                 <div>
-                    <Glasses className="mb-7 h-20 w-auto md:h-24" />
-                    <h1 className="mb-6 font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.025em] md:text-6xl md:leading-none">
+                    <Swarm shape={shapes.glasses} className="mb-9 h-32 max-w-md md:h-44" />
+                    <h1 className="mb-6 title-page">
                         I like systems that explain themselves when they fail.
                     </h1>
                     <div className="space-y-4 text-lg leading-relaxed text-muted">
@@ -55,23 +57,13 @@ const About = () => {
                     </div>
                 </div>
 
-                <aside className="grid gap-5 sm:grid-cols-[10rem_1fr] lg:grid-cols-1">
-                    <div className="mx-auto aspect-[4/5] w-48 overflow-hidden rounded-2xl sm:mx-0 sm:w-full lg:aspect-square">
-                        <img
-                            src={personalInfo.image}
-                            alt="Portrait of Harsh Ringsia"
-                            width="675"
-                            height="1200"
-                            loading="eager"
-                            decoding="async"
-                            className="h-full w-full object-cover object-[50%_33%]"
-                        />
-                    </div>
-                    <dl className="divide-y divide-border rounded-xl bg-card">
+                <aside className="grid gap-5 sm:grid-cols-[14rem_1fr] lg:grid-cols-1">
+                    <Portrait />
+                    <dl className="divide-y divide-border">
                         {FACTS.map(([k, v]) => (
-                            <div key={k} className="px-4 py-3">
+                            <div key={k} className="py-3">
                                 <dt className="mb-0.5 text-[15px] text-muted">{k}</dt>
-                                <dd className="text-sm leading-snug">{v}</dd>
+                                <dd className="leading-snug">{v}</dd>
                             </div>
                         ))}
                     </dl>
@@ -80,11 +72,11 @@ const About = () => {
 
             <section>
                 <SectionHeading title="The rest of the record" />
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
                     {INDEX.map((c, i) => (
                         <motion.li key={c.to} {...revealOnView(reduced, { delay: i * 0.04 })}>
-                            <Link to={c.to} className="press press-lg group flex h-full flex-col p-6 pb-8">
-                                <span className="mb-3 flex items-center justify-between gap-3 font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em]">
+                            <Link to={c.to} className="press press-lg group flex h-full flex-col pt-5">
+                                <span className="mb-3 flex items-center justify-between gap-3 title-item !text-[1.35rem]">
                                     {c.title}
                                     <ArrowRight size={20} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5" />
                                 </span>

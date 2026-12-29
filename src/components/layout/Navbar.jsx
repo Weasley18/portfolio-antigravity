@@ -76,8 +76,8 @@ const Navbar = () => {
             </a>
             <nav className="mx-auto flex h-16 max-w-[82rem] items-center justify-between px-4 sm:px-6 md:px-10" aria-label="Primary">
                 <Link to="/" className="flex items-center gap-3" aria-label="Harsh Ringsia, home">
-                    <Mark className="h-6 w-auto" />
-                    <span className="text-lg font-extrabold tracking-[-0.015em]">Harsh Ringsia</span>
+                    <Mark className="h-6 w-6" />
+                    <span className="title-item !text-base !font-bold sm:!text-[1.05rem]">Harsh Ringsia</span>
                 </Link>
 
                 <div className="flex items-center gap-1 md:gap-2">
@@ -89,7 +89,7 @@ const Navbar = () => {
                                     <Link
                                         to={link.path}
                                         aria-current={active ? 'page' : undefined}
-                                        className={`rounded-lg px-3 py-2 font-bold decoration-[3px] underline-offset-[7px] hover:underline ${active ? 'underline' : ''}`}
+                                        className={`px-3 py-2 font-semibold decoration-[3px] underline-offset-[7px] hover:text-accent ${active ? 'text-accent underline' : ''}`}
                                     >
                                         {link.label}
                                         {active && <span className="sr-only"> (current)</span>}
@@ -133,7 +133,7 @@ const Navbar = () => {
                                             to={link.path}
                                             onClick={() => setMenuOpen(false)}
                                             aria-current={active ? 'page' : undefined}
-                                            className={`flex items-center justify-between border-b border-border py-3 font-display text-2xl font-extrabold leading-tight tracking-[-0.02em] ${active ? 'text-accent' : ''}`}
+                                            className={`flex items-center justify-between border-b border-border py-3 title-item !text-xl ${active ? 'text-accent' : ''}`}
                                         >
                                             {link.label}
                                         </Link>

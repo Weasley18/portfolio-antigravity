@@ -507,7 +507,7 @@ export default function DocketSim() {
                         <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#e3b341]">
                             Level {caseFile.level} · {caseFile.setting}
                         </p>
-                        <p className="mt-1 font-display text-4xl font-extrabold">{caseFile.title}</p>
+                        <p className="mt-1 font-display text-2xl font-extrabold">{caseFile.title}</p>
                         <p className="mt-1 leading-snug text-white/90">{caseFile.charge}</p>
                         <div className="mt-3 flex flex-wrap gap-2 font-mono text-[11px] font-bold">
                             <span className="rounded border border-[#e3b341] px-1.5 text-[#e3b341]">{statusLabel}</span>
@@ -648,7 +648,7 @@ export default function DocketSim() {
                             <p className="font-mono text-xs font-bold uppercase tracking-wider">
                                 Majority: {result.majority.replace('_', ' ')} · you {result.votes.you.replace('_', ' ')}, Asha guilty, Dev not guilty
                             </p>
-                            <p className="mt-1 font-display text-6xl font-extrabold">{result.correct ? 'Yes' : 'No'}</p>
+                            <p className="mt-1 font-display text-4xl font-extrabold">{result.correct ? 'Yes' : 'No'}</p>
                             <p className="mt-1 font-bold">{result.correct ? 'The jury got it right. Your vote decided it.' : 'The jury got it wrong, and your vote decided it.'}</p>
                             <p className="mt-2 leading-relaxed">{caseFile.solution}</p>
                             <button type="button" className="btn-ghost mt-3" onClick={reset}>

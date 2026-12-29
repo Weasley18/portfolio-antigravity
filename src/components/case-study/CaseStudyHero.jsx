@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Github, PlayCircle } from 'lucide-react';
-import { looks } from '../../data/looks';
 import { buttonClass } from '../../lib/buttonClass';
+import { shapes } from '../../lib/swarm/shapes';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
-import Glasses from '../ui/Glasses';
+import Swarm from '../ui/Swarm';
 import StickerTag from '../ui/StickerTag';
 
-/** The project seen through the glasses. The page around it takes its tint in Layout. */
+/** The dots arrive with the visitor, as the project's own shape. */
 const CaseStudyHero = ({ slug, title, tagline, role, timeline, tags = [], links = {}, illustration }) => {
     const reduced = usePrefersReducedMotion();
     return (
@@ -15,13 +15,11 @@ const CaseStudyHero = ({ slug, title, tagline, role, timeline, tags = [], links 
                 <ArrowLeft size={18} aria-hidden="true" />
                 All work
             </Link>
-            <div className="bleed mb-10 px-4 md:mb-12">
-                <Glasses arms lens={looks[slug]?.lens} className="mx-auto h-auto w-full max-w-[40rem]" />
-            </div>
+            <Swarm shape={shapes[slug] ?? shapes.graph} className="mb-10 h-[clamp(13rem,38svh,24rem)] md:mb-12" />
 
             <div className="grid items-end gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
                 <div className="min-w-0">
-                    <h1 data-morph style={{ viewTransitionName: 'project-title' }} className="mb-5 w-fit font-display text-6xl font-extrabold leading-[0.95] tracking-[-0.035em] text-look md:text-8xl">
+                    <h1 className="title-name mb-5 w-fit text-[clamp(2.6rem,1.6rem+4.4vw,5.25rem)]">
                         {title}
                     </h1>
                     <p className="mb-6 max-w-xl text-xl leading-snug md:text-2xl md:leading-snug">{tagline}</p>
@@ -33,11 +31,11 @@ const CaseStudyHero = ({ slug, title, tagline, role, timeline, tags = [], links 
 
                     <dl className="mb-8 grid max-w-xl gap-x-8 gap-y-4 border-t-2 border-border pt-5 sm:grid-cols-[1.6fr_1fr]">
                         <div>
-                            <dt className="font-extrabold">Role</dt>
+                            <dt className="font-bold">Role</dt>
                             <dd className="leading-snug">{role}</dd>
                         </div>
                         <div>
-                            <dt className="font-extrabold">When</dt>
+                            <dt className="font-bold">When</dt>
                             <dd className="leading-snug tnum">{timeline}</dd>
                         </div>
                     </dl>

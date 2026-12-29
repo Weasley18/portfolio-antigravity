@@ -1,5 +1,6 @@
 import { experience, education } from '../data';
 import SectionHeading from '../components/ui/SectionHeading';
+import { shapes } from '../lib/swarm/shapes';
 import PageHeader from '../components/ui/PageHeader';
 import Timeline from '../components/ui/Timeline';
 import ResumeButton from '../components/ui/ResumeButton';
@@ -9,7 +10,7 @@ const Experience = () => {
     return (
         <div>
             <PageHeader
-               
+                shape={shapes.graph}
                 title="From graph research at IIT Roorkee to production APIs at Firedesk."
                 lede="Three roles, newest first, with what each one shipped. Education is at the bottom."
                 className="!mb-0"
@@ -27,7 +28,7 @@ const Experience = () => {
                         <li key={edu.institution} className="grid gap-2 border-b border-border py-6 md:grid-cols-[13rem_1fr] md:gap-10">
                             <p className="text-base text-muted tnum">{edu.year}</p>
                             <div>
-                                <h3 className="text-lg font-extrabold tracking-[-0.015em]">{edu.institution}</h3>
+                                <h3 className="title-item">{edu.institution}</h3>
                                 <p className="text-muted">
                                     {edu.degree} · {edu.location}
                                 </p>

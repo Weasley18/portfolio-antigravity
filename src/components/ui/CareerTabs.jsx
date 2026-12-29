@@ -18,7 +18,7 @@ const CareerTabs = ({ className = '' }) => {
                         key={p.to}
                         to={p.to}
                         aria-current={on ? 'page' : undefined}
-                        className={`press ${on ? 'press-solid' : ''} inline-flex h-11 shrink-0 items-center px-4 font-bold`}
+                        className={`press ${on ? 'press-solid' : ''} inline-flex h-11 shrink-0 items-center px-4 font-semibold`}
                     >
                         {p.label}
                     </Link>

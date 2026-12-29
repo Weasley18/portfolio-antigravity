@@ -4,22 +4,23 @@ import { motion } from 'framer-motion';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import { EASE_OUT } from '../../lib/motion';
 import useRunAction from '../../lib/useRunAction';
+import { wordStore } from '../../lib/stores';
 import { results } from '../../data/results';
 
 const STATUS = {
-    pass: 'text-[#3fbf86]',
-    gap: 'text-[#e3b341]',
-    block: 'text-[#df7c8e]',
+    pass: 'text-[#5fdca6]',
+    gap: 'text-[#ffd257]',
+    block: 'text-[#ff7db8]',
 };
 const TONE = {
     plain: 'text-case-ink',
     comment: 'text-case-muted',
-    prompt: 'text-[#8ab8e6]',
-    pass: 'text-[#3fbf86]',
-    warn: 'text-[#e3b341]',
-    link: 'text-[#8ab8e6]',
+    prompt: 'text-[#b9b8ff]',
+    pass: 'text-[#5fdca6]',
+    warn: 'text-[#ffd257]',
+    link: 'text-[#b9b8ff]',
 };
-const CHIPS = ['help', 'why 21/24', 'fit', 'trial'];
+const CHIPS = ['help', 'why 21/24', 'spell hello', 'fit', 'trial'];
 const gaps = results.filter((r) => r.status === 'gap').length;
 
 // The command code loads on first focus, so it costs the first page load nothing
@@ -29,7 +30,7 @@ const loadEngine = () => (engine ??= import('../../lib/commands'));
 const Output = ({ l }) => {
     const cls = `block whitespace-pre-wrap break-words ${TONE[l.tone] ?? TONE.plain}`;
     if (!l.to) return <span className={cls}>{l.text || ' '}</span>;
-    const link = `${cls} underline decoration-[#8ab8e6]/40 underline-offset-4 hover:decoration-[#8ab8e6]`;
+    const link = `${cls} underline decoration-[#b9b8ff]/40 underline-offset-4 hover:decoration-[#b9b8ff]`;
     return l.to.startsWith('mailto:') ? (
         <a href={l.to} className={link}>
             {l.text}
@@ -81,7 +82,8 @@ const Terminal = () => {
         setValue('');
         setGhost('');
         const { runCommand } = await loadEngine();
-        const { lines, action } = runCommand(text);
+        const { lines, action, say } = runCommand(text);
+        wordStore.set(say ?? null);
         if (action?.clear) {
             setEntries([]);
             setCleared(true);
@@ -143,7 +145,7 @@ const Terminal = () => {
                                     to={row.to}
                                     className="grid grid-cols-[4.75rem_1fr_auto] items-baseline gap-x-3 px-4 py-1.5 transition-colors hover:bg-white/[0.04] sm:grid-cols-[4.75rem_8.25rem_1fr_auto]"
                                 >
-                                    <span className="text-[#8ab8e6]">{row.project}</span>
+                                    <span className="text-[#b9b8ff]">{row.project}</span>
                                     <span className="hidden text-case-muted sm:block">{row.check}</span>
                                     <span className="min-w-0 break-words tnum">
                                         <span className="text-case-muted sm:hidden">{row.check}: </span>
@@ -158,7 +160,7 @@ const Terminal = () => {
                 {entries.map((e) => (
                     <div key={e.id} className="px-4 pt-3">
                         <p className="break-words">
-                            <span className="text-[#df7c8e]">$</span> {e.text}
+                            <span className="text-[#ff7db8]">$</span> {e.text}
                         </p>
                         {e.lines.map((l, i) => (
                             <Output key={i} l={l} />
@@ -175,7 +177,7 @@ const Terminal = () => {
                 className="flex items-center gap-2 border-t border-case-line px-4 font-mono text-[13px] focus-within:bg-white/[0.03]"
                 onClick={() => input.current?.focus()}
             >
-                <label htmlFor="terminal-input" className="text-[#df7c8e]">
+                <label htmlFor="terminal-input" className="text-[#ff7db8]">
                     <span aria-hidden="true">$</span>
                     <span className="sr-only">Terminal. Type help for commands.</span>
                 </label>

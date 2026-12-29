@@ -16,12 +16,12 @@ const Footer = () => {
             <div className="mx-auto max-w-[82rem] px-4 pb-8 sm:px-6 md:px-10">
                 <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t-2 border-border pt-8">
                     {pathname !== '/fit' && (
-                        <Link to="/fit" className="mr-auto basis-full font-display text-2xl font-extrabold tracking-[-0.02em] underline decoration-[3px] underline-offset-[6px] hover:text-link md:basis-auto">
+                        <Link to="/fit" className="mr-auto basis-full title-item !text-[1.35rem] underline decoration-[3px] underline-offset-[6px] hover:text-accent md:basis-auto">
                             Do I fit your role?
                         </Link>
                     )}
                     {SOCIAL.map(({ href, label, Icon }) => (
-                        <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined} className="inline-flex min-h-[44px] items-center gap-2 font-bold underline-offset-4 hover:underline">
+                        <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined} className="inline-flex min-h-[44px] items-center gap-2 font-bold underline-offset-4 hover:text-accent hover:underline">
                             <Icon size={18} aria-hidden="true" /> {label}
                         </a>
                     ))}

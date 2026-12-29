@@ -4,16 +4,19 @@ import { ArrowRight } from 'lucide-react';
 import { skills } from '../data/skills';
 import { allSkills, provenSkills, unprovenSkills } from '../lib/skillUsage';
 import useHydrated from '../lib/useHydrated';
+import { tally } from '../lib/swarm/shapes';
 import PageHeader from '../components/ui/PageHeader';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../lib/motion';
 
+// Every skill, with the ones nothing here proves yet in a lighter colour
+const COUNT = tally('skills', [{ n: allSkills.length, pale: unprovenSkills.length }], 5);
 
 const Inspector = ({ skill }) => {
     if (!skill) {
         return (
             <div>
-                <p className="mb-2 text-lg font-extrabold tracking-[-0.015em]">Pick a skill</p>
+                <p className="mb-2 title-item">Pick a skill</p>
                 <p className="text-sm leading-relaxed text-muted">
                     Select any skill to see the projects and roles that used it. The number beside a skill is how many.
                 </p>
@@ -23,7 +26,7 @@ const Inspector = ({ skill }) => {
     return (
         <div>
             <p className="mb-1 text-[15px] text-muted">{skill.category}</p>
-            <h2 className="mb-5 font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em]">{skill.name}</h2>
+            <h2 className="mb-5 title-item !text-[1.35rem]">{skill.name}</h2>
             {skill.usedIn.length ? (
                 <>
                     <p className="mb-3 text-sm text-muted">
@@ -73,7 +76,7 @@ const Skills = () => {
     return (
         <div>
             <PageHeader
-                lens={[provenSkills.length, unprovenSkills.length].map(String)}
+                shape={COUNT}
                 title="Every skill, traced to where it was used."
                 lede={`${provenSkills.length} skills link to the project, role or contest that proves them. Another ${unprovenSkills.length} have no proof here yet, so they are listed apart.`}
             />
@@ -91,7 +94,7 @@ const Skills = () => {
                                 className="grid gap-4 border-b-2 border-border py-7 md:grid-cols-[13rem_1fr] md:gap-8"
                             >
                                 <div>
-                                    <h2 id={`cat-${ci}`} className="text-lg font-extrabold tracking-[-0.015em]">
+                                    <h2 id={`cat-${ci}`} className="title-item">
                                         {cat}
                                     </h2>
                                     <p className="text-[15px] text-muted">{list.length} {list.length === 1 ? 'skill' : 'skills'}</p>
@@ -130,7 +133,7 @@ const Skills = () => {
                     })}
                     <section aria-labelledby="unproven" className="grid gap-4 border-b-2 border-border py-7 md:grid-cols-[13rem_1fr] md:gap-8">
                         <div>
-                            <h2 id="unproven" className="text-lg font-extrabold tracking-[-0.015em]">
+                            <h2 id="unproven" className="title-item">
                                 Studied, not yet shipped
                             </h2>
                             <p className="text-[15px] text-muted">{unprovenSkills.length} skills</p>

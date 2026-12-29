@@ -12,6 +12,7 @@ import PillLink from '../components/ui/PillLink';
 import CaseStudyHero from '../components/case-study/CaseStudyHero';
 import CaseStudySection from '../components/case-study/CaseStudySection';
 import ResultsGrid from '../components/case-study/ResultsGrid';
+import Tally from '../components/case-study/Tally';
 import CaseStudyNav from '../components/case-study/CaseStudyNav';
 import AnnotationText from '../components/ui/AnnotationText';
 import StickerTag from '../components/ui/StickerTag';
@@ -143,10 +144,10 @@ const Study = ({ slug, study }) => {
             />
 
             {/* Jump bar */}
-            <div className="sticky top-16 z-20 -mx-4 flex flex-col gap-x-6 gap-y-1 border-y-2 border-border bg-bg px-4 py-2 sm:-mx-6 sm:px-6 md:-mx-10 md:px-10 lg:flex-row lg:items-center lg:justify-between print:hidden">
+            <div className="sticky top-16 z-20 -mx-4 flex flex-col gap-x-6 gap-y-1 border-y-[3px] border-ink bg-bg px-4 py-2 sm:-mx-6 sm:px-6 md:-mx-10 md:px-10 lg:flex-row lg:items-center lg:justify-between print:hidden">
                 <nav aria-label="On this page" className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none]">
                     {sections.map((sec) => (
-                        <a key={sec.id} href={`#${sec.id}`} className="group flex min-h-[44px] shrink-0 items-center rounded-lg px-2.5 font-bold">
+                        <a key={sec.id} href={`#${sec.id}`} className="group flex min-h-[44px] shrink-0 items-center px-2.5 font-semibold hover:text-accent">
                             <span className="decoration-2 underline-offset-4 group-hover:underline">{sec.label}</span>
                         </a>
                     ))}
@@ -159,7 +160,7 @@ const Study = ({ slug, study }) => {
                 <div className={`grid gap-6 lg:gap-10 ${study.video ? 'lg:grid-cols-2' : ''} items-start`}>
                     <div className={study.video ? '' : 'grid gap-x-14 lg:grid-cols-[1fr_1.25fr]'}>
                         {study.villain && (
-                            <p className="mb-6 text-2xl font-extrabold leading-[1.15] tracking-[-0.02em] md:text-3xl md:leading-[1.12]">
+                            <p className="mb-6 title-section">
                                 <span className="sr-only">The problem: </span>
                                 {study.villain}
                             </p>
@@ -177,13 +178,14 @@ const Study = ({ slug, study }) => {
                         </div>
                     )}
                 </div>
+                <Tally slug={slug} className="mt-12 md:mt-16" />
             </CaseStudySection>
 
             <CaseStudySection id="how-it-works" min="5min" title="How it works">
-                <ol className="grid gap-0.5 overflow-hidden rounded-2xl sm:grid-cols-2 lg:grid-cols-3">
+                <ol className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
                     {study.approach.map((beat, i) => (
-                        <li key={i} className={`bg-card p-6 md:p-7 ${i === study.approach.length - 1 ? lastSpan(study.approach.length) : ''}`}>
-                            <h3 className="mb-2 text-lg font-extrabold leading-snug tracking-[-0.015em]">{beat.heading}</h3>
+                        <li key={i} className={`border-t-[3px] border-ink pt-5 ${i === study.approach.length - 1 ? lastSpan(study.approach.length) : ''}`}>
+                            <h3 className="mb-2 title-item">{beat.heading}</h3>
                             <p className="leading-relaxed text-muted">
                                 <Brief text={beat.body} />
                             </p>
@@ -215,7 +217,7 @@ const Study = ({ slug, study }) => {
                                             <ul className="space-y-3">
                                                 {bullets.map((bullet, i) => (
                                                     <li key={i} className="flex items-start gap-3 leading-relaxed text-muted">
-                                                        <span className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
+                                                        <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-ink" aria-hidden="true" />
                                                         {bullet}
                                                     </li>
                                                 ))}
@@ -259,7 +261,7 @@ const Study = ({ slug, study }) => {
                                     <div key={inc.title} className="rounded-xl bg-card p-6">
                                         <div className="mb-2 flex items-start gap-3">
                                             <AlertTriangle size={17} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-                                            <h3 className="text-lg font-extrabold leading-snug tracking-[-0.015em]">{inc.title}</h3>
+                                            <h3 className="title-item">{inc.title}</h3>
                                         </div>
                                         <p className="leading-relaxed text-muted">{inc.body}</p>
                                     </div>
@@ -289,7 +291,7 @@ const Study = ({ slug, study }) => {
                         <ol className="space-y-4">
                             {study.lessons.map((l, i) => (
                                 <li key={i} data-min={i === 0 ? undefined : '5min'} className="flex gap-4">
-                                    <span className="w-6 shrink-0 font-display text-3xl font-extrabold leading-none text-accent tnum">{i + 1}</span>
+                                    <span className="w-6 shrink-0 font-display text-xl font-extrabold leading-none text-accent tnum">{i + 1}</span>
                                     <p className="leading-relaxed">{l}</p>
                                 </li>
                             ))}
@@ -314,7 +316,7 @@ const Study = ({ slug, study }) => {
 
             {NEXT_STEP[slug] && (
                 <aside className="mt-12 flex flex-col items-start gap-5 rounded-2xl bg-surface p-6 md:p-8 sm:flex-row sm:items-center sm:justify-between print:hidden">
-                    <p className="text-xl font-extrabold leading-snug tracking-[-0.015em]">{NEXT_STEP[slug].text}</p>
+                    <p className="title-item">{NEXT_STEP[slug].text}</p>
                     <PillLink to={NEXT_STEP[slug].to} variant="outline" className="shrink-0 !bg-card">
                         {NEXT_STEP[slug].label}
                     </PillLink>

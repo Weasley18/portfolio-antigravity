@@ -83,7 +83,7 @@ export default function EvalPanel() {
                     ['0', 'prompt injections that worked'],
                 ].map(([v, l]) => (
                     <div key={l} className="rounded-xl border border-border bg-bg-secondary p-3">
-                        <div className="font-display text-4xl leading-none tracking-wide">{v}</div>
+                        <div className="font-display text-2xl leading-none tracking-wide">{v}</div>
                         <div className="mt-1 text-sm leading-snug">{l}</div>
                     </div>
                 ))}
@@ -180,7 +180,7 @@ export default function EvalPanel() {
             </div>
 
             <div>
-                <h3 className="font-display text-4xl font-extrabold">Testing the tests</h3>
+                <h3 className="font-display text-2xl font-extrabold">Testing the tests</h3>
                 <p className="mb-3 max-w-3xl leading-relaxed text-text-secondary">
                     Real runs found three bugs, all in the harness rather than the model. Flip each one between the buggy harness and the fix.
                 </p>

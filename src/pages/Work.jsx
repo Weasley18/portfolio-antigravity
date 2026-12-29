@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import { ExternalLink, Github, ArrowRight, PlayCircle } from 'lucide-react';
 import { projects, caseStudies } from '../data';
 import { capital, flagshipWords, simulationSummary } from '../lib/simulations';
-import ProjectPair from '../components/ui/ProjectPair';
+import ProjectCard from '../components/ui/ProjectCard';
+import { tally } from '../lib/swarm/shapes';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../lib/motion';
 import SectionHeading from '../components/ui/SectionHeading';
@@ -15,14 +16,17 @@ import VideoModal from '../components/ui/VideoModal';
 const flagshipProjects = projects.filter((p) => p.isFlagship);
 const otherProjects = projects.filter((p) => !p.isFlagship);
 
+// All the projects, with the written-up ones in full colour
+const COUNT = tally('work', [{ n: projects.length, pale: otherProjects.length }], 3);
+
 const linkClass =
     'inline-flex min-h-[40px] items-center gap-1.5 font-bold underline decoration-2 decoration-current/30 underline-offset-4 hover:decoration-current';
 
 const ProjectRow = ({ project, index, reduced, onVideo }) => (
-    <motion.li {...revealOnView(reduced, { delay: index * 0.03 })} className="flex flex-col border-t-2 border-border py-7">
+    <motion.li {...revealOnView(reduced, { delay: index * 0.03 })} className="flex flex-col border-t-[3px] border-ink py-7">
         <div className="flex h-full flex-col">
             <div className="mb-1 flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em]">{project.title}</h3>
+                <h3 className="title-item !text-[1.35rem]">{project.title}</h3>
                 <p className="shrink-0 text-muted tnum">{project.date}</p>
             </div>
             <p className="text-muted">{project.subtitle}</p>
@@ -65,22 +69,22 @@ const Work = () => {
     return (
         <div>
             <PageHeader
-                lens={[projects.length, flagshipProjects.length].map(String)}
+                shape={COUNT}
                 title={`${projects.length} projects. ${capital(flagshipWords)} of them written up in full.`}
                 lede={`The case studies cover the problem, the architecture and the numbers. ${simulationSummary} The rest are earlier builds and hackathon projects.`}
             />
 
-            <ul className="mb-20 grid gap-5 sm:grid-cols-2 md:mb-28 lg:grid-cols-3">
+            <ul className="mb-24 grid gap-x-10 gap-y-14 sm:grid-cols-2 md:mb-32 lg:grid-cols-3">
                 {flagshipProjects.map((project, i) => (
                     <motion.li key={project.slug} {...revealOnView(reduced, { delay: (i % 3) * 0.05 })}>
-                        <ProjectPair project={project} />
+                        <ProjectCard project={project} />
                     </motion.li>
                 ))}
             </ul>
 
             <section>
                 <SectionHeading title="Other builds" />
-                <ul className="grid gap-x-14 border-b-2 border-border md:grid-cols-2">
+                <ul className="grid gap-x-14 md:grid-cols-2">
                     {otherProjects.map((project, index) => (
                         <ProjectRow key={project.title} project={project} index={index} reduced={reduced} onVideo={setVideo} />
                     ))}
