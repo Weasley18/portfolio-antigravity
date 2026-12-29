@@ -362,16 +362,16 @@ export const evidence = [
     /* ---------- FinSaathi ---------- */
     {
         id: 'finsaathi-schema',
-        claim: 'Designed a 27-model Prisma and PostgreSQL schema behind a Fastify and TypeScript API.',
-        metric: '27 models',
+        claim: 'Designed a 28-model Prisma and PostgreSQL schema behind a Fastify and TypeScript API.',
+        metric: '28 models',
         skills: ['Prisma', 'PostgreSQL', 'Fastify', 'Node.js', 'TypeScript/JavaScript', 'Schema design'],
         level: 'project',
         source: src('/work/finsaathi#how-it-works', 'FinSaathi, how it works'),
-        ask: 'Which part of the 27-model schema would you change first if FinSaathi had real users?',
+        ask: 'Which part of the 28-model schema would you change first if FinSaathi had real users?',
     },
     {
         id: 'finsaathi-rag',
-        claim: 'Gave each advisor their own ChromaDB collection, and grounded chat in live data through tool calls.',
+        claim: 'Gave each advisor their own ChromaDB collection, and grounded chat in live data through function calling.',
         skills: ['RAG', 'ChromaDB', 'LLM agents'],
         level: 'project',
         source: src('/work/finsaathi#how-it-works', 'FinSaathi, how it works'),
@@ -386,7 +386,7 @@ export const evidence = [
     },
     {
         id: 'finsaathi-translation',
-        claim: 'Serves 12 Indian languages through a translation pipeline cached in Redis.',
+        claim: 'Serves 12 languages, 11 of them Indian, through a translation pipeline cached in Redis.',
         metric: '12 languages',
         skills: ['Redis'],
         level: 'project',

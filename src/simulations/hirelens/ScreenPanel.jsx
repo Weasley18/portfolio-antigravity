@@ -99,7 +99,7 @@ function Cites({ cites }) {
 }
 
 export default function ScreenPanel() {
-    const [candidateId, setCandidateId] = useState('ronak');
+    const [candidateId, setCandidateId] = useState('harsh');
     const [stage, setStage] = useState(-1);
     const [fields, setFields] = useState([]);
     const [focus, setFocus] = useState(null);
@@ -153,7 +153,7 @@ export default function ScreenPanel() {
             {/* Documents */}
             <div className="flex min-w-0 flex-col gap-4">
                 <fieldset>
-                    <legend className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">Pick a resume (all made up)</legend>
+                    <legend className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">Pick a resume (mine is real, the rest are made up)</legend>
                     <div className="grid grid-cols-2 gap-2">
                         {candidates.map((c) => (
                             <button

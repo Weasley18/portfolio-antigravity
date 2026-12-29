@@ -36,7 +36,7 @@ const headline = {
     'the-docket': '0 frames carrying the verdict before the vote',
     secpipe: '1 min 52 s to block a bad pull request',
     unmaad: 'Sample data: 321 cold attempts, 0 deals',
-    finsaathi: '12 Indian languages, one backend',
+    finsaathi: '12 languages, one backend',
 };
 const cards = {
     default: card({ title: 'Harsh Ringsia', body: 'I build backends and AI tools, and I look hard at how they break.', label: 'Six projects, written up in full' }),
