@@ -43,6 +43,31 @@ const states = {
         await page.getByRole('button', { name: 'LLM returns a 503' }).click();
         await page.getByText('A clean failure').waitFor();
     },
+    'my resume, assessed by HireLens': async (page) => {
+        await page.goto('/work/hirelens#try-it');
+        await expect(page.getByRole('button', { name: /^Harsh/ })).toHaveAttribute('aria-pressed', 'true');
+        await page.getByRole('button', { name: 'Assess this resume' }).click();
+        await page.getByText('Validated against analysis.schema.json').waitFor();
+        await expect(page.getByRole('img', { name: 'Fit score 62 out of 100' })).toBeVisible();
+        await page.getByText('All eight keywords are on my resume').waitFor();
+    },
+    'a HireLens drill': async (page) => {
+        await page.goto('/work/hirelens#try-it');
+        await page.getByRole('tab', { name: /Break the pipeline/ }).click();
+        await page.getByRole('button', { name: 'Run the drill' }).click();
+        await page.getByRole('button', { name: 'Run it again' }).waitFor({ timeout: 20000 });
+    },
+    'the HireLens evals': async (page) => {
+        await page.goto('/work/hirelens#try-it');
+        await page.getByRole('tab', { name: /Run the evals/ }).click();
+        await page.getByRole('button', { name: 'Replay the real run' }).click();
+        await page.getByRole('button', { name: 'Replay it again' }).waitFor({ timeout: 20000 });
+    },
+    'a pull request at the SecPipe gate': async (page) => {
+        await page.goto('/work/secpipe#try-it');
+        await page.getByRole('button', { name: 'Open the pull request' }).click();
+        await page.getByRole('button', { name: 'Push again' }).waitFor({ timeout: 20000 });
+    },
     'FinSaathi answer': async (page) => {
         await page.goto('/work/finsaathi#try-it');
         await page.getByRole('tab', { name: /Ask a question/ }).click();

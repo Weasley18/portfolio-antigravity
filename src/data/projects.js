@@ -101,10 +101,10 @@ export const projects = [
         videoPdfLink: "",
         githubRepoLink: "https://github.com/Weasley18/Finsaathi",
         description: [
-            "Architected a Node.js/TypeScript backend on Fastify with a 27-model Prisma/PostgreSQL schema spanning auth, budgets, goals, advisor workflows, and partner matching, backed by BullMQ + Redis for background jobs.",
-            "Built a RAG-based \"Advisor Clone,\" indexing each advisor's notes into per-advisor ChromaDB collections for style-matched few-shot retrieval, plus an MCP tool-calling layer grounding every chat response in the user's live transaction/budget/goal data.",
-            "Offloaded numerical workloads (Isolation Forest anomaly detection, Prophet cash-flow forecasting) to a dedicated Python/FastAPI microservice with automatic fallback to legacy heuristics, reserving LLM calls for language tasks only.",
-            "Built a multi-bank Indian SMS transaction parser (regex templates per bank with LLM fallback) and a Redis-cached, Helsinki-NLP-backed translation pipeline across 12 Indian languages, cutting repeated translation latency and cost."
+            "Architected a Node.js/TypeScript backend on Fastify with a 28-model Prisma/PostgreSQL schema spanning auth, budgets, goals, advisor workflows, and partner matching.",
+            "Built a RAG-based \"Advisor Clone,\" indexing each advisor's notes into per-advisor ChromaDB collections for style-matched few-shot retrieval, plus a chat that uses function calling over 12 tools to read the user's live transaction, budget and goal data.",
+            "Offloaded numerical workloads (Isolation Forest anomaly detection, Prophet spending forecasts) to a dedicated Python/FastAPI microservice with automatic fallback to legacy heuristics, reserving LLM calls for language tasks only.",
+            "Built a rule-based parser for Indian bank and UPI messages with an LLM fallback, and a Redis-cached, Helsinki-NLP-backed translation pipeline across 12 languages: English and 11 Indian ones."
         ]
     },
     {

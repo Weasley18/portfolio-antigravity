@@ -18,7 +18,7 @@ function BudgetBar({ drill, shown }) {
                 {segments.map((s) => (
                     <div
                         key={s.label}
-                        className={`absolute top-1 bottom-1 flex items-center overflow-hidden rounded-md border border-border px-1.5 font-mono text-[10px] font-bold transition-opacity ${s.tone === 'bad' ? 'bg-[#FFC4CC]' : 'bg-[#BFF0C8]'
+                        className={`absolute top-1 bottom-1 flex items-center overflow-hidden rounded-md border border-border px-1.5 font-mono text-[10px] font-bold transition-opacity ${s.tone === 'bad' ? 'bg-[#FFC4CC] on-pale' : 'bg-[#BFF0C8] on-pale'
                             }`}
                         style={{
                             left: `${(s.from / BUDGET) * 100}%`,
@@ -130,7 +130,7 @@ export default function DrillsPanel() {
                 </ol>
 
                 {finished && (
-                    <div className={`flex gap-3 rounded-2xl border border-border p-4 ${drill.outcome.tone === 'good' ? 'bg-[#BFF0C8]' : 'bg-[#FFC4CC]'}`} role="status">
+                    <div className={`flex gap-3 rounded-2xl border border-border p-4 ${drill.outcome.tone === 'good' ? 'bg-[#BFF0C8] on-pale' : 'bg-[#FFC4CC] on-pale'}`} role="status">
                         {drill.outcome.tone === 'good' ? <Check size={26} aria-hidden="true" className="shrink-0" /> : <X size={26} aria-hidden="true" className="shrink-0" />}
                         <div>
                             <p className="font-display text-2xl font-extrabold">{drill.outcome.title}</p>

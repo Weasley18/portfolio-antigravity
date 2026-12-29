@@ -31,7 +31,7 @@ const headline = {
     'the-docket': '0 frames carrying the verdict before the vote',
     secpipe: '1 min 52 s to block a bad pull request',
     unmaad: 'Sample data: 321 cold attempts, 0 deals',
-    finsaathi: '12 Indian languages, one backend',
+    finsaathi: '12 languages, one backend',
 };
 const cards = {
     default: { shape: 'harsh', box: [60, 44, 1080, 280], body: 'I build AI backends that show their evidence.', label: 'Six projects, written up in full' },

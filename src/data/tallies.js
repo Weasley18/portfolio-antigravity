@@ -24,8 +24,8 @@ export const tallies = {
         text: 'Every square is an attempt to sign a sponsor: 48 warm ones on the left, 321 cold ones on the right. Pink ones became deals. This is sample data.',
     },
     finsaathi: {
-        shape: tally('finsaathi', [{ n: 12 }], 2),
-        text: 'Every square is an Indian language the translation pipeline serves.',
+        shape: tally('finsaathi', [{ n: 12, hot: 1 }], 2),
+        text: 'Every square is a language the app works in. The pink one is English, and the other 11 are Indian.',
     },
     'para-football': {
         shape: tally('para-football', [{ n: 5 }], 1),

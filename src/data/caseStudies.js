@@ -85,7 +85,7 @@ export const caseStudies = {
         },
 
         simulation: "hirelens",
-        simIntro: "Screen a made-up candidate through the same stages HireLens runs. The assessment streams in field by field, and every claim points at the résumé line behind it. Then try to break the pipeline, and run the eval harness yourself.",
+        simIntro: "Screen my own résumé, or a made-up candidate, through the same stages HireLens runs. The assessment streams in field by field, and every claim points at the résumé line behind it. Then try to break the pipeline, and run the eval harness yourself.",
 
         incidents: [
             {
@@ -643,7 +643,7 @@ export const caseStudies = {
         villain: "Finance chatbots that guess at your numbers.",
         role: "Solo Backend & AI Engineer",
         timeline: "February 2026",
-        stack: ["Node.js", "TypeScript", "Fastify", "Prisma", "PostgreSQL", "BullMQ", "Redis", "Python", "FastAPI", "ChromaDB"],
+        stack: ["Node.js", "TypeScript", "Fastify", "Prisma", "PostgreSQL", "Redis", "Ollama", "ChromaDB", "Python", "FastAPI"],
         tags: ["AI", "FinTech"],
         links: { github: "https://github.com/Weasley18/Finsaathi", demo: null },
 
@@ -654,8 +654,8 @@ export const caseStudies = {
                 { nodes: [{ label: "Fastify API", sublabel: "Node.js / TypeScript" }] },
                 {
                     nodes: [
-                        { label: "Prisma + Postgres", sublabel: "27-model schema", tone: "cool" },
-                        { label: "BullMQ + Redis", sublabel: "background jobs", tone: "cool" },
+                        { label: "Prisma + Postgres", sublabel: "28-model schema", tone: "cool" },
+                        { label: "Redis", sublabel: "translation cache", tone: "cool" },
                         { label: "ChromaDB", sublabel: "per-advisor RAG", tone: "cool" },
                     ],
                     fanLabel: "workload split by concern",
@@ -668,30 +668,30 @@ export const caseStudies = {
 
         approach: [
             {
-                heading: "A schema built for scale",
-                body: "A 27-model Prisma/PostgreSQL schema spans auth, budgets, goals, advisor workflows, and partner matching, with BullMQ + Redis handling background jobs like matching and notifications outside the request path.",
+                heading: "One schema, four kinds of user",
+                body: "A 28-model Prisma/PostgreSQL schema spans auth, budgets, goals, advisor workflows, and partner matching. Users, advisors, partners and admins share one Fastify API, with role checks on what each of them can do.",
             },
             {
                 heading: "An advisor that sounds like the advisor",
-                body: "A RAG-based \"Advisor Clone\" indexes each advisor's own notes into per-advisor ChromaDB collections for style-matched few-shot retrieval, and an MCP tool-calling layer grounds every chat response in the user's live transaction, budget, and goal data.",
+                body: "A RAG-based \"Advisor Clone\" indexes each advisor's own notes into per-advisor ChromaDB collections for style-matched few-shot retrieval. The main chat uses function calling instead: the model can ask for any of 12 tools, and the API runs them on the signed-in user's own transactions, budgets and goals before it answers.",
             },
             {
                 heading: "LLMs for language, math for math",
-                body: "Isolation Forest anomaly detection and Prophet cash-flow forecasting run in a dedicated Python/FastAPI microservice with automatic fallback to legacy heuristics. LLM calls stay reserved for language tasks only.",
+                body: "Isolation Forest anomaly detection and Prophet spending forecasts run in a dedicated Python/FastAPI microservice with automatic fallback to legacy heuristics. LLM calls stay reserved for language tasks only.",
             },
             {
                 heading: "Speaking the user's language",
-                body: "A multi-bank Indian SMS transaction parser (regex templates per bank, with LLM fallback) feeds a Redis-cached, Helsinki-NLP-backed translation pipeline across 12 Indian languages, cutting repeated translation latency and cost.",
+                body: "The app works in 12 languages: English and 11 Indian ones. Chat is translated by Helsinki-NLP models, and Redis keeps each translation for a day, so repeated text isn't translated again. Bank messages are read by rules that know the common SBI, HDFC, ICICI, Axis, Kotak and UPI formats, and only the ones no rule can read go to the LLM.",
             },
         ],
 
         schema: {
             tables: [
-                { name: "User", fields: ["id", "email", "passwordHash", "role"] },
-                { name: "Budget", fields: ["id", "userId", "category", "monthlyLimit"] },
-                { name: "Goal", fields: ["id", "userId", "targetAmount", "deadline"] },
-                { name: "Transaction", fields: ["id", "userId", "amount", "bank", "parsedFrom"] },
-                { name: "Advisor", fields: ["id", "name", "chromaCollectionId"] },
+                { name: "User", fields: ["id", "phone", "language", "role"] },
+                { name: "Budget", fields: ["id", "userId", "category", "limit", "period"] },
+                { name: "Goal", fields: ["id", "userId", "targetAmount", "targetDate"] },
+                { name: "Transaction", fields: ["id", "userId", "amount", "category", "source"] },
+                { name: "AdvisorNote", fields: ["id", "advisorId", "clientId", "content", "isIndexed"] },
             ],
         },
 
@@ -700,33 +700,33 @@ export const caseStudies = {
 
         apiCard: {
             method: "POST",
-            endpoint: "/api/advisor/chat",
+            endpoint: "/api/chat",
             request: '{ "message": "Can I afford a ₹40k trip this month?" }',
-            response: '{ "reply": "...", "groundedOn": ["budgets", "transactions"] }',
+            response: '{ "response": "...", "toolsUsed": ["get_budget_status"], ... }',
             status: 200,
         },
 
         results: [
-            { value: "27", label: "Prisma models spanning auth, budgets, goals & advisor workflows" },
-            { value: "12", label: "Indian languages served by the translation pipeline" },
-            { value: "2", label: "numeric workloads (anomaly detection, forecasting) kept off the LLM path" },
+            { value: "28", label: "Prisma models spanning auth, budgets, goals & advisor workflows" },
+            { value: "12", label: "languages served: English and 11 Indian ones" },
+            { value: "2", label: "statistical models doing the numbers instead of the LLM: Isolation Forest and Prophet" },
         ],
 
         exploded: {
             caption: "FinSaathi, taken apart",
             parts: [
-                { id: "pg", kind: "slab", size: [4.2, 0.34, 2.6], pos: [0, 0.17, 0], explode: [0, -0.9, 0], stage: 3, tone: "steel", label: "Prisma + Postgres", note: "27-model schema" },
-                { id: "redis", kind: "disks", size: [0.5, 0.7, 0], pos: [1.2, 0.69, 0.2], explode: [1.8, -0.2, 0.6], stage: 2, tone: "garnet", label: "BullMQ + Redis", note: "jobs · translation cache" },
+                { id: "pg", kind: "slab", size: [4.2, 0.34, 2.6], pos: [0, 0.17, 0], explode: [0, -0.9, 0], stage: 3, tone: "steel", label: "Prisma + Postgres", note: "28-model schema" },
+                { id: "redis", kind: "disks", size: [0.5, 0.7, 0], pos: [1.2, 0.69, 0.2], explode: [1.8, -0.2, 0.6], stage: 2, tone: "garnet", label: "Redis", note: "translation cache" },
                 { id: "chroma", kind: "disks", size: [0.6, 0.9, 0], pos: [-1.1, 0.79, 0.1], explode: [-1.8, -0.2, 0.5], stage: 2, tone: "blue", label: "ChromaDB", note: "one collection per advisor" },
                 { id: "ml", kind: "rack", size: [3.0, 0.5, 1.7], pos: [0, 1.5, 0], explode: [-1.5, 0.6, 0.9], stage: 2, tone: "blue", label: "Python / FastAPI", note: "Isolation Forest · Prophet" },
                 { id: "api", kind: "slab", size: [2.8, 0.42, 1.7], pos: [0, 1.96, 0], explode: [1.5, 1.0, 0.9], stage: 1, tone: "garnet", label: "Fastify API", note: "Node.js · TypeScript" },
-                { id: "mcp", kind: "core", size: [1.6, 0.18, 1.6], pos: [0, 2.26, 0], explode: [0, 2.3, 0.4], stage: 0, tone: "gold", label: "MCP tool layer", note: "chat grounded in live data" },
+                { id: "tools", kind: "core", size: [1.6, 0.18, 1.6], pos: [0, 2.26, 0], explode: [0, 2.3, 0.4], stage: 0, tone: "gold", label: "Chat with function calling", note: "12 tools over live data" },
             ],
         },
 
         lessons: [
             "Use the LLM for language and plain maths for maths: anomaly detection and forecasting run in Python, with heuristics as a fallback.",
-            "Ground chat in tools, not memory: the MCP layer fetches the user's real transactions, budgets and goals for every answer.",
+            "Ground chat in tools, not memory: the model asks for the user's real transactions, budgets and goals, and the API fetches them.",
         ],
         annotation: { text: "LLM calls stay reserved for language, never for arithmetic" },
     },

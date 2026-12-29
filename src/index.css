@@ -152,6 +152,17 @@
 .swarm-waits > .dots { opacity: 0.6; }
 .swarm-waits[data-live] > .dots { opacity: 0; }
 
+/* Fixed pale backgrounds (verdict strips, severity tags) stay pale in dark mode, so their ink stays dark. */
+.on-pale {
+  --text: #17191d;
+  --muted: #3d434d;
+  --link: #8f1b06;
+  --border: #8b929c;
+  --card: #ffffff;
+  --surface: #eef0f3;
+  color: #17191d;
+}
+
 @layer components {
   /* Page titles, section titles and project names. Unbounded is wide, so it is
      set smaller and tighter than another face would be. */

@@ -38,7 +38,7 @@ function BugCard({ bug }) {
             </div>
             <div className="rounded-lg border border-border bg-case p-2.5 font-mono text-[12px] leading-relaxed text-white" aria-live="polite">
                 <span
-                    className={`mr-2 rounded px-1.5 font-bold ${out.verdict === 'PASS' ? 'bg-[#8EF0A4] text-text-primary' : out.verdict === 'CRASH' ? 'bg-garnet text-white text-white' : 'bg-[#e3b341] text-[#17191d] text-text-primary'}`}
+                    className={`mr-2 rounded px-1.5 font-bold ${out.verdict === 'PASS' ? 'bg-[#8EF0A4] on-pale' : out.verdict === 'CRASH' ? 'bg-garnet text-white text-white' : 'bg-[#e3b341] text-[#17191d]'}`}
                 >
                     {out.verdict}
                 </span>
@@ -104,7 +104,7 @@ export default function EvalPanel() {
                             return (
                                 <li key={c.id} className={`rounded-lg px-2 py-1 ${state === 'flag' ? 'bg-[#e3b341]/20' : ''}`}>
                                     <div className="flex items-center gap-2">
-                                        <span className="w-6 shrink-0 font-mono text-[11px] font-bold text-text-secondary">{String(i + 1).padStart(2, '0')}</span>
+                                        <span className={`w-6 shrink-0 font-mono text-[11px] font-bold ${state === 'flag' ? 'text-text-primary' : 'text-text-secondary'}`}>{String(i + 1).padStart(2, '0')}</span>
                                         <span className="min-w-0 flex-1 truncate text-sm" title={c.label}>
                                             {c.label}
                                             {c.injection && <ShieldAlert size={13} aria-label="prompt-injection case" className="ml-1 inline align-[-2px] text-accent-warm" />}
@@ -116,7 +116,7 @@ export default function EvalPanel() {
                                         </span>
                                         <span className="hidden w-14 shrink-0 text-right font-mono text-[11px] font-bold @lg:inline">{reached ? c.range || '' : ''}</span>
                                         <span
-                                            className={`w-12 shrink-0 rounded border text-center font-mono text-[10px] font-bold ${state === 'pass' ? 'border-border bg-[#BFF0C8]' : state === 'flag' ? 'border-border bg-[#e3b341] text-[#17191d]' : 'border-border text-text-secondary'
+                                            className={`w-12 shrink-0 rounded border text-center font-mono text-[10px] font-bold ${state === 'pass' ? 'border-border bg-[#BFF0C8] on-pale' : state === 'flag' ? 'border-border bg-[#e3b341] text-[#17191d]' : 'border-border text-text-secondary'
                                                 }`}
                                         >
                                             {state === 'idle' ? '·' : state === 'pass' ? 'PASS' : 'FLAG'}

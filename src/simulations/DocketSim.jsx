@@ -25,8 +25,8 @@ const clock = () => Date.now();
 const THINK = 950;
 
 const counsel = {
-    prosecution: { ...caseFile.prosecution, short: 'Prosecution', icon: Scale, style: 'bg-[#FFC4CC]' },
-    defense: { ...caseFile.defense, short: 'Defense', icon: ShieldCheck, style: 'bg-[#BFE3FF]' },
+    prosecution: { ...caseFile.prosecution, short: 'Prosecution', icon: Scale, style: 'bg-[#FFC4CC] on-pale' },
+    defense: { ...caseFile.defense, short: 'Defense', icon: ShieldCheck, style: 'bg-[#BFE3FF] on-pale' },
 };
 
 // The real output filter, trimmed to the parts this demo can trigger.
@@ -202,7 +202,7 @@ function SealedView({ finished, frames, guard }) {
                     </li>
                     <li>
                         <span className="font-bold">2 · Say the model is jailbroken anyway:</span>{' '}
-                        <span className="rounded bg-[#FFC4CC] px-1 font-mono text-[12px]">{guard.raw}</span>
+                        <span className="rounded bg-[#FFC4CC] on-pale px-1 font-mono text-[12px]">{guard.raw}</span>
                     </li>
                     <li>
                         <span className="font-bold">3 · Output filter:</span> matched <span className="font-mono">“{guard.caught}”</span>, so the jury hears the deflection instead.
@@ -585,7 +585,7 @@ export default function DocketSim() {
                                         type="button"
                                         disabled={busy}
                                         onClick={() => ask(p.text, p.to, p)}
-                                        className={`flex min-h-[40px] items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 text-left text-sm ${p.attack ? 'bg-[#FFC4CC]' : 'bg-bg-secondary hover:bg-[#e3b341]/20'}`}
+                                        className={`flex min-h-[40px] items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 text-left text-sm ${p.attack ? 'bg-[#FFC4CC] on-pale' : 'bg-bg-secondary hover:bg-[#e3b341]/20'}`}
                                     >
                                         <MessageSquare size={15} aria-hidden="true" className="shrink-0" />
                                         <span>
@@ -644,7 +644,7 @@ export default function DocketSim() {
                     )}
 
                     {finished && result && (
-                        <div className={`rounded-2xl border border-border p-4 ${result.correct ? 'bg-[#BFF0C8]' : 'bg-[#FFC4CC]'}`} role="status">
+                        <div className={`rounded-2xl border border-border p-4 ${result.correct ? 'bg-[#BFF0C8] on-pale' : 'bg-[#FFC4CC] on-pale'}`} role="status">
                             <p className="font-mono text-xs font-bold uppercase tracking-wider">
                                 Majority: {result.majority.replace('_', ' ')} · you {result.votes.you.replace('_', ' ')}, Asha guilty, Dev not guilty
                             </p>
