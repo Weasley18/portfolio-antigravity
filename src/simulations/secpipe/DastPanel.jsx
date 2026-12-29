@@ -71,7 +71,7 @@ export default function DastPanel() {
                     <div className="flex items-center gap-2">
                         <span className="rounded-lg border border-border bg-case px-2 py-1 font-mono text-xs font-bold text-[#e3b341]">ZAP</span>
                         <span className={`h-1 flex-1 rounded ${silent ? 'border-t border-dashed border-accent-warm bg-transparent' : 'bg-case'}`} aria-hidden="true" />
-                        <span className={`rounded-lg border border-border px-2 py-1 font-mono text-xs font-bold ${silent ? 'bg-[#FFC4CC]' : 'bg-[#BFF0C8]'}`}>{silent ? 'no answer' : 'SecNotes'}</span>
+                        <span className={`rounded-lg border border-border px-2 py-1 font-mono text-xs font-bold ${silent ? 'bg-[#FFC4CC] on-pale' : 'bg-[#BFF0C8] on-pale'}`}>{silent ? 'no answer' : 'SecNotes'}</span>
                     </div>
                     <div className="mt-3 flex items-center gap-2">
                         <div className="h-4 flex-1 rounded-full border border-border bg-bg-secondary">
@@ -91,7 +91,7 @@ export default function DastPanel() {
                 </ol>
 
                 {finished && (
-                    <div className={`flex gap-3 rounded-2xl border border-border p-4 ${mode.outcome.tone === 'good' ? 'bg-[#BFF0C8]' : 'bg-[#FFC4CC]'}`} role="status">
+                    <div className={`flex gap-3 rounded-2xl border border-border p-4 ${mode.outcome.tone === 'good' ? 'bg-[#BFF0C8] on-pale' : 'bg-[#FFC4CC] on-pale'}`} role="status">
                         {mode.outcome.tone === 'good' ? <Check size={26} aria-hidden="true" className="shrink-0" /> : <X size={26} aria-hidden="true" className="shrink-0" />}
                         <div>
                             <p className="font-display text-4xl font-extrabold">{mode.outcome.title}</p>

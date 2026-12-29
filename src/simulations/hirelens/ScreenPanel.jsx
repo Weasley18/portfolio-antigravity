@@ -19,7 +19,7 @@ function buildEvents() {
 const EVENTS = buildEvents();
 
 const severityStyle = {
-    severe: 'bg-[#FFC4CC]',
+    severe: 'bg-[#FFC4CC] on-pale',
     moderate: 'bg-[#e3b341] text-[#17191d]',
     minor: 'bg-bg-secondary',
 };
@@ -269,7 +269,7 @@ export default function ScreenPanel() {
                 {fields.length > 0 && (
                     <div className="rounded-2xl border border-border bg-bg-elevated" aria-live="polite">
                         <div
-                            className={`flex flex-wrap items-center gap-2 rounded-t-xl border-b border-border px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider ${done ? 'bg-[#BFF0C8]' : 'bg-[#e3b341] text-[#17191d]'
+                            className={`flex flex-wrap items-center gap-2 rounded-t-xl border-b border-border px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider ${done ? 'bg-[#BFF0C8] on-pale' : 'bg-[#e3b341] text-[#17191d]'
                                 }`}
                         >
                             {done ? <ShieldCheck size={15} aria-hidden="true" /> : <AlertTriangle size={15} aria-hidden="true" />}
@@ -379,7 +379,7 @@ export default function ScreenPanel() {
                 )}
 
                 {done && candidate.note && (
-                    <p className="flex gap-2.5 rounded-xl border border-border bg-[#BFE3FF] p-3 text-[15px] leading-snug">
+                    <p className="flex gap-2.5 rounded-xl border border-border bg-[#BFE3FF] on-pale p-3 text-[15px] leading-snug">
                         <AlertTriangle size={18} aria-hidden="true" className="mt-0.5 shrink-0" /> {candidate.note}
                     </p>
                 )}
