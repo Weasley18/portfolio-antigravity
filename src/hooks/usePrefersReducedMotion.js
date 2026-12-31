@@ -1,43 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
-const getInitialValue = () => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-        return false;
-    }
+const QUERY = '(prefers-reduced-motion: reduce)';
 
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const subscribe = (onChange) => {
+    const mq = window.matchMedia(QUERY);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
 };
 
-const usePrefersReducedMotion = () => {
-    const [prefersReducedMotion, setPrefersReducedMotion] = useState(getInitialValue);
-
-    useEffect(() => {
-        if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-            return undefined;
-        }
-
-        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-        const handleChange = (event) => {
-            setPrefersReducedMotion(event.matches);
-        };
-
-        if (typeof mediaQuery.addEventListener === 'function') {
-            mediaQuery.addEventListener('change', handleChange);
-        } else if (typeof mediaQuery.addListener === 'function') {
-            mediaQuery.addListener(handleChange);
-        }
-
-        return () => {
-            if (typeof mediaQuery.removeEventListener === 'function') {
-                mediaQuery.removeEventListener('change', handleChange);
-            } else if (typeof mediaQuery.removeListener === 'function') {
-                mediaQuery.removeListener(handleChange);
-            }
-        };
-    }, []);
-
-    return prefersReducedMotion;
-};
+/**
+ * Whether to skip movement. The server snapshot is `true`, so prerendered
+ * pages arrive fully visible instead of waiting for JavaScript to fade them
+ * in. Entrance animations then play on in-app navigation only.
+ */
+const usePrefersReducedMotion = () =>
+    useSyncExternalStore(
+        subscribe,
+        () => window.matchMedia(QUERY).matches,
+        () => true,
+    );
 
 export default usePrefersReducedMotion;

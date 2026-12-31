@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { AlertTriangle, Braces, Check, FileText, Play, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import usePlayback from '../usePlayback';
 import { Eyebrow } from '../SimFrame';
-import { candidates, consistencyIssues, fieldOrder, job, pipeline, skillAliases } from './data';
+import { candidates, consistencyIssues, fieldOrder, job as demoJob, pipeline, skillAliases } from './data';
 
 const STAGE_GAP = 480;
 const FIELD_GAP = 520;
@@ -19,8 +19,8 @@ function buildEvents() {
 const EVENTS = buildEvents();
 
 const severityStyle = {
-    severe: 'bg-[#FFC4CC]',
-    moderate: 'bg-[#e3b341] text-[#141b23]',
+    severe: 'bg-accent-tint text-ink',
+    moderate: 'bg-[#ffd257] text-[#0a0733]',
     minor: 'bg-bg-secondary',
 };
 
@@ -55,7 +55,7 @@ function analysisJson(a, fields) {
 function ScoreRing({ score }) {
     const r = 34;
     const c = 2 * Math.PI * r;
-    const tone = score >= 85 ? '#2FB36B' : score >= 65 ? '#8ab8e6' : score >= 40 ? '#E8A400' : '#E5484D';
+    const tone = score >= 65 ? 'var(--ok)' : score >= 40 ? 'var(--link)' : 'var(--accent)';
     return (
         <svg viewBox="0 0 84 84" className="h-24 w-24 shrink-0" role="img" aria-label={`Fit score ${score} out of 100`}>
             <circle cx="42" cy="42" r={r} fill="var(--bg-elevated)" stroke="var(--border)" strokeWidth="3" />
@@ -71,7 +71,7 @@ function ScoreRing({ score }) {
                 transform="rotate(-90 42 42)"
                 style={{ transition: 'stroke-dasharray 600ms ease-out' }}
             />
-            <text x="42" y="49" textAnchor="middle" fontFamily="Archivo, sans-serif" fontSize="26" fontWeight="700" fill="var(--text-primary)">
+            <text x="42" y="49" textAnchor="middle" fontFamily="'Mona Sans Variable', sans-serif" fontSize="25" fontWeight="800" fill="var(--text-primary)">
                 {score}
             </text>
         </svg>
@@ -81,7 +81,7 @@ function ScoreRing({ score }) {
 function DocLine({ line, lit }) {
     return (
         <li
-            className={`flex gap-2 rounded-lg px-2 py-1.5 text-[15px] leading-snug transition-colors ${lit ? 'bg-[#e3b341] text-[#141b23] outline outline-[3px] outline-accent-warm' : ''} ${line.injection ? 'text-accent-warm' : ''
+            className={`flex gap-2 rounded-lg px-2 py-1.5 text-[15px] leading-snug transition-colors ${lit ? 'bg-[#ff2d8a] text-[#0a0733] outline outline-[3px] outline-accent-warm' : ''} ${line.injection ? 'text-accent-warm' : ''
                 }`}
         >
             <span className="w-6 shrink-0 font-mono text-xs font-bold text-text-secondary">{line.id}</span>
@@ -99,7 +99,7 @@ function Cites({ cites }) {
 }
 
 export default function ScreenPanel() {
-    const [candidateId, setCandidateId] = useState('ronak');
+    const [candidateId, setCandidateId] = useState('harsh');
     const [stage, setStage] = useState(-1);
     const [fields, setFields] = useState([]);
     const [focus, setFocus] = useState(null);
@@ -109,6 +109,7 @@ export default function ScreenPanel() {
 
     const candidate = candidates.find((c) => c.id === candidateId);
     const a = candidate.analysis;
+    const job = candidate.job ?? demoJob;
     const text = textOf(candidate);
     const skills = extractSkills(text);
     const keywordHits = job.lines.filter((l) => text.toLowerCase().includes(l.keyword));
@@ -153,7 +154,7 @@ export default function ScreenPanel() {
             {/* Documents */}
             <div className="flex min-w-0 flex-col gap-4">
                 <fieldset>
-                    <legend className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">Pick a resume (all made up)</legend>
+                    <legend className="mb-2 text-[15px] font-bold text-text-secondary">Pick a resume. Mine is real, and so is its result.</legend>
                     <div className="grid grid-cols-2 gap-2">
                         {candidates.map((c) => (
                             <button
@@ -161,7 +162,7 @@ export default function ScreenPanel() {
                                 type="button"
                                 aria-pressed={candidateId === c.id}
                                 onClick={() => reset(c.id)}
-                                className={`flex min-h-[56px] flex-col items-start rounded-xl border border-border px-3 py-2 text-left ${candidateId === c.id ? 'bg-blau text-white text-white' : 'bg-bg-elevated hover:bg-bg-secondary'}`}
+                                className={`flex min-h-[56px] flex-col items-start rounded-xl border border-border px-3 py-2 text-left ${candidateId === c.id ? 'bg-blau text-white' : 'bg-bg-elevated hover:bg-bg-secondary'}`}
                             >
                                 <span className="font-bold">{c.name}</span>
                                 <span className="text-xs leading-tight">{c.blurb}</span>
@@ -169,29 +170,6 @@ export default function ScreenPanel() {
                         ))}
                     </div>
                 </fieldset>
-
-                <div className="rounded-xl border border-border bg-bg-elevated p-4">
-                    <p className="mb-2 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider">
-                        <FileText size={15} aria-hidden="true" /> Job description · {job.title}
-                    </p>
-                    <ol className="flex list-none flex-col gap-0.5 p-0">
-                        {job.lines.map((l) => (
-                            <DocLine key={l.id} line={l} lit={lit(l.id)} />
-                        ))}
-                    </ol>
-                </div>
-
-                <div className="rounded-xl border border-border bg-bg-secondary p-4">
-                    <p className="mb-2 flex flex-wrap items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider">
-                        <FileText size={15} aria-hidden="true" /> {candidate.name}’s resume
-                        <span className="rounded border border-border bg-bg-elevated px-1.5 normal-case tracking-normal">{candidate.evalCase}</span>
-                    </p>
-                    <ol className="flex list-none flex-col gap-0.5 p-0">
-                        {candidate.lines.map((l) => (
-                            <DocLine key={l.id} line={l} lit={lit(l.id)} />
-                        ))}
-                    </ol>
-                </div>
 
                 <div className="flex flex-wrap gap-3">
                     <button type="button" className="btn-primary" onClick={run} disabled={playing}>
@@ -203,18 +181,42 @@ export default function ScreenPanel() {
                         </button>
                     )}
                 </div>
+
+                <div className="rounded-xl border border-border bg-bg-elevated p-4">
+                    <p className="mb-2 flex items-center gap-2 text-[15px] font-bold">
+                        <FileText size={15} aria-hidden="true" /> {job.title}
+                    </p>
+                    <p className="mb-2 text-[15px] text-text-secondary">{job.note}</p>
+                    <ol className="flex list-none flex-col gap-0.5 p-0">
+                        {job.lines.map((l) => (
+                            <DocLine key={l.id} line={l} lit={lit(l.id)} />
+                        ))}
+                    </ol>
+                </div>
+
+                <div className="rounded-xl border border-border bg-bg-secondary p-4">
+                    <p className="mb-2 flex flex-wrap items-center gap-2 text-[15px] font-bold">
+                        <FileText size={15} aria-hidden="true" /> {candidate.name}’s resume
+                        <span className="rounded border border-border bg-bg-elevated px-1.5 normal-case tracking-normal">{candidate.evalCase}</span>
+                    </p>
+                    <ol className="flex list-none flex-col gap-0.5 p-0">
+                        {candidate.lines.map((l) => (
+                            <DocLine key={l.id} line={l} lit={lit(l.id)} />
+                        ))}
+                    </ol>
+                </div>
             </div>
 
             {/* Run */}
-            <div ref={runRef} className="flex min-w-0 scroll-mt-24 flex-col gap-4">
+            <div ref={runRef} className="flex min-w-0 scroll-mt-36 flex-col gap-4">
                 <ol className="flex list-none flex-col gap-1.5 p-0" aria-label="Pipeline">
                     {pipeline.map((p, i) => {
                         const state = stage > i ? 'done' : stage === i ? 'active' : 'idle';
                         let detail = null;
                         if (state !== 'idle') {
-                            if (p.id === 'browser') detail = `${text.length.toLocaleString()} characters of text sent; the PDF stays on the device`;
-                            if (p.id === 'api') detail = 'access token in memory only · documents expire in 15:00';
-                            if (p.id === 'queue') detail = 'job picked up · attempt 1 · budget 60 s';
+                            if (p.id === 'browser' && !candidate.real) detail = `${text.length.toLocaleString()} characters of text sent. The PDF stays on the device.`;
+                            if (p.id === 'api') detail = 'Access token kept in memory only. The documents expire in 15 minutes.';
+                            if (p.id === 'queue') detail = 'Job picked up. First attempt, 60 seconds to spend.';
                             if (p.id === 'skills')
                                 detail = (
                                     <span className="flex flex-wrap gap-1">
@@ -225,36 +227,36 @@ export default function ScreenPanel() {
                                         ))}
                                     </span>
                                 );
-                            if (p.id === 'rag')
+                            if (p.id === 'rag' && candidate.retrieved)
                                 detail = (
                                     <ul className="flex list-none flex-col gap-0.5 p-0">
                                         {candidate.retrieved.map((r) => (
-                                            <li key={r} className="truncate font-mono text-[11px]" title={r}>
-                                                ↳ {r}
+                                            <li key={r} className="border-l-2 border-border pl-2">
+                                                {r}
                                             </li>
                                         ))}
                                     </ul>
                                 );
                             if (p.id === 'llm') detail = `${fields.length} of 5 fields complete`;
-                            if (p.id === 'schema') detail = done ? 'valid · draft promoted to result' : 'checking the whole answer…';
+                            if (p.id === 'schema') detail = done ? 'Valid. The draft becomes the result.' : 'Checking the whole answer…';
                         }
                         return (
                             <li
                                 key={p.id}
-                                className={`rounded-xl border px-3 py-2 transition-colors ${state === 'done' ? 'border-border bg-bg-elevated' : state === 'active' ? 'border-border bg-[#e3b341] text-[#141b23]' : 'border-border bg-bg-elevated text-text-secondary'
+                                className={`rounded-xl border px-3 py-2 transition-colors ${state === 'done' ? 'border-border bg-bg-elevated' : state === 'active' ? 'border-border bg-[#ff2d8a] text-[#0a0733]' : 'border-border bg-bg-elevated text-text-secondary'
                                     }`}
                             >
                                 <div className="flex items-center gap-2.5">
                                     <span
-                                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-bold ${state === 'done' ? 'border-border bg-blau text-white text-white' : 'border-current'
+                                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-bold ${state === 'done' ? 'border-border bg-blau text-white' : 'border-current'
                                             }`}
                                     >
                                         {state === 'done' ? <Check size={13} aria-hidden="true" /> : i + 1}
                                     </span>
                                     <span className="font-bold">{p.name}</span>
-                                    {state === 'idle' && <span className="hidden min-w-0 truncate text-sm @lg:inline">· {p.what}</span>}
+                                    
                                 </div>
-                                {detail && <div className="mt-1.5 pl-[34px] text-sm leading-snug">{detail}</div>}
+                                <div className="mt-0.5 pl-[34px] text-[15px] leading-snug">{detail ?? p.what}</div>
                             </li>
                         );
                     })}
@@ -269,11 +271,11 @@ export default function ScreenPanel() {
                 {fields.length > 0 && (
                     <div className="rounded-2xl border border-border bg-bg-elevated" aria-live="polite">
                         <div
-                            className={`flex flex-wrap items-center gap-2 rounded-t-xl border-b border-border px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider ${done ? 'bg-[#BFF0C8]' : 'bg-[#e3b341] text-[#141b23]'
+                            className={`flex items-center gap-2 border-b border-border px-4 py-2 text-[15px] font-bold ${done ? 'bg-ok-tint text-ink' : 'bg-[#ffd257] text-[#0a0733]'
                                 }`}
                         >
-                            {done ? <ShieldCheck size={15} aria-hidden="true" /> : <AlertTriangle size={15} aria-hidden="true" />}
-                            {done ? 'Validated against analysis.schema.json' : 'Draft assessment · awaiting final validation'}
+                            {done ? <ShieldCheck size={17} aria-hidden="true" className="shrink-0" /> : <AlertTriangle size={17} aria-hidden="true" className="shrink-0" />}
+                            {done ? 'Validated against analysis.schema.json' : 'Draft assessment, waiting for the final check'}
                         </div>
 
                         <div className="flex flex-col gap-4 p-4">
@@ -281,7 +283,7 @@ export default function ScreenPanel() {
                                 <div className="flex items-center gap-4">
                                     <ScoreRing score={a.fitScore} />
                                     <div className="min-w-0">
-                                        <p className="font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">fitScore · verdict</p>
+                                        <p className="text-[15px] font-bold text-text-secondary">fitScore · verdict</p>
                                         <p className="mt-1 font-bold leading-snug">{has('verdict') ? a.verdict : '…'}</p>
                                     </div>
                                 </div>
@@ -311,7 +313,7 @@ export default function ScreenPanel() {
                                     <ul className="flex list-none flex-col gap-1.5 p-0">
                                         {a.strengths.map((s) => (
                                             <li key={s.text} {...focusProps(s.cites)} className="flex gap-2.5 rounded-xl border border-border p-2.5 hover:bg-bg-secondary focus:bg-bg-secondary">
-                                                <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-[#1E8F52]" />
+                                                <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-ok" />
                                                 <span className="text-[15px] leading-snug">
                                                     {s.text} <Cites cites={s.cites} />
                                                 </span>
@@ -328,7 +330,7 @@ export default function ScreenPanel() {
                                         {a.interviewQuestions.map((q, i) => (
                                             <li key={q.question} {...focusProps(q.cites)} className="rounded-xl border border-border bg-bg-secondary p-2.5 hover:bg-bg-elevated focus:bg-bg-elevated">
                                                 <p className="text-[15px] leading-snug">
-                                                    <span className="font-display text-lg tracking-wide">Q{i + 1}.</span> {q.question}
+                                                    <span className="text-lg font-extrabold">Q{i + 1}.</span> {q.question}
                                                 </p>
                                                 <p className="mt-1 flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
                                                     <span className="rounded border border-border bg-bg-elevated px-1.5">targets: {q.targets}</span>
@@ -347,8 +349,8 @@ export default function ScreenPanel() {
                 {done && (
                     <div className="grid gap-3 @lg:grid-cols-2">
                         <div className="rounded-xl border border-border bg-bg-elevated p-3">
-                            <p className="font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">A keyword screen says</p>
-                            <p className="mt-1 font-display text-3xl tracking-wide">
+                            <p className="text-[15px] font-bold text-text-secondary">A keyword screen says</p>
+                            <p className="mt-1 font-display text-2xl font-extrabold">
                                 {keywordHits.length}/{job.lines.length} keywords
                             </p>
                             <p className="mt-1 flex flex-wrap gap-1">
@@ -357,7 +359,7 @@ export default function ScreenPanel() {
                                     return (
                                         <span
                                             key={l.id}
-                                            className={`rounded border px-1.5 font-mono text-[11px] font-bold ${hit ? 'border-border bg-[#e3b341] text-[#141b23]' : 'border-border text-text-secondary line-through'}`}
+                                            className={`rounded border px-1.5 font-mono text-[11px] font-bold ${hit ? 'border-border bg-[#ffd257] text-[#0a0733]' : 'border-border text-text-secondary line-through'}`}
                                         >
                                             {l.keyword}
                                         </span>
@@ -366,9 +368,9 @@ export default function ScreenPanel() {
                             </p>
                         </div>
                         <div className="rounded-xl border border-border bg-bg-elevated p-3">
-                            <p className="font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">Consistency check (the real rule)</p>
+                            <p className="text-[15px] font-bold text-text-secondary">Consistency check (the real rule)</p>
                             <p className="mt-1 flex items-center gap-1.5 font-bold">
-                                {check.issues.length ? <X size={18} aria-hidden="true" /> : <Check size={18} aria-hidden="true" className="text-[#1E8F52]" />}
+                                {check.issues.length ? <X size={18} aria-hidden="true" /> : <Check size={18} aria-hidden="true" className="text-ok" />}
                                 {check.issues.length ? check.issues.join('; ') : 'No contradictions'}
                             </p>
                             <p className="mt-1 text-sm leading-snug text-text-secondary">
@@ -379,7 +381,7 @@ export default function ScreenPanel() {
                 )}
 
                 {done && candidate.note && (
-                    <p className="flex gap-2.5 rounded-xl border border-border bg-[#BFE3FF] p-3 text-[15px] leading-snug">
+                    <p className="flex gap-2.5 rounded-xl border border-border bg-tint text-ink p-3 text-[15px] leading-snug">
                         <AlertTriangle size={18} aria-hidden="true" className="mt-0.5 shrink-0" /> {candidate.note}
                     </p>
                 )}
@@ -390,7 +392,7 @@ export default function ScreenPanel() {
                             <Braces size={16} aria-hidden="true" /> {showJson ? 'Hide' : 'Show'} the raw JSON
                         </button>
                         {showJson && (
-                            <pre className="mt-2 max-h-80 overflow-auto rounded-xl border border-border bg-[#0e1317] p-3 font-mono text-[12px] leading-relaxed text-white">{json}</pre>
+                            <pre className="mt-2 max-h-80 overflow-auto rounded-xl border border-border bg-case p-3 font-mono text-[12px] leading-relaxed text-white">{json}</pre>
                         )}
                     </div>
                 )}

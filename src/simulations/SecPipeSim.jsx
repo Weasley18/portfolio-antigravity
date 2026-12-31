@@ -15,7 +15,7 @@ export default function SecPipeSim() {
     return (
         <SimFrame
             title="Try to sneak a bug past the gate"
-            label="REPLAY · REAL FLAWS, RULES AND RUN NUMBERS"
+            label="A replay of real flaws, rules and run numbers"
             tabs={tabs}
             active={tab}
             onTab={setTab}

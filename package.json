@@ -5,13 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr --emptyOutDir && node scripts/prerender.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "node scripts/check-dist.mjs",
+    "og": "node scripts/og.mjs",
+    "preview": "node scripts/serve.mjs",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@fontsource-variable/mona-sans": "^6.0.2",
+    "@fontsource-variable/onest": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/ibm-plex-sans": "^6.0.1",
     "framer-motion": "^12.23.24",
     "lucide-react": "^0.554.0",
     "react": "^19.2.0",
@@ -19,7 +27,9 @@
     "react-router-dom": "^7.9.6"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/container-queries": "^0.1.1",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
@@ -31,11 +41,13 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "gh-pages": "^6.3.0",
     "globals": "^16.5.0",
-    "postcss": "^8.4.35",
+    "postcss": "^8.5.23",
     "tailwindcss": "^3.4.1",
-    "vite": "npm:rolldown-vite@7.2.2"
+    "vite": "npm:rolldown-vite@7.2.2",
+    "vitest": "^5.1.2"
   },
   "overrides": {
-    "vite": "npm:rolldown-vite@7.2.2"
+    "vite": "npm:rolldown-vite@7.2.2",
+    "postcss": "$postcss"
   }
 }

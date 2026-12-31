@@ -87,7 +87,7 @@ export function comicText(ctx, text, x, y, size, { fill = '#ffffff', stroke = IN
     ctx.globalAlpha = alpha;
     ctx.translate(x, y);
     ctx.rotate(rotate);
-    ctx.font = `${size}px Bangers, Impact, sans-serif`;
+    ctx.font = `900 ${size}px "Mona Sans Variable", sans-serif`;
     ctx.textAlign = align;
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';

@@ -1,0 +1,9 @@
+/* Self-hosted, so the site makes no third-party requests. Browsers only fetch
+   a subset when the page uses a character in it. Onest has no ₹, so that one
+   comes from Plex. */
+@import '@fontsource-variable/mona-sans/wdth.css';
+@import '@fontsource-variable/onest/wght.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-600.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import '@fontsource/ibm-plex-mono/latin-ext-400.css';

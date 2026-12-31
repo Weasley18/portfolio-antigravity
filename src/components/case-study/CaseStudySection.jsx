@@ -1,19 +1,15 @@
-import { motion } from "framer-motion";
-import usePrefersReducedMotion from "../../hooks/usePrefersReducedMotion";
-import { revealOnView } from "../../lib/motion";
+import { motion } from 'framer-motion';
+import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
+import { revealOnView } from '../../lib/motion';
 
-/**
- * A numbered section of a case study page, e.g. "02 How it works".
- */
-const CaseStudySection = ({ index, title, aside, children, className = "", id }) => {
+const CaseStudySection = ({ title, aside, children, className = '', id, min }) => {
     const prefersReducedMotion = usePrefersReducedMotion();
 
     return (
-        <motion.section id={id} {...revealOnView(prefersReducedMotion)} className={`scroll-mt-24 border-t border-border py-10 md:py-12 ${className}`}>
-            <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                <span className="font-mono text-sm text-accent tnum">{index}</span>
-                <h2 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">{title}</h2>
-                {aside && <p className="basis-full text-sm leading-relaxed text-muted md:ml-auto md:max-w-md md:basis-auto md:text-right">{aside}</p>}
+        <motion.section id={id} data-min={min} {...revealOnView(prefersReducedMotion)} className={`scroll-mt-24 pt-12 md:pt-16 ${className}`}>
+            <div className="mb-7 md:mb-8">
+                <h2 className="title-section">{title}</h2>
+                {aside && <p className="mt-3 max-w-[44em] leading-relaxed text-muted">{aside}</p>}
             </div>
             {children}
         </motion.section>

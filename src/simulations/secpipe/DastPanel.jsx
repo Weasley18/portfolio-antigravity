@@ -44,7 +44,7 @@ export default function DastPanel() {
                     DAST attacks the running app, so it depends on reaching it. SecPipe once trusted a scan whose target had quietly disappeared. This is that bug, and the fix.
                 </p>
                 <fieldset>
-                    <legend className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">Pick a run</legend>
+                    <legend className="mb-2 text-[15px] font-bold text-text-secondary">Pick a run</legend>
                     <div className="flex flex-col gap-2">
                         {dastModes.map((m) => (
                             <button
@@ -52,7 +52,7 @@ export default function DastPanel() {
                                 type="button"
                                 aria-pressed={modeId === m.id}
                                 onClick={() => pick(m.id)}
-                                className={`flex min-h-[48px] items-center gap-2 rounded-xl border border-border px-3 py-2 text-left font-bold ${modeId === m.id ? 'bg-blau text-white text-white' : m.id === 'before' ? 'bg-[#e3b341] text-[#141b23]' : 'bg-bg-elevated hover:bg-bg-secondary'}`}
+                                className={`flex min-h-[48px] items-center gap-2 rounded-xl border border-border px-3 py-2 text-left font-bold ${modeId === m.id ? 'bg-blau text-white' : m.id === 'before' ? 'bg-[#ffd257] text-[#0a0733]' : 'bg-bg-elevated hover:bg-bg-secondary'}`}
                             >
                                 {m.id !== 'healthy' && <Unplug size={17} aria-hidden="true" className="shrink-0" />}
                                 {m.label}
@@ -69,19 +69,19 @@ export default function DastPanel() {
                 <div className="rounded-xl border border-border bg-bg-elevated p-3">
                     <Eyebrow>ZAP → {mode.transport} → SecNotes ({mode.id === 'healthy' ? 'vulnerable build' : 'planted SQL injection inside'})</Eyebrow>
                     <div className="flex items-center gap-2">
-                        <span className="rounded-lg border border-border bg-[#0e1317] px-2 py-1 font-mono text-xs font-bold text-[#e3b341]">ZAP</span>
-                        <span className={`h-1 flex-1 rounded ${silent ? 'border-t border-dashed border-accent-warm bg-transparent' : 'bg-[#0e1317]'}`} aria-hidden="true" />
-                        <span className={`rounded-lg border border-border px-2 py-1 font-mono text-xs font-bold ${silent ? 'bg-[#FFC4CC]' : 'bg-[#BFF0C8]'}`}>{silent ? 'no answer' : 'SecNotes'}</span>
+                        <span className="rounded-lg border border-border bg-case px-2 py-1 font-mono text-xs font-bold text-[#ffd257]">ZAP</span>
+                        <span className={`h-1 flex-1 rounded ${silent ? 'border-t border-dashed border-accent-warm bg-transparent' : 'bg-case'}`} aria-hidden="true" />
+                        <span className={`rounded-lg border border-border px-2 py-1 font-mono text-xs font-bold ${silent ? 'bg-accent-tint text-ink' : 'bg-ok-tint text-ink'}`}>{silent ? 'no answer' : 'SecNotes'}</span>
                     </div>
                     <div className="mt-3 flex items-center gap-2">
-                        <div className="h-4 flex-1 rounded-full border border-border bg-bg-secondary">
-                            <div className="h-full rounded-full bg-blau text-white transition-[width] duration-300" style={{ width: `${(urls / mode.total) * 100}%` }} />
+                        <div className="h-4 flex-1 border border-border bg-bg-secondary">
+                            <div className="h-full bg-blau text-white transition-[width] duration-300" style={{ width: `${(urls / mode.total) * 100}%` }} />
                         </div>
                         <span className="w-32 text-right font-mono text-xs font-bold">{mode.id === 'healthy' ? `${urls} URLs` : silent ? 'probes unanswered' : urls ? 'scanning…' : ''}</span>
                     </div>
                 </div>
 
-                <ol className="flex min-h-[160px] list-none flex-col gap-1 rounded-xl border border-border bg-[#0e1317] p-4" aria-live="polite" aria-label="CI log">
+                <ol className="flex min-h-[160px] list-none flex-col gap-1 rounded-xl border border-border bg-case p-4" aria-live="polite" aria-label="CI log">
                     {shown === 0 && <LogLine>$ scripts/ci/zap.sh … api</LogLine>}
                     {mode.log.slice(0, shown).map((l, i) => (
                         <LogLine key={i} tone={l.tone}>
@@ -91,10 +91,10 @@ export default function DastPanel() {
                 </ol>
 
                 {finished && (
-                    <div className={`flex gap-3 rounded-2xl border border-border p-4 ${mode.outcome.tone === 'good' ? 'bg-[#BFF0C8]' : 'bg-[#FFC4CC]'}`} role="status">
+                    <div className={`flex gap-3 rounded-2xl border border-border p-4 ${mode.outcome.tone === 'good' ? 'bg-ok-tint text-ink' : 'bg-accent-tint text-ink'}`} role="status">
                         {mode.outcome.tone === 'good' ? <Check size={26} aria-hidden="true" className="shrink-0" /> : <X size={26} aria-hidden="true" className="shrink-0" />}
                         <div>
-                            <p className="font-display text-3xl tracking-wide">{mode.outcome.title}</p>
+                            <p className="font-display text-2xl font-extrabold">{mode.outcome.title}</p>
                             <p className="mt-1 leading-relaxed">{mode.outcome.body}</p>
                         </div>
                     </div>

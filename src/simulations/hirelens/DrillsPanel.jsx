@@ -18,7 +18,7 @@ function BudgetBar({ drill, shown }) {
                 {segments.map((s) => (
                     <div
                         key={s.label}
-                        className={`absolute top-1 bottom-1 flex items-center overflow-hidden rounded-md border border-border px-1.5 font-mono text-[10px] font-bold transition-opacity ${s.tone === 'bad' ? 'bg-[#FFC4CC]' : 'bg-[#BFF0C8]'
+                        className={`absolute top-1 bottom-1 flex items-center overflow-hidden rounded-md border border-border px-1.5 font-mono text-[10px] font-bold transition-opacity ${s.tone === 'bad' ? 'bg-accent-tint text-ink' : 'bg-ok-tint text-ink'
                             }`}
                         style={{
                             left: `${(s.from / BUDGET) * 100}%`,
@@ -71,7 +71,7 @@ export default function DrillsPanel() {
                     The job flows through a queue, a worker and two services, so things go wrong in between. Each drill below follows the real code path in the HireLens repo.
                 </p>
                 <fieldset>
-                    <legend className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">Pick a failure</legend>
+                    <legend className="mb-2 text-[15px] font-bold text-text-secondary">Pick a failure</legend>
                     <div className="flex flex-col gap-2">
                         {drills.map((d) => (
                             <button
@@ -79,7 +79,7 @@ export default function DrillsPanel() {
                                 type="button"
                                 aria-pressed={drillId === d.id}
                                 onClick={() => pick(d.id)}
-                                className={`flex min-h-[52px] items-start gap-2.5 rounded-xl border border-border px-3 py-2 text-left ${drillId === d.id ? 'bg-blau text-white text-white' : 'bg-bg-elevated hover:bg-bg-secondary'}`}
+                                className={`flex min-h-[52px] items-start gap-2.5 rounded-xl border border-border px-3 py-2 text-left ${drillId === d.id ? 'bg-blau text-white' : 'bg-bg-elevated hover:bg-bg-secondary'}`}
                             >
                                 {d.id === 'ingest' ? <Database size={18} aria-hidden="true" className="mt-0.5 shrink-0" /> : <Zap size={18} aria-hidden="true" className="mt-0.5 shrink-0" />}
                                 <span>
@@ -120,7 +120,7 @@ export default function DrillsPanel() {
                     </div>
                 )}
 
-                <ol className="flex min-h-[176px] list-none flex-col gap-1 rounded-xl border border-border bg-[#0e1317] p-4" aria-live="polite" aria-label="Worker log">
+                <ol className="flex min-h-[176px] list-none flex-col gap-1 rounded-xl border border-border bg-case p-4" aria-live="polite" aria-label="Worker log">
                     {shown === 0 && <LogLine>$ waiting for the drill…</LogLine>}
                     {drill.log.slice(0, shown).map((l, i) => (
                         <LogLine key={i} t={l.t} tone={l.tone}>
@@ -130,10 +130,10 @@ export default function DrillsPanel() {
                 </ol>
 
                 {finished && (
-                    <div className={`flex gap-3 rounded-2xl border border-border p-4 ${drill.outcome.tone === 'good' ? 'bg-[#BFF0C8]' : 'bg-[#FFC4CC]'}`} role="status">
+                    <div className={`flex gap-3 rounded-2xl border border-border p-4 ${drill.outcome.tone === 'good' ? 'bg-ok-tint text-ink' : 'bg-accent-tint text-ink'}`} role="status">
                         {drill.outcome.tone === 'good' ? <Check size={26} aria-hidden="true" className="shrink-0" /> : <X size={26} aria-hidden="true" className="shrink-0" />}
                         <div>
-                            <p className="font-display text-3xl tracking-wide">{drill.outcome.title}</p>
+                            <p className="font-display text-2xl font-extrabold">{drill.outcome.title}</p>
                             <p className="mt-1 leading-relaxed">{drill.outcome.body}</p>
                         </div>
                     </div>

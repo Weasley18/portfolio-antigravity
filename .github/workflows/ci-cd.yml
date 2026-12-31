@@ -1,5 +1,9 @@
 name: CI/CD
 
+# ci    lint, unit tests, build, link and size checks, browser tests
+# gate  SecPipe: its own scripts, aggregator and policy, on this repository
+# build and deploy run on main only, and only after both of the above pass, so
+# a blocked gate leaves the previous version of the site up.
 on:
   push:
     branches: ["main"]
@@ -7,48 +11,139 @@ on:
     branches: ["main"]
   workflow_dispatch: # lets a failed deploy be retried as a fresh run
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ci:
-    name: Lint and Build
-    runs-on: ubuntu-latest
+    name: Lint, test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: read
-      pages: write # configure-pages reads the Pages site config
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Check links, sections, metadata and size
+        run: npm run check
+      # No --with-deps: the runner already has Chrome's system libraries, and
+      # fetching them again through apt once hung until the job timed out.
+      - run: npx playwright install chromium
+        timeout-minutes: 5
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: failure()
+        with:
+          name: playwright-report
+          path: test-results/
+          retention-days: 7
 
-      - name: Install dependencies
-        run: npm ci
+  gate:
+    name: SecPipe gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      PYTHON: python
+      SECPIPE_ROOT: ${{ github.workspace }}/.secpipe-tooling
+      WORKSPACE: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # secrets in old commits count too
+          persist-credentials: false
+      # SecPipe's reusable workflow builds and scans a container, and this site
+      # has none. These are the parts of it that apply, at a pinned commit.
+      - name: Check out SecPipe
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Weasley18/SecPipe
+          ref: a071b3987c5056167797eb28cacba0a433763a5d
+          path: .secpipe-tooling
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .secpipe-tools
+          key: secpipe-tools-${{ runner.os }}-${{ hashFiles('.secpipe-tooling/scripts/ci/requirements/*.txt') }}
+      - name: Secrets (Gitleaks, full history)
+        run: .secpipe-tooling/scripts/ci/gitleaks.sh
+      - name: Workflows (Checkov, zizmor)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .secpipe-tooling/scripts/ci/iac.sh
+      - name: Code and dependencies (Semgrep, OSV-Scanner)
+        if: always()
+        env:
+          SEMGREP_BASELINE_REF: ${{ github.event.pull_request.base.sha }}
+        run: scripts/ci/secpipe-web.sh
+      - name: Gate 1
+        if: always()
+        uses: ./.secpipe-tooling/.github/actions/secpipe-gate
+        with:
+          stage: gate-1
+          expect: gitleaks,semgrep,osv-scanner,checkov,zizmor
+          policy: .secpipe-tooling/policy/policy.yaml
+          source-root: src
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: gate
+          path: |
+            out/
+            reports/
+          retention-days: 14
 
-      - name: Lint
-        run: npm run lint
-
-      - name: Build
-        run: npm run build
-
-      # Only pushes to main publish; PRs stop after lint + build
-      - name: Configure Pages
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/configure-pages@v6
-
-      - name: Upload Pages artifact
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v5
+  build:
+    name: Build for deploy
+    needs: [ci, gate]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write # configure-pages reads the Pages site config
+      id-token: write # signs the build provenance
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false # a release build starts clean
+      - run: npm ci
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: gate
+          path: gate
+      - name: Record what the gate said
+        run: node scripts/ci/deploy-proof.mjs gate/out gate/reports
+      - run: npm run build
+      - name: Pack the site
+        run: tar --sort=name -czf site.tar.gz -C dist .
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: site.tar.gz
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
 
@@ -56,18 +151,16 @@ jobs:
   # same job as the upload intermittently can't see the fresh artifact yet.
   deploy:
     name: Deploy to GitHub Pages
-    needs: ci
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
-      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

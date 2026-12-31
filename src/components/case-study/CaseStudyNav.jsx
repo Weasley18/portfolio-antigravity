@@ -1,28 +1,31 @@
-import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { caseStudies } from '../../data/caseStudies';
+import { shapes } from '../../lib/swarm/shapes';
+import Swarm from '../ui/Swarm';
+
+const Side = ({ study, label }) => {
+    const [near, setNear] = useState(false);
+    return (
+        <Link
+            to={`/work/${study.slug}`}
+            onPointerEnter={(e) => e.pointerType === 'mouse' && setNear(true)}
+            onPointerLeave={() => setNear(false)}
+            className="press press-lg flex h-full items-center gap-6 pt-6 md:gap-8"
+        >
+            <Swarm shape={shapes[study.slug] ?? shapes.graph} auto={false} want={near} grain={26} className="swarm-waits h-24 w-28 shrink-0 md:h-32 md:w-44" />
+            <span className="min-w-0">
+                <span className="block font-semibold">{label}</span>
+                <span className="title-name mt-1.5 block text-xl md:text-2xl">{caseStudies[study.slug]?.short ?? study.title}</span>
+            </span>
+        </Link>
+    );
+};
 
 const CaseStudyNav = ({ prev, next }) => (
-    <nav aria-label="More case studies" className="mt-4 grid gap-4 border-t border-border pt-10 sm:grid-cols-2">
-        {prev ? (
-            <Link to={`/work/${prev.slug}`} className="group rounded-lg border border-border p-5 transition-colors hover:border-link/60">
-                <span className="mb-1 flex items-center gap-1.5 font-mono text-xs text-muted">
-                    <ArrowLeft size={14} aria-hidden="true" /> Previous
-                </span>
-                <span className="font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-link">{prev.title}</span>
-            </Link>
-        ) : (
-            <span />
-        )}
-        {next ? (
-            <Link to={`/work/${next.slug}`} className="group rounded-lg border border-border p-5 text-right transition-colors hover:border-link/60">
-                <span className="mb-1 flex items-center justify-end gap-1.5 font-mono text-xs text-muted">
-                    Next <ArrowRight size={14} aria-hidden="true" />
-                </span>
-                <span className="font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-link">{next.title}</span>
-            </Link>
-        ) : (
-            <span />
-        )}
+    <nav aria-label="More case studies" className="mt-16 grid gap-x-10 gap-y-8 sm:grid-cols-2 md:mt-24">
+        {prev ? <Side study={prev} label="Previous" /> : <span className="hidden sm:block" />}
+        {next && <Side study={next} label="Next" />}
     </nav>
 );
 

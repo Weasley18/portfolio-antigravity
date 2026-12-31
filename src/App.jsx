@@ -1,41 +1,27 @@
-import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Layout from './components/layout/Layout';
-import ScrollToTop from './components/layout/ScrollToTop';
-import Home from './pages/Home';
-import About from './pages/About';
-import Work from './pages/Work';
-import CaseStudy from './pages/CaseStudy';
-import Contact from './pages/Contact';
-import Experience from './pages/Experience';
-import Skills from './pages/Skills';
-import Achievements from './pages/Achievements';
-import Extracurricular from './pages/Extracurricular';
-import NotFound from './pages/NotFound';
+import ScrollManager from './components/layout/ScrollManager';
+import PageMeta from './components/layout/PageMeta';
+import { pages } from './routes';
 
+// The router itself is supplied by main.jsx (browser) or entry-server.jsx
+// (build-time prerender), so this tree is identical in both.
 function App() {
-  return (
-    <MotionConfig reducedMotion="user">
-    <Router>
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="work" element={<Work />} />
-          <Route path="work/:slug" element={<CaseStudy />} />
-          <Route path="experience" element={<Experience />} />
-          <Route path="achievements" element={<Achievements />} />
-          <Route path="extracurricular" element={<Extracurricular />} />
-          <Route path="skills" element={<Skills />} />
-          <Route path="about" element={<About />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="projects" element={<Navigate to="/work" replace />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
-    </Router>
-    </MotionConfig>
-  );
+    return (
+        <MotionConfig reducedMotion="user">
+            <ScrollManager />
+            <PageMeta />
+            <Routes>
+                <Route path="/" element={<Layout />}>
+                    {pages.map(({ path, Page }) =>
+                        path === '/' ? <Route key={path} index element={<Page />} /> : <Route key={path} path={path === '*' ? '*' : path.slice(1)} element={<Page />} />,
+                    )}
+                    <Route path="projects" element={<Navigate to="/work" replace />} />
+                </Route>
+            </Routes>
+        </MotionConfig>
+    );
 }
 
 export default App;

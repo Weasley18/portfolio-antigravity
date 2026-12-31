@@ -1,11 +1,19 @@
-import { lazy, Suspense } from 'react';
-import { useParams, Navigate } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useParams, useLocation } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
 import { caseStudies, projects } from '../data';
+import { failures } from '../data/failures';
+import { depthStore } from '../lib/stores';
+import { shortForm } from '../lib/shortForm';
+import useHydrated from '../lib/useHydrated';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
+import NotFound from './NotFound';
+import DepthControl from '../components/case-study/DepthControl';
+import PillLink from '../components/ui/PillLink';
 import CaseStudyHero from '../components/case-study/CaseStudyHero';
 import CaseStudySection from '../components/case-study/CaseStudySection';
 import ResultsGrid from '../components/case-study/ResultsGrid';
+import Tally from '../components/case-study/Tally';
 import CaseStudyNav from '../components/case-study/CaseStudyNav';
 import AnnotationText from '../components/ui/AnnotationText';
 import StickerTag from '../components/ui/StickerTag';
@@ -25,6 +33,30 @@ const SIMS = {
     docket: lazy(() => import('../simulations/DocketSim')),
     secpipe: lazy(() => import('../simulations/SecPipeSim')),
     parafootball: lazy(() => import('../simulations/ParaFootballSim')),
+    finsaathi: lazy(() => import('../simulations/FinSaathiSim')),
+    vaani: lazy(() => import('../simulations/VaaniSim')),
+    unmaad: lazy(() => import('../simulations/UnmaadSim')),
+};
+
+// One suggestion at the end of a case study, picked to follow from it
+const NEXT_STEP = {
+    hirelens: { text: 'HireLens checks a resume against a job. You can check me against yours.', to: '/fit', label: 'Do I fit your role?' },
+    'the-docket': { text: 'I put myself on trial in the same format. You are the jury.', to: '/trial', label: 'Open the court' },
+};
+
+// Which reading depth a section first appears at: 30s, 5min or full
+const RANK = { '30s': 0, '5min': 1, full: 2 };
+const MIN = { overview: '30s', 'how-it-works': '5min', architecture: '5min', 'try-it': '5min', 'what-broke': '5min', lessons: '30s' };
+
+/** A paragraph that shows only its first sentence at the 5-minute depth. */
+const Brief = ({ text }) => {
+    const [first, rest] = shortForm(text);
+    return (
+        <>
+            {first}
+            {rest && <span data-min="full"> {rest}</span>}
+        </>
+    );
 };
 
 // Stretch the last step so the hairline grid never ends on an empty cell
@@ -41,7 +73,7 @@ const renderHero = (hero) => {
             return <ArchitectureDiagram rows={hero.rows} />;
         case 'phone':
             return (
-                <PhoneFrame>
+                <PhoneFrame title="DHENU">
                     {hero.messages.map((message, i) => (
                         <ChatBubble key={i} {...message} />
                     ))}
@@ -58,12 +90,32 @@ const renderHero = (hero) => {
 
 const CaseStudy = () => {
     const { slug } = useParams();
-    const reduced = usePrefersReducedMotion();
     const study = caseStudies[slug];
+    // An unknown project gets the ordinary 404 page. `key` resets the diagram
+    // and simulation when moving from one case study to the next.
+    return study ? <Study key={slug} slug={slug} study={study} /> : <NotFound />;
+};
 
-    if (!study) {
-        return <Navigate to="/work" replace />;
-    }
+const Study = ({ slug, study }) => {
+    const { hash } = useLocation();
+    const hydrated = useHydrated();
+    const depth = useSyncExternalStore(depthStore.subscribe, depthStore.get, depthStore.getServer);
+    const reduced = usePrefersReducedMotion();
+    const [watching, setWatching] = useState(false);
+    const screen = useRef(null);
+    const watch = () => {
+        setWatching(true);
+        screen.current.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    };
+
+    // A link to a section that this depth hides opens the depth that shows it
+    useEffect(() => {
+        const min = MIN[hash.slice(1)];
+        if (min && RANK[min] > RANK[depthStore.get()]) {
+            depthStore.set(min);
+            requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
+        }
+    }, [hash]);
 
     const currentIndex = caseStudySlugs.indexOf(slug);
     const count = caseStudySlugs.length;
@@ -75,84 +127,94 @@ const CaseStudy = () => {
     const hasArchitecture = Boolean(study.exploded || diagramRows || study.architecture?.bullets || study.schema || study.apiCard);
     const Sim = study.simulation ? SIMS[study.simulation] : null;
 
-    // Sections present on this page, numbered in order, for the jump bar
+    // Sections present on this page, for the jump bar
     const sections = [
         { id: 'overview', label: 'Overview' },
-        { id: 'how', label: 'How it works' },
+        { id: 'how-it-works', label: 'How it works' },
         hasArchitecture && { id: 'architecture', label: 'Architecture' },
-        Sim && { id: 'try', label: 'Try it' },
-        (study.incidents?.length > 0 || study.runTable) && { id: 'broke', label: study.incidents?.length ? 'What broke' : 'The numbers' },
+        Sim && { id: 'try-it', label: 'Try it' },
+        (study.incidents?.length > 0 || study.runTable) && { id: 'what-broke', label: study.incidents?.length ? 'What broke' : 'The numbers' },
         { id: 'lessons', label: 'Lessons' },
     ]
-        .filter(Boolean)
-        .map((sec, i) => ({ ...sec, n: String(i + 1).padStart(2, '0') }));
-    const num = (id) => sections.find((sec) => sec.id === id)?.n;
+        .filter((sec) => sec && RANK[MIN[sec.id]] <= RANK[depth]);
 
     return (
         <div className="pt-4 md:pt-8">
             <CaseStudyHero
+                slug={slug}
                 title={study.title}
                 tagline={study.tagline}
                 role={study.role}
                 timeline={study.timeline}
                 tags={study.tags}
                 links={study.links}
+                onWatch={study.video && watch}
                 illustration={renderHero(study.hero)}
             />
 
-            {/* Jump bar */}
-            <nav aria-label="On this page" className="sticky top-16 z-20 -mx-4 mb-2 flex gap-1 overflow-x-auto border-y border-border bg-bg/90 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 md:-mx-10 md:px-10">
-                {sections.map((sec) => (
-                    <button
-                        key={sec.id}
-                        type="button"
-                        onClick={() => document.getElementById(sec.id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })}
-                        className="shrink-0 rounded-md px-3 py-1.5 text-sm text-muted transition-colors hover:bg-surface hover:text-ink"
-                    >
-                        <span className="mr-1.5 font-mono text-xs text-accent tnum">{sec.n}</span>
-                        {sec.label}
-                    </button>
-                ))}
-            </nav>
+            {/* How much to read, and where to jump. On small screens only the links stay in view. */}
+            <div className="mb-3 mt-8 lg:hidden print:hidden">
+                <DepthControl depth={depth} />
+            </div>
+            <div className="bleed sticky top-16 z-20 border-y-[3px] border-ink bg-bg print:hidden">
+                <div className="mx-auto flex max-w-[82rem] items-center justify-between gap-x-6 px-4 py-1 sm:px-6 md:px-10 lg:py-2">
+                    <nav aria-label="On this page" className="-mx-2.5 flex gap-1 overflow-x-auto [scrollbar-width:none]">
+                        {sections.map((sec) => (
+                            <a key={sec.id} href={`#${sec.id}`} className="group flex min-h-[44px] shrink-0 items-center px-2.5 font-semibold hover:text-accent">
+                                <span className="decoration-2 underline-offset-4 group-hover:underline">{sec.label}</span>
+                            </a>
+                        ))}
+                    </nav>
+                    <div className="hidden lg:block">
+                        <DepthControl depth={depth} />
+                    </div>
+                </div>
+            </div>
 
             {/* Overview: problem + stats, video beside it */}
-            <CaseStudySection id="overview" index={num('overview')} title="Overview">
-                <div className={`grid gap-6 lg:gap-10 ${study.video ? 'lg:grid-cols-2' : ''} items-start`}>
-                    <div>
+            <CaseStudySection id="overview" title="Overview">
+                <div className={study.video ? 'grid items-start gap-6 lg:grid-cols-2 lg:gap-12' : ''}>
+                    <div className={study.video ? '' : 'grid gap-x-14 lg:grid-cols-[1fr_1.25fr]'}>
                         {study.villain && (
-                            <p className="mb-5 border-l-2 border-accent pl-4 font-display text-xl font-medium leading-snug tracking-tight md:text-2xl">
+                            <p className="mb-6 title-section">
                                 <span className="sr-only">The problem: </span>
                                 {study.villain}
                             </p>
                         )}
-                        <p className="mb-8 max-w-prose leading-relaxed text-muted">{study.problem}</p>
-                        <ResultsGrid results={study.results} compact />
+                        <p data-min="5min" className="max-w-prose leading-relaxed text-muted">
+                            {study.problem}
+                        </p>
                     </div>
                     {study.video && (
-                        <div id="watch" className="scroll-mt-32 lg:sticky lg:top-32">
-                            <ProjectVideo video={study.video} title={study.title} />
+                        <div id="watch" ref={screen} className="print:hidden">
+                            <ProjectVideo video={study.video} playing={watching} onPlay={() => setWatching(true)} />
                         </div>
                     )}
                 </div>
+                <div className="mt-8 md:mt-10">
+                    <ResultsGrid results={study.results} compact />
+                </div>
+                <Tally slug={slug} className="mt-12 md:mt-16" />
             </CaseStudySection>
 
-            <CaseStudySection id="how" index={num('how')} title="How it works">
-                <ol className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+            <CaseStudySection id="how-it-works" min="5min" title="How it works">
+                <ol className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
                     {study.approach.map((beat, i) => (
-                        <li key={i} className={`bg-card p-6 ${i === study.approach.length - 1 ? lastSpan(study.approach.length) : ''}`}>
-                            <p className="mb-3 font-mono text-xs text-accent tnum">{String(i + 1).padStart(2, '0')}</p>
-                            <h3 className="mb-2 font-display text-lg font-semibold leading-snug tracking-tight">{beat.heading}</h3>
-                            <p className="text-sm leading-relaxed text-muted">{beat.body}</p>
+                        <li key={i} className={`border-t-[3px] border-ink pt-5 ${i === study.approach.length - 1 ? lastSpan(study.approach.length) : ''}`}>
+                            <h3 className="mb-2 title-item">{beat.heading}</h3>
+                            <p className="leading-relaxed text-muted">
+                                <Brief text={beat.body} />
+                            </p>
                         </li>
                     ))}
                 </ol>
             </CaseStudySection>
 
             {hasArchitecture && (
-                <CaseStudySection id="architecture" index={num('architecture')} title="Architecture" aside={study.exploded ? 'Each row is one tier. Colour marks the role: blue for services, rose for the edge and stores, amber for queues.' : null}>
+                <CaseStudySection id="architecture" min="5min" title="Architecture" aside={study.exploded ? 'Each row is one tier. The request comes in at the top.' : null}>
                     {(() => {
                         const diagram = study.exploded ? (
-                            <LayerStack parts={study.exploded.parts} caption={study.exploded.caption} />
+                            <LayerStack tiers={study.exploded.tiers} caption={study.exploded.caption} failures={failures[slug]} />
                         ) : (
                             diagramRows && <ArchitectureDiagram rows={diagramRows} />
                         );
@@ -171,7 +233,7 @@ const CaseStudy = () => {
                                             <ul className="space-y-3">
                                                 {bullets.map((bullet, i) => (
                                                     <li key={i} className="flex items-start gap-3 leading-relaxed text-muted">
-                                                        <span className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
+                                                        <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-ink" aria-hidden="true" />
                                                         {bullet}
                                                     </li>
                                                 ))}
@@ -180,7 +242,9 @@ const CaseStudy = () => {
                                     </div>
                                 )}
                                 {extras.length > 0 && (
-                                    <div className={`mt-6 grid items-start gap-6 ${extras.length > 1 ? 'md:grid-cols-2' : ''}`}>{extras}</div>
+                                    <div data-min="full" className={`mt-6 grid items-start gap-6 ${extras.length > 1 ? 'md:grid-cols-2' : ''}`}>
+                                        {extras}
+                                    </div>
                                 )}
                             </>
                         );
@@ -189,39 +253,45 @@ const CaseStudy = () => {
             )}
 
             {Sim && (
-                <CaseStudySection id="try" index={num('try')} title="Try it yourself" aside={study.simIntro}>
+                <CaseStudySection id="try-it" min="5min" title="Try it yourself" aside={study.simIntro} className="print:hidden">
                     <div className="@container">
-                        <Suspense fallback={<div className="panel h-96" aria-busy="true" aria-label="Loading simulation" />}>
-                            <Sim mission={{ links: { live: study.links.demo } }} />
-                        </Suspense>
+                        {hydrated ? (
+                            <Suspense fallback={<div className="panel h-[34rem]" aria-busy="true" aria-label="Loading simulation" />}>
+                                <Sim mission={{ links: { live: study.links.demo } }} />
+                            </Suspense>
+                        ) : (
+                            <div className="panel h-[34rem] p-6">
+                                <noscript>This simulation runs in your browser and needs JavaScript. Everything it shows is also described on this page.</noscript>
+                            </div>
+                        )}
                     </div>
                 </CaseStudySection>
             )}
 
             {(study.incidents?.length > 0 || study.runTable) && (
-                <CaseStudySection id="broke" index={num('broke')} title={study.incidents?.length ? 'What broke' : 'The numbers'}>
+                <CaseStudySection id="what-broke" min="5min" title={study.incidents?.length ? 'What broke' : 'The numbers'}>
                     <div className={`grid gap-6 ${study.incidents?.length && study.runTable ? 'lg:grid-cols-2' : study.incidents?.length > 1 ? 'md:grid-cols-2' : ''} items-start`}>
                         {study.incidents?.length > 0 && (
                             <div className={`grid gap-4 ${!study.runTable && study.incidents.length > 1 ? 'md:col-span-2 md:grid-cols-2' : ''}`}>
                                 {study.incidents.map((inc) => (
-                                    <div key={inc.title} className="rounded-lg border border-border bg-card p-6">
+                                    <div key={inc.title} className="rounded-xl bg-card p-6">
                                         <div className="mb-2 flex items-start gap-3">
                                             <AlertTriangle size={17} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
-                                            <h3 className="font-display text-lg font-semibold leading-snug tracking-tight">{inc.title}</h3>
+                                            <h3 className="title-item">{inc.title}</h3>
                                         </div>
-                                        <p className="text-sm leading-relaxed text-muted">{inc.body}</p>
+                                        <p className="leading-relaxed text-muted">{inc.body}</p>
                                     </div>
                                 ))}
                             </div>
                         )}
                         {study.runTable && (
-                            <div className="overflow-hidden rounded-lg border border-border bg-card">
-                                <p className="border-b border-border bg-surface px-5 py-3 font-mono text-xs text-muted">{study.runTable.title}</p>
+                            <div className="overflow-hidden rounded-xl bg-card">
+                                <p className="bg-surface px-5 py-3 font-extrabold">{study.runTable.title}</p>
                                 <dl className="divide-y divide-border">
                                     {study.runTable.rows.map(([k, v]) => (
                                         <div key={k} className="px-5 py-3">
-                                            <dt className="mb-0.5 text-sm font-medium">{k}</dt>
-                                            <dd className="text-sm text-text-secondary leading-relaxed">{v}</dd>
+                                            <dt className="mb-0.5 font-extrabold">{k}</dt>
+                                            <dd className="leading-relaxed text-text-secondary">{v}</dd>
                                         </div>
                                     ))}
                                 </dl>
@@ -231,23 +301,23 @@ const CaseStudy = () => {
                 </CaseStudySection>
             )}
 
-            <CaseStudySection id="lessons" index={num('lessons')} title="Lessons">
+            <CaseStudySection id="lessons" title="Lessons">
                 <div className="grid lg:grid-cols-[1.4fr_1fr] gap-8 items-start">
-                    {study.lessons ? (
+                    {study.lessons?.length > 1 ? (
                         <ol className="space-y-4">
                             {study.lessons.map((l, i) => (
-                                <li key={i} className="flex gap-4">
-                                    <span className="w-6 shrink-0 pt-0.5 font-mono text-sm text-accent tnum">{String(i + 1).padStart(2, '0')}</span>
+                                <li key={i} data-min={i === 0 ? undefined : '5min'} className="flex gap-4">
+                                    <span className="w-6 shrink-0 font-display text-xl font-extrabold leading-none text-accent tnum">{i + 1}</span>
                                     <p className="leading-relaxed">{l}</p>
                                 </li>
                             ))}
                         </ol>
                     ) : (
-                        study.annotation && <AnnotationText>{study.annotation.text}</AnnotationText>
+                        (study.lessons || study.annotation) && <AnnotationText>{study.lessons?.[0] ?? study.annotation.text}</AnnotationText>
                     )}
                     {study.stack && (
-                        <div className="rounded-lg border border-border bg-card p-5">
-                            <p className="mb-3 font-mono text-xs text-muted">Stack</p>
+                        <div data-min="5min" className="rounded-xl bg-card p-5">
+                            <p className="mb-3 text-[15px] text-muted">Stack</p>
                             <div className="flex flex-wrap gap-2">
                                 {study.stack.map((tech) => (
                                     <StickerTag key={tech} tone="ink">
@@ -259,6 +329,15 @@ const CaseStudy = () => {
                     )}
                 </div>
             </CaseStudySection>
+
+            {NEXT_STEP[slug] && (
+                <aside className="mt-12 flex flex-col items-start gap-5 rounded-2xl bg-surface p-6 md:p-8 sm:flex-row sm:items-center sm:justify-between print:hidden">
+                    <p className="title-item">{NEXT_STEP[slug].text}</p>
+                    <PillLink to={NEXT_STEP[slug].to} variant="outline" className="shrink-0 !bg-card">
+                        {NEXT_STEP[slug].label}
+                    </PillLink>
+                </aside>
+            )}
 
             <CaseStudyNav prev={prev} next={next} />
         </div>

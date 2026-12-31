@@ -1,5 +1,7 @@
 import { Github, Linkedin, Mail } from 'lucide-react';
-import { personalInfo } from '../../data';
+import { Link, useLocation } from 'react-router-dom';
+import { personalInfo } from '../../data/personalInfo';
+import DeployProof from './DeployProof';
 
 const SOCIAL = [
     { href: personalInfo.github, label: 'GitHub', Icon: Github },
@@ -7,29 +9,30 @@ const SOCIAL = [
     { href: `mailto:${personalInfo.email}`, label: 'Email', Icon: Mail },
 ];
 
-const Footer = () => (
-    <footer className="relative z-10 mt-16 border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 md:px-10">
-            <p>
-                © {new Date().getFullYear()} Harsh Ringsia · Bengaluru, India
-            </p>
-            <ul className="flex items-center gap-1">
-                {SOCIAL.map(({ href, label, Icon }) => (
-                    <li key={label}>
-                        <a
-                            href={href}
-                            target={href.startsWith('http') ? '_blank' : undefined}
-                            rel={href.startsWith('http') ? 'noreferrer' : undefined}
-                            aria-label={label}
-                            className="grid h-9 w-9 place-items-center rounded-md transition-colors hover:bg-surface hover:text-ink"
-                        >
-                            <Icon size={17} />
+const Footer = () => {
+    const { pathname } = useLocation();
+    return (
+        <footer className="relative z-10 mt-16 md:mt-20">
+            <div className="mx-auto max-w-[82rem] px-4 pb-8 sm:px-6 md:px-10">
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t-2 border-border pt-8">
+                    {pathname !== '/fit' && (
+                        <Link to="/fit" className="mr-auto basis-full title-item !text-[1.35rem] underline decoration-[3px] underline-offset-[6px] hover:text-accent md:basis-auto">
+                            Do I fit your role?
+                        </Link>
+                    )}
+                    {SOCIAL.map(({ href, label, Icon }) => (
+                        <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined} className="inline-flex min-h-[44px] items-center gap-2 font-bold underline-offset-4 hover:text-accent hover:underline">
+                            <Icon size={18} aria-hidden="true" /> {label}
                         </a>
-                    </li>
-                ))}
-            </ul>
-        </div>
-    </footer>
-);
+                    ))}
+                </div>
+                <p className="mt-6 text-base text-muted">
+                    © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Harsh Ringsia · Bengaluru, India
+                </p>
+            </div>
+            <DeployProof />
+        </footer>
+    );
+};
 
 export default Footer;

@@ -1,78 +1,82 @@
+import { Fragment, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Mail, Phone, Linkedin, Github } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { personalInfo, projects, caseStudies } from '../data';
+import { ArrowUpRight, Mail, Phone, Linkedin, Github } from 'lucide-react';
+import { personalInfo, projects } from '../data';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../lib/motion';
 import ResumeButton from '../components/ui/ResumeButton';
+import Dots from '../components/ui/Dots';
+import Swarm from '../components/ui/Swarm';
+import ProjectCard from '../components/ui/ProjectCard';
+import { shapes, spell } from '../lib/swarm/shapes';
 
 const CHANNELS = [
-    { Icon: Mail, label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}`, note: 'Best for anything hiring-related' },
-    { Icon: Linkedin, label: 'LinkedIn', value: 'linkedin.com/in/harshringsia', href: personalInfo.linkedin },
-    { Icon: Github, label: 'GitHub', value: 'github.com/Weasley18', href: personalInfo.github },
-    { Icon: Phone, label: 'Phone', value: personalInfo.phone, href: `tel:${personalInfo.phone.replace(/[^+\d]/g, '')}` },
+    { Icon: Mail, label: 'Email', shape: spell('@'), value: personalInfo.email, href: `mailto:${personalInfo.email}`, note: 'Best for anything hiring-related' },
+    { Icon: Linkedin, label: 'LinkedIn', shape: spell('in'), value: 'linkedin.com/in/harshringsia', href: personalInfo.linkedin },
+    { Icon: Github, label: 'GitHub', shape: spell('{ }'), value: 'github.com/Weasley18', href: personalInfo.github },
+    { Icon: Phone, label: 'Phone', shape: spell('+91'), value: personalInfo.phone, href: `tel:${personalInfo.phone.replace(/[^+\d]/g, '')}` },
 ];
+
+// On a very narrow screen an address may wrap, but only after its punctuation
+const breakable = (text) => text.split(/(?<=[/@])/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>);
 
 const Contact = () => {
     const reduced = usePrefersReducedMotion();
+    const [near, setNear] = useState(null); // the channel being pointed at
 
     return (
-        <div className="grid items-start gap-10 pt-2 md:pt-4 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
             <motion.header {...revealOnView(reduced)} className="lg:sticky lg:top-24">
-                <p className="mb-3 font-mono text-sm text-muted">Contact</p>
-                <h1 className="mb-5 font-display text-4xl font-semibold tracking-tight md:text-[2.75rem] md:leading-[1.1]">
+                <Swarm shape={near ?? shapes.envelope} className="mb-9 h-44 md:h-60">
+                    <Dots shape={shapes.envelope} />
+                </Swarm>
+                <h1 className="mb-5 title-page">
                     Hiring for a backend or AI role? Email is fastest.
                 </h1>
                 <p className="mb-7 text-lg leading-relaxed text-muted">
-                    I&apos;m in {personalInfo.location} and open to internships on backend and AI teams.
+                    I’m in {personalInfo.location} and open to internships on backend and AI teams.
                 </p>
                 <ResumeButton variant="outline" />
             </motion.header>
 
-            <motion.ul {...revealOnView(reduced, { delay: 0.05 })} className="border-t border-border">
-                {CHANNELS.map(({ Icon, label, value, href, note }) => {
+            <motion.ul {...revealOnView(reduced, { delay: 0.05 })} className="grid gap-0">
+                {CHANNELS.map(({ Icon, label, shape, value, href, note }) => {
                     const external = href.startsWith('http');
                     return (
-                        <li key={label} className="border-b border-border">
+                        <li key={label}>
                             <a
                                 href={href}
+                                onPointerEnter={(e) => e.pointerType === 'mouse' && setNear(shape)}
+                                onPointerLeave={() => setNear(null)}
+                                onFocus={() => setNear(shape)}
+                                onBlur={() => setNear(null)}
                                 target={external ? '_blank' : undefined}
                                 rel={external ? 'noopener noreferrer' : undefined}
-                                className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-5"
+                                className="press press-lg group grid grid-cols-[auto_1fr_auto] items-center gap-5 !border-t-[3px] py-6"
                             >
-                                <span className="grid h-10 w-10 place-items-center rounded-md border border-border text-muted transition-colors group-hover:border-link group-hover:text-link">
-                                    <Icon size={18} aria-hidden="true" />
-                                </span>
+                                <Icon size={24} aria-hidden="true" />
                                 <span className="min-w-0">
-                                    <span className="block font-mono text-xs text-muted">{label}</span>
-                                    <span className="block break-all font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-link md:text-xl">
-                                        {value}
-                                    </span>
-                                    {note && <span className="block text-sm text-muted">{note}</span>}
+                                    <span className="block leading-tight">{label}</span>
+                                    <span className="title-item block !text-[clamp(0.85rem,3.9vw,1.5rem)] [overflow-wrap:anywhere]">{breakable(value)}</span>
+                                    {note && <span className="block text-muted">{note}</span>}
                                 </span>
-                                <ArrowUpRight size={18} aria-hidden="true" className="text-muted transition-colors group-hover:text-link" />
+                                <ArrowUpRight size={22} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                             </a>
                         </li>
                     );
                 })}
             </motion.ul>
 
-            <motion.section {...revealOnView(reduced, { delay: 0.1 })} aria-labelledby="start-here" className="border-t border-border pt-8 lg:col-span-2">
-                <h2 id="start-here" className="mb-4 font-mono text-sm text-muted">
-                    Not ready to write? Start with a case study
+            <motion.section {...revealOnView(reduced, { delay: 0.1 })} aria-labelledby="start-here" className="pt-10 lg:col-span-2">
+                <h2 id="start-here" className="mb-6 title-section">
+                    Not ready to write? Look around first.
                 </h2>
-                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                     {projects
                         .filter((p) => p.isFlagship)
                         .map((p) => (
                             <li key={p.slug}>
-                                <Link to={`/work/${p.slug}`} className="group flex h-full flex-col rounded-lg border border-border bg-card p-5 transition-colors hover:border-link/60">
-                                    <span className="mb-1.5 flex items-center justify-between font-display text-lg font-semibold tracking-tight">
-                                        <span className="transition-colors group-hover:text-link">{p.title}</span>
-                                        <ArrowRight size={16} aria-hidden="true" className="text-link transition-transform group-hover:translate-x-0.5" />
-                                    </span>
-                                    <span className="text-sm leading-relaxed text-muted">{caseStudies[p.slug]?.tagline || p.summary}</span>
-                                </Link>
+                                <ProjectCard project={p} small />
                             </li>
                         ))}
                 </ul>

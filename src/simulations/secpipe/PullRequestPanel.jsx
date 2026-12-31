@@ -26,10 +26,10 @@ function timeline(block) {
 function Box({ state, title, sub, children }) {
     const style = {
         idle: 'border-border bg-bg-elevated text-text-secondary',
-        running: 'border-border bg-[#e3b341] text-[#141b23] animate-pulse',
-        pass: 'border-border bg-[#BFF0C8]',
-        found: 'border-border bg-[#FFC4CC]',
-        block: 'border-border bg-[#0e1317] text-white',
+        running: 'border-border bg-[#ff2d8a] text-[#0a0733] animate-pulse',
+        pass: 'border-border bg-ok-tint text-ink',
+        found: 'border-border bg-accent-tint text-ink',
+        block: 'border-border bg-case text-white',
         skipped: 'border-dashed border-border bg-bg-elevated text-text-secondary line-through decoration-2',
     }[state];
     return (
@@ -82,7 +82,7 @@ export default function PullRequestPanel() {
                             type="button"
                             aria-pressed={preset === id}
                             onClick={() => reset(set)}
-                            className={`min-h-[44px] rounded-xl border border-border px-3 font-mono text-sm font-bold ${preset === id ? 'bg-blau text-white text-white' : 'bg-bg-elevated hover:bg-bg-secondary'}`}
+                            className={`min-h-[44px] rounded-xl border border-border px-3 font-mono text-sm font-bold ${preset === id ? 'bg-blau text-white' : 'bg-bg-elevated hover:bg-bg-secondary'}`}
                         >
                             {label}
                         </button>
@@ -90,12 +90,12 @@ export default function PullRequestPanel() {
                 </div>
 
                 <fieldset>
-                    <legend className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">Planted flaws in this PR · {selected.length}/14</legend>
+                    <legend className="mb-2 text-[15px] font-bold text-text-secondary">Planted flaws in this PR · {selected.length}/14</legend>
                     <ul className="grid list-none gap-1 p-0 @lg:grid-cols-2 @4xl:grid-cols-1">
                         {flaws.map((f) => (
                             <li key={f.n}>
                                 <label className={`flex min-h-[40px] cursor-pointer items-start gap-2 rounded-lg border px-2 py-1.5 text-sm leading-snug ${selected.includes(f.n) ? 'border-border bg-bg-elevated' : 'border-border bg-bg-elevated text-text-secondary'}`}>
-                                    <input type="checkbox" checked={selected.includes(f.n)} onChange={() => toggle(f.n)} className="mt-0.5 h-4 w-4 shrink-0 accent-[#2e75b5]" />
+                                    <input type="checkbox" checked={selected.includes(f.n)} onChange={() => toggle(f.n)} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--fill)]" />
                                     <span className="w-6 shrink-0 font-mono text-xs font-bold">#{f.n}</span>
                                     <span>{f.label}</span>
                                 </label>
@@ -104,11 +104,11 @@ export default function PullRequestPanel() {
                     </ul>
                 </fieldset>
 
-                <div className="rounded-xl border border-border bg-[#0e1317] p-3 text-white">
-                    <p className="mb-2 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#e3b341]">
+                <div className="rounded-xl border border-border bg-case p-3 text-white">
+                    <p className="mb-2 flex items-center gap-2 text-[15px] font-bold text-[#ffd257]">
                         <GitPullRequest size={15} aria-hidden="true" /> {preset === 'main' ? 'main: nothing planted' : 'The diff'}
                     </p>
-                    <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed">
+                    <pre tabIndex={0} role="region" aria-label="The diff" className="max-h-48 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed">
                         {r.picked.length
                             ? r.picked.map((f) => `# flaw #${f.n}\n${f.code.split('\n').map((l) => `+ ${l}`).join('\n')}`).join('\n')
                             : '  (the hardened SecNotes app, as merged)'}
@@ -173,7 +173,7 @@ export default function PullRequestPanel() {
 
                 {done && (
                     <div className="rounded-2xl border border-border bg-bg-elevated" role="status">
-                        <div className={`flex items-center gap-2 rounded-t-xl border-b border-border px-4 py-2 font-bold ${r.block ? 'bg-[#FFC4CC]' : 'bg-[#BFF0C8]'}`}>
+                        <div className={`flex items-center gap-2 rounded-t-xl border-b border-border px-4 py-2 font-bold ${r.block ? 'bg-accent-tint text-ink' : 'bg-ok-tint text-ink'}`}>
                             {r.block ? <Ban size={18} aria-hidden="true" /> : <ShieldCheck size={18} aria-hidden="true" />}
                             secpipe-bot: {r.block ? 'merge blocked' : 'all checks passed'}
                         </div>
@@ -181,7 +181,7 @@ export default function PullRequestPanel() {
                             {r.atGate1.map((f) => (
                                 <p key={f.n}>
                                     <span className="font-mono font-bold">#{f.n}</span> {f.label}
-                                    {f.severity && <span className="ml-1 rounded border border-border bg-[#e3b341] text-[#141b23] px-1 font-mono text-[10px] font-bold uppercase">{f.severity}</span>}
+                                    {f.severity && <span className="ml-1 rounded border border-border bg-[#ffd257] text-[#0a0733] px-1 font-mono text-[10px] font-bold uppercase">{f.severity}</span>}
                                     <span className="block text-xs text-text-secondary">
                                         {f.tools.join(' · ')}
                                         {f.policy ? ` · ${f.policy}` : ''}

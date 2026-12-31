@@ -44,12 +44,13 @@ export const LEVELS = {
 const SLOT = [null, { d: 0.27, l: 0.22, push: 0.55, min: 0.1, max: 0.66, shift: 0.45, back: true }, { d: 0.58, l: -0.36, push: 0.55, min: 0.3, max: 0.9, shift: 0.3 }];
 
 export const TEAMS = [
-    { name: 'Ilish', kit: '#D6332A', trim: '#EDBB00', names: ['Pintu', 'Montu', 'Bablu'], nums: [1, 4, 10] },
+    { name: 'Ilish', kit: '#D6332A', trim: '#ffd257', names: ['Pintu', 'Montu', 'Bablu'], nums: [1, 4, 10] },
     { name: 'Chingri', kit: '#1E8F52', trim: '#7A1F2B', names: ['Haru', 'Tublu', 'Gogol'], nums: [1, 6, 9] },
 ];
 
 /* ---------- drawing space ---------- */
 const VW = 1540;
+const face = (size, weight = 750) => `${weight} ${size}px "Mona Sans Variable", sans-serif`;
 const VH = 700;
 const OX = 80;
 const OY = 180;
@@ -610,6 +611,8 @@ export function createBoard(canvas, { onStats, levels = ['medium', 'medium'], re
     const sy = (y) => y - OY;
 
     function draw() {
+        // Never smaller than nine pixels on the screen, however small the board is
+        const size = Math.max(19, (9 * VW) / (canvas.clientWidth || VW));
         ctx.clearRect(0, 0, VW, VH);
         // outside the cage
         ctx.fillStyle = '#3A3A3F';
@@ -701,21 +704,21 @@ export function createBoard(canvas, { onStats, levels = ['medium', 'medium'], re
             ctx.lineTo(sx(p.x + p.fx * (PR + 12)), sy(p.y + p.fy * (PR + 12)));
             ctx.stroke();
             ctx.fillStyle = p.gk ? '#111' : '#fff';
-            ctx.font = '700 20px "JetBrains Mono", monospace';
+            ctx.font = face(20);
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(String(t.nums[p.slot]), sx(p.x), sy(p.y) + 1);
             if (opts.jobs) {
                 const job = AI[p.i].job;
-                ctx.font = '700 19px "JetBrains Mono", monospace';
-                const w = ctx.measureText(job).width + 14;
-                const yy = sy(p.y) - PR - 26;
-                ctx.fillStyle = job === 'PRESS' || job === 'CARRY' ? '#EDBB00' : '#fff';
+                ctx.font = face(size);
+                const w = ctx.measureText(job).width + size * 0.75;
+                const tall = size * 1.4;
+                const yy = sy(p.y) - PR - tall / 2 - 12;
+                ctx.fillStyle = job === 'PRESS' || job === 'CARRY' ? '#ffd257' : '#fff';
                 ctx.strokeStyle = '#111';
                 ctx.lineWidth = 3;
                 ctx.beginPath();
-                if (ctx.roundRect) ctx.roundRect(sx(p.x) - w / 2, yy - 13, w, 26, 6);
-                else ctx.rect(sx(p.x) - w / 2, yy - 13, w, 26);
+                ctx.rect(sx(p.x) - w / 2, yy - tall / 2, w, tall);
                 ctx.fill();
                 ctx.stroke();
                 ctx.fillStyle = '#111';
@@ -732,19 +735,21 @@ export function createBoard(canvas, { onStats, levels = ['medium', 'medium'], re
         ctx.stroke();
 
         // scoreboard
-        ctx.font = '700 26px "Space Grotesk", sans-serif';
+        ctx.font = face(Math.max(26, size));
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = '#fff';
         ctx.fillText(`${TEAMS[0].name} ${score[0]} – ${score[1]} ${TEAMS[1].name}`, 18, 22);
-        ctx.textAlign = 'right';
-        ctx.font = '700 20px "JetBrains Mono", monospace';
-        ctx.fillStyle = '#EDBB00';
-        ctx.fillText(`${opts.slow ? 'slow motion · ' : ''}${lastSteps} physics step${lastSteps === 1 ? '' : 's'} this frame`, VW - 18, 22);
+        if (size < 30) {
+            ctx.textAlign = 'right';
+            ctx.font = face(20, 600);
+            ctx.fillStyle = '#ffd257';
+            ctx.fillText(`${opts.slow ? 'slow motion, ' : ''}${lastSteps} physics step${lastSteps === 1 ? '' : 's'} this frame`, VW - 18, 22);
+        }
         if (celebrate > 0) {
             ctx.textAlign = 'center';
-            ctx.font = '400 96px Barlow Condensed, sans-serif';
-            ctx.fillStyle = '#EDBB00';
+            ctx.font = face(110, 900);
+            ctx.fillStyle = '#ffd257';
             ctx.strokeStyle = '#111';
             ctx.lineWidth = 8;
             ctx.strokeText('GOAL!', VW / 2, VH / 2);
@@ -754,9 +759,9 @@ export function createBoard(canvas, { onStats, levels = ['medium', 'medium'], re
             ctx.fillStyle = 'rgba(17,17,17,0.45)';
             ctx.fillRect(0, 0, VW, VH);
             ctx.textAlign = 'center';
-            ctx.font = '700 34px "Space Grotesk", sans-serif';
+            ctx.font = face(Math.max(34, size * 1.3));
             ctx.fillStyle = '#fff';
-            ctx.fillText('Paused · press Play', VW / 2, VH / 2);
+            ctx.fillText('Paused. Press Play.', VW / 2, VH / 2);
         }
     }
 

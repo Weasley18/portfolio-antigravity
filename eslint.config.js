@@ -6,7 +6,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', '.ssr', '.secpipe-tooling', '.secpipe-tools']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -19,7 +19,7 @@ export default defineConfig([
     },
     languageOptions: {
       ecmaVersion: 2020,
-      globals: globals.browser,
+      globals: { ...globals.browser, LOCAL_VIDEOS: 'readonly' },
       parserOptions: {
         ecmaVersion: 'latest',
         ecmaFeatures: { jsx: true },
@@ -37,5 +37,16 @@ export default defineConfig([
       'react/react-in-jsx-scope': 'off',
       'no-unused-vars': ['warn', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^_' }],
     },
+  },
+  {
+    // Build scripts and tests run in Node
+    files: ['scripts/**/*.mjs', 'tests/**/*.js', '*.config.js'],
+    extends: [js.configs.recommended],
+    languageOptions: { ecmaVersion: 'latest', globals: { ...globals.node, ...globals.browser } },
+  },
+  {
+    // These export something other than components on purpose
+    files: ['src/lib/**', 'src/entry-server.jsx', 'src/main.jsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
   },
 ])

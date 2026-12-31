@@ -1,12 +1,8 @@
-/**
- * The site mark: a prompt chevron and a cursor bar on a dark tile.
- * Same geometry as public/favicon.svg.
- */
+/** The site mark: an H made of the same squares as everything else. public/favicon.svg matches it. */
 const Mark = ({ className = '' }) => (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
-        <rect width="64" height="64" rx="12" fill="#141b23" />
-        <path d="M17 20 L31 32 L17 44" fill="none" stroke="#df7c8e" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="34" y="40" width="15" height="6" rx="3" fill="#8ab8e6" />
+    <svg viewBox="0 0 30 30" aria-hidden="true" className={className}>
+        <path d="M0 0h6v6H0zM0 8h6v6H0zM0 16h6v6H0zM0 24h6v6H0zM24 0h6v6h-6zM24 8h6v6h-6zM24 16h6v6h-6zM24 24h6v6h-6zM8 12h6v6H8z" fill="currentColor" />
+        <path d="M16 12h6v6h-6z" fill="var(--dot-mark)" />
     </svg>
 );
 

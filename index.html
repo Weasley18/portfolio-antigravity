@@ -3,30 +3,37 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!--csp-->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Harsh Ringsia, software engineer in Bengaluru. Backend systems, LLM tooling and security pipelines, with case studies on HireLens, The Docket, SecPipe and FinSaathi." />
-  <meta property="og:title" content="Harsh Ringsia · Software Engineer" />
-  <meta property="og:description" content="Backend systems, LLM tooling and security pipelines. Case studies with the numbers behind them." />
-  <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-    rel="stylesheet">
-  <meta name="theme-color" content="#f8fbff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0e1317" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!--meta-->
   <title>Harsh Ringsia · Software Engineer</title>
+  <!--/meta-->
+  <meta name="theme-color" content="#e6e8ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0733" media="(prefers-color-scheme: dark)" />
   <script>
-    // Applied before paint: a saved choice wins, otherwise follow the OS.
     (function () {
+      // Old links looked like /#/work/secpipe. Send them to the real page.
+      if (location.hash.indexOf('#/') === 0 && location.pathname === '/') {
+        location.replace(location.hash.slice(1));
+        return;
+      }
+      // Applied before paint. Theme: a saved choice wins, otherwise follow the OS.
+      var html = document.documentElement;
       var theme = 'light';
+      var depth = null;
       try {
         var stored = localStorage.getItem('theme');
         if (stored === 'light' || stored === 'dark') theme = stored;
         else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+        depth = localStorage.getItem('depth');
       } catch (e) {}
-      document.documentElement.setAttribute('data-theme', theme);
+      html.setAttribute('data-theme', theme);
+      // Case-study reading depth: the link wins, then the last choice.
+      var asked = (location.search.match(/[?&]view=(30s|5min|full)(?:&|$)/) || [])[1];
+      depth = asked || depth;
+      html.setAttribute('data-depth', /^(30s|5min|full)$/.test(depth) ? depth : '5min');
+      html.classList.add('js');
     })();
   </script>
 </head>

@@ -1,33 +1,40 @@
-/* tastemaker · macrostructure: Catalogue (home) + Editorial Index (inner pages) · mood: technical · page: portfolio
- * arc: hook(H2 run-log) -> proof(P4 stat strip) -> work(F6 spec rows) -> how(experience ledger) -> close(C2 statement)
- * nav: N2 balanced bar · hero: H2 split/left-bias/run-log · footer: Ft2 inline · section heads: S4 stacked eyebrow
- * palette: generate_palette.py technical seed 11 (light + dark companion pair) · contrast: pass (matrix, both modes)
- * critique: ShowTell 4 · Phil 4 · Hier 4 · Spec 5 · Restr 5 · Var 4 · ColorHarm 4 · MoodTone 4 · Type 4 · Spatial 4 · Pref 4 */
+/* One swarm of small squares runs through the whole site, so everything else is
+ * made like it: one ink, flat, square corners. Pink means something is moving,
+ * chosen, or worth a look. The rules are in .tastemaker/style-lock.md. */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Light. Generated pair, seed 11. See .tastemaker/style-lock.md for the contract. */
-  --bg: #f8fbff;
-  --surface: #ebf2f9;
-  --card: #ffffff;
-  --text: #141b23;
-  --muted: #4f5b68;
-  --border: #dbe1e8;
-  --primary: #2e75b5;
+  --bg: #e6e8ff;
+  --surface: #d8dbff;
+  --card: #f5f5ff;
+  --text: #1a12d8;
+  --muted: #3a3796;
+  --primary: #1a12d8;
   --on-primary: #ffffff;
-  --link: #24629a;
-  --accent: #b35568;
-  --tint: rgba(46, 117, 181, 0.10);
-  --accent-tint: rgba(179, 85, 104, 0.10);
-  --ok: #1f7a50;
-  --warn: #8a6100;
-  --code-bg: #141b23;
-  --shadow-color: rgba(20, 27, 35, 0.06);
+  --link: #1a12d8;
+  --accent: #b8005a;
+  --on-accent: #ffffff;
+  --tint: rgba(26, 18, 216, 0.1);
+  --accent-tint: rgba(255, 45, 138, 0.16);
+  --ok-tint: rgba(0, 150, 98, 0.17);
+  --ok: #005c3c;
+  --warn: #744000;
+  --border: #a7aaf0;
+  --case: #0d0a3c;
+  --case-line: #312d7d;
+  --code-bg: #0d0a3c;
+  --fill: #1a12d8; /* behind white text */
 
-  /* Legacy aliases, kept so the simulations pick up the new palette unchanged */
+  --dot-front: #1a12d8;
+  --dot-back: #8d8bff;
+  --dot-mid: #a800c9; /* on the move */
+  --dot-fast: #ff2d8a;
+  --dot-mark: #e0006d; /* the ones to look at */
+
+  /* Older names, still used inside the simulations */
   --bg-primary: var(--bg);
   --bg-secondary: var(--surface);
   --bg-elevated: var(--card);
@@ -39,46 +46,60 @@
   --accent-cool-soft: var(--accent-tint);
   --gold: var(--warn);
   --sage: var(--ok);
-  --fill-garnet: var(--primary);
-  --fill-blue: var(--primary);
+  --fill-garnet: var(--fill);
+  --fill-blue: var(--fill);
 }
 
 [data-theme='dark'] {
-  --bg: #0e1317;
-  --surface: #141a1f;
-  --card: #191e23;
-  --text: #e9f3fe;
-  --muted: #9aa7b4;
-  --border: #252a2f;
-  --primary: #3178b9;
-  --on-primary: #ffffff;
-  --link: #8ab8e6;
-  --accent: #df7c8e;
-  --tint: rgba(138, 184, 230, 0.10);
-  --accent-tint: rgba(223, 124, 142, 0.12);
-  --ok: #3fbf86;
-  --warn: #e3b341;
-  --code-bg: #0a0e11;
-  --shadow-color: rgba(0, 0, 0, 0.35);
+  --bg: #0a0733;
+  --surface: #14104a;
+  --card: #1a1658;
+  --text: #dedfff;
+  --muted: #b0b0ec;
+  --primary: #dedfff;
+  --on-primary: #0a0733;
+  --link: #c3c2ff;
+  --accent: #ff94c8;
+  --on-accent: #0a0733;
+  --tint: rgba(176, 176, 255, 0.16);
+  --accent-tint: rgba(255, 95, 174, 0.2);
+  --ok-tint: rgba(111, 224, 174, 0.18);
+  --ok: #6fe0ae;
+  --warn: #ffd257;
+  --border: #403b94;
+  --case: #05031f;
+  --case-line: #2c2878;
+  --code-bg: #05031f;
+  --fill: #3f37dd;
+
+  --dot-front: #c9c8ff;
+  --dot-back: #4d47c4;
+  --dot-mid: #c86bff;
+  --dot-fast: #ff5fae;
+  --dot-mark: #ff5fae;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    font-stretch: 125%; /* the wide cut of Mona Sans. The other faces have only one width. */
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font-stretch: inherit;
   }
 
   body {
     @apply bg-bg text-ink font-sans antialiased overflow-x-hidden;
-    font-feature-settings: 'ss01', 'ss02';
+    font-size: 1.0625rem;
   }
 
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-display;
+  h4 {
     text-wrap: balance;
   }
 
@@ -87,16 +108,23 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--link);
-    outline-offset: 2px;
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--tint);
+    background: var(--accent);
+    color: var(--on-accent);
   }
 }
 
 /* Tabular figures for every number that sits in a column */
+/* Mona Sans gives its tabular figures a slashed zero and a slab 1, so titles keep the normal ones */
+:is(.font-display, .title-page, .title-section, .title-item, .title-name).tabular-nums,
+:is(.font-display, .title-page, .title-section, .title-item, .title-name):is(.tnum, :has(> .tabular-nums)),
+:is(.font-display, .title-item) .tabular-nums {
+  font-variant-numeric: lining-nums proportional-nums;
+}
 .tnum {
   font-variant-numeric: tabular-nums;
 }
@@ -126,14 +154,58 @@
 }
 ::-webkit-scrollbar-thumb {
   background-color: var(--border);
-  border-radius: 9999px;
+}
+
+/* ---- The swarm --------------------------------------------------------- */
+
+/* The still picture gives way while the live dots are here, and comes back */
+.swarm { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.swarm > .dots { position: absolute; inset: 4%; width: 92%; height: 92%; } /* never decides how tall the place is */
+.swarm > * { transition: opacity 0.3s ease-out; }
+.swarm[data-live] > * { opacity: 0; transition-duration: 0.12s; }
+/* Lighter while it waits for the dots */
+.swarm-waits > .dots { opacity: 0.6; }
+.swarm-waits[data-live] > .dots { opacity: 0; }
+
+@layer components {
+  /* Page titles, section titles and project names, in the wide cut of Mona Sans */
+  .title-page, .title-section, .title-item, .title-name {
+    font-family: 'Mona Sans Variable', 'IBM Plex Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+  .title-page { font-weight: 650; font-size: clamp(1.85rem, 1.2rem + 2.4vw, 3.4rem); line-height: 1.1; letter-spacing: -0.028em; }
+  .title-section { font-weight: 650; font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.35rem); line-height: 1.14; letter-spacing: -0.024em; }
+  .title-item { font-weight: 650; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.014em; }
+  .title-name { font-weight: 850; line-height: 1.02; letter-spacing: -0.035em; }
+
+  /* Anything you can press */
+  .press {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--text);
+    transition: background-color 0.14s ease-out, color 0.14s ease-out, border-color 0.14s ease-out;
+  }
+  .press-solid { background: var(--primary); color: var(--on-primary); }
+  /* A larger thing to press hangs from a thick line */
+  .press-lg { border-width: 4px 0 0; }
+  @media (hover: hover) {
+    :is(a, button).press:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    :is(a, button).press-lg:hover:not(:disabled) { background: transparent; color: var(--accent); }
+  }
+  :is(a, button).press-lg:focus-visible { color: var(--accent); border-color: var(--accent); }
+  :is(a, button).press:active:not(:disabled) { transform: translateY(1px); }
+  .press:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* From one edge of the window to the other, from inside the page's column */
+  .bleed { margin-inline: calc(50% - 50vw); }
+
+  /* A line in the colour of the text around it */
+  .rule { border-color: color-mix(in srgb, currentColor 45%, transparent); }
 }
 
 /* Shared surface for simulations and players */
 .panel {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
 }
 
 /* Buttons and chips used by the simulations */
@@ -147,48 +219,44 @@
   gap: 0.5rem;
   min-height: 44px;
   padding: 0 1.1rem;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out, transform 0.1s ease-out;
+  border: 2px solid var(--text);
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background-color 0.14s ease-out, color 0.14s ease-out, transform 0.1s ease-out;
   user-select: none;
 }
-:is(.btn, .btn-primary, .btn-ghost, .btn-pop):active:not(:disabled) { transform: translateY(1px); }
+:is(.btn, .btn-primary, .btn-ghost, .btn-pop):active:not(:disabled) { transform: translateY(2px); }
 :is(.btn, .btn-primary, .btn-ghost, .btn-pop):disabled { opacity: 0.45; cursor: not-allowed; }
-:is(.btn, .btn-primary, .btn-ghost, .btn-pop):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-pop { background: #ff2d8a; border-color: #ff2d8a; color: #0a0733; }
 @media (hover: hover) {
-  .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 88%, black); }
-  .btn-ghost:hover:not(:disabled) { border-color: var(--link); color: var(--link); }
+  :is(.btn, .btn-ghost):not(.btn-primary):hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 }
-.btn-pop { background: var(--warn); color: #141b23; }
-[data-theme='dark'] .btn-pop { color: #0e1317; }
-.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
 .chip {
   display: inline-flex; align-items: center; gap: 0.375rem;
-  padding: 0.3rem 0.6rem; border-radius: 4px;
-  background: var(--code-bg); color: #e9f3fe;
+  padding: 0.3rem 0.6rem;
+  background: var(--code-bg); color: #e6e8ff;
   font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 500;
   letter-spacing: 0.02em;
 }
 .tag {
   display: inline-flex; align-items: center;
-  padding: 0.2rem 0.55rem; border-radius: 4px;
+  padding: 0.2rem 0.55rem;
   border: 1px solid var(--border); background: var(--card); color: var(--text);
   font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 500;
 }
-.board-wrap:fullscreen { display: flex; align-items: center; justify-content: center; border: 0; border-radius: 0; background: #0a0e11; }
+.board-wrap:fullscreen { display: flex; align-items: center; justify-content: center; border: 0; border-radius: 0; background: #05031f; }
 .board-wrap:fullscreen canvas { width: min(100vw, calc(100vh * 2.2)); }
 
-/* Dark poster surface behind video and game "play" buttons */
-.halftone-accent {
-  background-color: #0e1317;
-  background-image:
-    radial-gradient(rgba(138, 184, 230, 0.14) 1px, transparent 1.4px),
-    linear-gradient(160deg, #141b23 0%, #0a0e11 100%);
-  background-size: 14px 14px, 100% 100%;
-}
+/* Sliders: a line, and a square to drag along it */
+input[type='range'] { appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
+input[type='range']::-webkit-slider-runnable-track { height: 4px; background: var(--text); }
+input[type='range']::-moz-range-track { height: 4px; background: var(--text); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border: 0; border-radius: 0; background: var(--accent); }
+input[type='range']::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 0; background: var(--accent); }
 
 /* Reduced motion: keep state changes, drop movement */
 @media (prefers-reduced-motion: reduce) {
@@ -199,5 +267,49 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Reading depth on case studies. index.html sets html[data-depth] before first
+   paint. Only applies with JavaScript on, so nothing is ever unreachable. */
+html.js[data-depth='30s'] [data-min='5min'],
+html.js[data-depth='30s'] [data-min='full'],
+html.js[data-depth='5min'] [data-min='full'] {
+  display: none;
+}
+html:not(.js) .js-only {
+  display: none;
+}
+
+/* Focus moves to the page heading after navigation; it isn't a control */
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+dialog {
+  color: inherit;
+}
+
+@media print {
+  :root,
+  [data-theme='dark'] {
+    --bg: #fff;
+    --surface: #fff;
+    --card: #fff;
+    --text: #000;
+    --muted: #333;
+    --border: #bbb;
+  }
+  .site-nav,
+  footer,
+  dialog {
+    display: none !important;
+  }
+  main {
+    padding-top: 0 !important;
+  }
+  html.js [data-min] {
+    display: revert !important;
   }
 }

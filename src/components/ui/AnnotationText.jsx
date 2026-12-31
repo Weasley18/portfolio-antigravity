@@ -1,8 +1,6 @@
-/**
- * A one-line takeaway, set as a quiet pull line with an accent rule.
- */
+/** A one-line takeaway. */
 const AnnotationText = ({ children, className = "" }) => (
-    <p className={`border-l-2 border-accent pl-4 font-display text-lg font-medium leading-snug ${className}`}>{children}</p>
+    <p className={`max-w-[28em] title-item !text-[1.4rem] ${className}`}>{children}</p>
 );
 
 export default AnnotationText;

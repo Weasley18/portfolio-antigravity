@@ -3,6 +3,7 @@ import { maverick, workshops, munsoc } from '../data';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView, EASE_OUT } from '../lib/motion';
 import SectionHeading from '../components/ui/SectionHeading';
+import { shapes } from '../lib/swarm/shapes';
 import PageHeader from '../components/ui/PageHeader';
 import CareerTabs from '../components/ui/CareerTabs';
 
@@ -20,12 +21,11 @@ const RoundRail = ({ steps, reduced }) => (
                     transition={{ duration: 0.35, ease: EASE_OUT, delay: i * 0.07 }}
                     className="flex items-center gap-4"
                 >
-                    <span className="w-20 shrink-0 font-mono text-xs text-muted">{s.label}</span>
-                    <span
-                        className={`flex h-9 items-center rounded-md px-3 text-sm ${last ? 'bg-primary text-on-primary' : 'border border-border bg-card'}`}
-                        style={{ width: `${100 - i * 14}%` }}
-                    >
-                        {s.note}
+                    <span className="w-[4.75rem] shrink-0 text-[15px] text-muted">{s.label}</span>
+                    <span className="min-w-0 flex-1">
+                        <span className={`flex h-10 items-center whitespace-nowrap px-3 text-[15px] ${last ? 'bg-primary text-on-primary' : 'bg-card'}`} style={{ width: `${100 - i * 13}%` }}>
+                            {s.note}
+                        </span>
                     </span>
                 </motion.li>
             );
@@ -36,19 +36,19 @@ const RoundRail = ({ steps, reduced }) => (
 const Extracurricular = () => {
     const reduced = usePrefersReducedMotion();
     return (
-        <div className="pt-2 md:pt-4">
+        <div>
             <PageHeader
-                eyebrow="Extracurricular"
+                shape={shapes.megaphone}
                 title="Pitching, teaching and organising."
                 lede="A startup pitch to six angel investors, workshops for 200+ students, and organising roles at MUNSoc."
             >
                 <CareerTabs />
             </PageHeader>
 
-            {/* 01 · Maverick */}
-            <section className="mb-14 grid items-start gap-10 md:mb-16 lg:grid-cols-2 lg:gap-14">
+            {/* Maverick */}
+            <section id="maverick" className="scroll-mt-24 mb-14 grid items-start gap-10 md:mb-16 lg:grid-cols-2 lg:gap-14">
                 <motion.div {...revealOnView(reduced)}>
-                    <SectionHeading index="01" kicker={maverick.host} title={maverick.event} className="!mb-5" />
+                    <SectionHeading title={maverick.event} className="!mb-5" />
                     <p className="mb-8 max-w-prose leading-relaxed text-muted">{maverick.body}</p>
                     <dl className="flex gap-10">
                         {[
@@ -59,34 +59,34 @@ const Extracurricular = () => {
                             <div key={k}>
                                 <dt className="sr-only">{k}</dt>
                                 <dd>
-                                    <span className="block font-display text-3xl font-semibold tracking-tight">{v}</span>
+                                    <span className="block whitespace-nowrap font-display text-2xl font-extrabold leading-none tracking-[-0.03em]">{v}</span>
                                     <span className="block text-sm text-muted">{k}</span>
                                 </dd>
                             </div>
                         ))}
                     </dl>
                 </motion.div>
-                <div className="rounded-lg border border-border bg-surface p-5 md:p-7">
+                <div className="rounded-xl bg-surface p-5 md:p-7">
                     <RoundRail steps={maverick.steps} reduced={reduced} />
                 </div>
             </section>
 
-            {/* 02 · Workshops */}
-            <section className="mb-14 md:mb-16">
-                <SectionHeading index="02" kicker="Invited speaker" title="Workshops" />
+            {/* Workshops */}
+            <section id="workshops" className="scroll-mt-24 mb-14 md:mb-16">
+                <SectionHeading title="Workshops" />
                 <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
                     <motion.div {...revealOnView(reduced)}>
-                        <p className="mb-6 font-display text-6xl font-semibold tracking-tight md:text-7xl">
+                        <p className="mb-6 font-display text-5xl font-extrabold leading-none tracking-[-0.03em]">
                             {workshops.count}+
                             <span className="mt-1 block font-sans text-base font-normal tracking-normal text-muted">students mentored</span>
                         </p>
                         <p className="max-w-prose leading-relaxed text-muted">{workshops.body}</p>
                     </motion.div>
-                    <motion.div {...revealOnView(reduced, { delay: 0.05 })} className="rounded-lg border border-border bg-card p-6">
-                        <p className="mb-4 font-mono text-xs text-muted">Topics</p>
+                    <motion.div {...revealOnView(reduced, { delay: 0.05 })} className="rounded-xl bg-card p-6">
+                        <p className="mb-4 text-[15px] text-muted">Topics</p>
                         <ul className="divide-y divide-border">
                             {workshops.topics.map((t) => (
-                                <li key={t} className="py-3 font-display text-lg font-semibold tracking-tight first:pt-0 last:pb-0">
+                                <li key={t} className="py-3 title-item first:pt-0 last:pb-0">
                                     {t}
                                 </li>
                             ))}
@@ -95,11 +95,11 @@ const Extracurricular = () => {
                 </div>
             </section>
 
-            {/* 03 · MUNSoc */}
+            {/* MUNSoc */}
             <section>
-                <SectionHeading index="03" kicker="Model United Nations Society" title="Organiser" />
-                <motion.div {...revealOnView(reduced)} className="rounded-lg border border-border bg-card p-6 md:p-8">
-                    <h3 className="mb-2 font-display text-xl font-semibold tracking-tight">{munsoc.org}</h3>
+                <SectionHeading title="Organiser" />
+                <motion.div {...revealOnView(reduced)} className="rounded-xl bg-card p-6 md:p-8">
+                    <h3 className="mb-2 title-item">{munsoc.org}</h3>
                     <p className="max-w-prose leading-relaxed text-muted">{munsoc.body}</p>
                 </motion.div>
             </section>

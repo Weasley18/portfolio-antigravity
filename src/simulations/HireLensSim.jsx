@@ -15,14 +15,14 @@ export default function HireLensSim() {
     return (
         <SimFrame
             title="HireLens, step by step"
-            label="SCRIPTED REPLAY · REAL PIPELINE AND EVAL RESULTS"
+            label="My result is real. The other three are made up."
             tabs={tabs}
             active={tab}
             onTab={setTab}
             footer={
                 <>
-                    The resumes and their assessments are written for this page, following the real schema and scoring rubric. The pipeline, failure handling and
-                    eval numbers come from the HireLens repo. Try the real thing at{' '}
+                    My result is the real one from the video above, word for word. It read another version of my resume, so one question mentions a fine-tune that this one lists only as a skill. The other three candidates, and their results, were written for this page to the real schema and scoring rubric. The line
+                    numbers and the keyword count are this page’s own. The pipeline, failure handling and eval numbers come from the HireLens repo. Try the real thing at{' '}
                     <a href="https://thehirelens.netlify.app" target="_blank" rel="noreferrer" className="font-bold text-text-primary">
                         thehirelens.netlify.app
                     </a>

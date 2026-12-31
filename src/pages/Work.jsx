@@ -1,73 +1,43 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Github, ArrowRight, PlayCircle } from 'lucide-react';
+import { ExternalLink, Github, ArrowRight, Presentation } from 'lucide-react';
 import { projects, caseStudies } from '../data';
+import { videos } from '../data/videos';
+import { capital, flagshipWords, simulationSummary } from '../lib/simulations';
+import ProjectCard from '../components/ui/ProjectCard';
+import { tally } from '../lib/swarm/shapes';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { revealOnView } from '../lib/motion';
 import SectionHeading from '../components/ui/SectionHeading';
 import PageHeader from '../components/ui/PageHeader';
 import StickerTag from '../components/ui/StickerTag';
-import NotebookCard from '../components/ui/NotebookCard';
 import VideoModal from '../components/ui/VideoModal';
+import VideoPoster from '../components/ui/VideoPoster';
 
 const flagshipProjects = projects.filter((p) => p.isFlagship);
 const otherProjects = projects.filter((p) => !p.isFlagship);
 
+// All the projects, with the written-up ones in full colour
+const COUNT = tally('work', [{ n: projects.length, pale: otherProjects.length }], 3);
+
 const linkClass =
-    'inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-link';
+    'inline-flex min-h-[40px] items-center gap-1.5 font-bold underline decoration-2 decoration-current/30 underline-offset-4 hover:decoration-current';
 
-const FlagshipCard = ({ project, index, reduced }) => {
-    const cs = caseStudies[project.slug];
-    const results = cs?.results?.slice(0, 2) || [];
-
+const ProjectRow = ({ project, index, reduced, onOpen }) => {
+    const video = videos[project.slug];
     return (
-        <motion.li {...revealOnView(reduced, { delay: index * 0.05 })}>
-            <NotebookCard as={Link} to={`/work/${project.slug}`} interactive className="flex h-full flex-col p-6 md:p-8">
-                <div className="mb-5 flex items-baseline justify-between gap-4 font-mono text-xs text-muted">
-                    <span className="tnum">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="tnum">{project.date}</span>
-                </div>
-                <h3 className="font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-link md:text-3xl">{project.title}</h3>
-                <p className="mb-3 text-sm text-muted">{project.subtitle}</p>
-                <p className="mb-6 leading-relaxed">{cs?.tagline || project.summary}</p>
-                {results.length > 0 && (
-                    <dl className="mb-6 grid grid-cols-2 gap-4 border-t border-border pt-5">
-                        {results.map((r) => (
-                            <div key={r.label}>
-                                <dt className="sr-only">{r.label}</dt>
-                                <dd>
-                                    <span className="block font-display text-xl font-semibold tracking-tight tnum">{r.value}</span>
-                                    <span className="block text-sm leading-snug text-muted">{r.label}</span>
-                                </dd>
-                            </div>
-                        ))}
-                    </dl>
-                )}
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-                    <span className="flex flex-wrap gap-1.5">
-                        {project.tags.map((tag) => (
-                            <StickerTag key={tag}>{tag}</StickerTag>
-                        ))}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-link">
-                        Case study <ArrowRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                </div>
-            </NotebookCard>
-        </motion.li>
-    );
-};
-
-const ProjectRow = ({ project, index, reduced, onVideo }) => (
-    <motion.li {...revealOnView(reduced, { delay: index * 0.03 })} className="flex flex-col border-t border-border py-6">
+    <motion.li {...revealOnView(reduced, { delay: index * 0.03 })} className="flex flex-col border-t-[3px] border-ink py-7">
         <div className="flex h-full flex-col">
-            <div className="mb-1 flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-xl font-semibold tracking-tight">{project.title}</h3>
-                <p className="shrink-0 font-mono text-xs text-muted tnum">{project.date}</p>
+            <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 className="title-item !text-[1.4rem]">{project.title}</h3>
+                <p className="text-muted tnum">{project.date}</p>
             </div>
-            <p className="text-sm text-muted">{project.subtitle}</p>
-            <p className="mt-2 leading-relaxed text-muted">{project.description[0]}</p>
+            <p className="text-muted">{project.subtitle}</p>
+            <div className={video ? 'mt-3 grid items-start gap-x-6 gap-y-4 sm:grid-cols-[1fr_11rem] md:grid-cols-1 xl:grid-cols-[1fr_12.5rem]' : 'mt-2'}>
+                <p className="leading-relaxed text-muted">{project.description[0]}</p>
+                {video && <VideoPoster video={video} onPlay={() => onOpen(video)} small className="sm:order-none order-first md:order-first xl:order-none" />}
+            </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
                 {project.tags.map((tag) => (
                     <StickerTag key={tag}>{tag}</StickerTag>
@@ -75,63 +45,61 @@ const ProjectRow = ({ project, index, reduced, onVideo }) => (
             </div>
             <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-4">
                 {project.slug && caseStudies[project.slug] && (
-                    <Link to={`/work/${project.slug}`} className={`${linkClass} !text-link font-medium`}>
-                        Case study <ArrowRight size={13} aria-hidden="true" />
+                    <Link to={`/work/${project.slug}`} className={`${linkClass}`}>
+                        Case study <ArrowRight size={16} aria-hidden="true" />
                     </Link>
                 )}
-                {project.videoPdfLink && (
-                    <button type="button" onClick={() => onVideo(project)} className={linkClass}>
-                        <PlayCircle size={13} aria-hidden="true" /> Demo video
+                {project.slidesLink && (
+                    <button type="button" aria-haspopup="dialog" onClick={() => onOpen({ title: `${project.title} slides`, link: project.slidesLink })} className={linkClass}>
+                        <Presentation size={16} aria-hidden="true" /> Slides
                     </button>
                 )}
                 {project.githubRepoLink && (
                     <a href={project.githubRepoLink} target="_blank" rel="noreferrer" className={linkClass}>
-                        <Github size={13} aria-hidden="true" /> Source
+                        <Github size={16} aria-hidden="true" /> Source
                     </a>
                 )}
                 {project.liveLink && (
                     <a href={project.liveLink} target="_blank" rel="noreferrer" className={linkClass}>
-                        <ExternalLink size={13} aria-hidden="true" /> Live
+                        <ExternalLink size={16} aria-hidden="true" /> Live
                     </a>
                 )}
             </div>
         </div>
     </motion.li>
-);
+    );
+};
 
 const Work = () => {
     const reduced = usePrefersReducedMotion();
-    const [video, setVideo] = useState(null);
+    const [open, setOpen] = useState(null); // a video, or slides
 
     return (
-        <div className="pt-2 md:pt-4">
+        <div>
             <PageHeader
-                eyebrow="Work"
-                title={`${projects.length} projects. Four of them written up in full.`}
-                lede="The case studies cover the problem, the architecture, what broke and the numbers, and most include a simulation you can run in the page. The rest are earlier builds and hackathon projects."
+                shape={COUNT}
+                title={`${projects.length} projects. ${capital(flagshipWords)} of them written up in full.`}
+                lede={`The case studies cover the problem, the architecture and the numbers. ${simulationSummary} The rest are earlier builds and hackathon projects.`}
             />
 
-            <section className="mb-14 md:mb-16">
-                <SectionHeading index="01" kicker="Case studies" title="Flagship projects" />
-                <ul className="grid gap-5 md:grid-cols-2">
-                    {flagshipProjects.map((project, index) => (
-                        <FlagshipCard key={project.slug} project={project} index={index} reduced={reduced} />
-                    ))}
-                </ul>
-            </section>
+            <ul className="mb-24 grid gap-x-10 gap-y-14 sm:grid-cols-2 md:mb-32 lg:grid-cols-3">
+                {flagshipProjects.map((project, i) => (
+                    <motion.li key={project.slug} {...revealOnView(reduced, { delay: (i % 3) * 0.05 })}>
+                        <ProjectCard project={project} />
+                    </motion.li>
+                ))}
+            </ul>
 
             <section>
-                <SectionHeading index="02" kicker="Archive" title="Other builds" />
-                <ul className="grid gap-x-10 border-b border-border md:grid-cols-2">
+                <SectionHeading title="Other builds" />
+                <ul className="grid gap-x-14 md:grid-cols-2">
                     {otherProjects.map((project, index) => (
-                        <ProjectRow key={project.title} project={project} index={index} reduced={reduced} onVideo={setVideo} />
+                        <ProjectRow key={project.title} project={project} index={index} reduced={reduced} onOpen={setOpen} />
                     ))}
                 </ul>
             </section>
 
-            <AnimatePresence>
-                {video && <VideoModal link={video.videoPdfLink} title={`${video.title} demo`} onClose={() => setVideo(null)} />}
-            </AnimatePresence>
+            {open && <VideoModal video={open} onClose={() => setOpen(null)} />}
         </div>
     );
 };
