@@ -48,8 +48,8 @@ const states = {
         await expect(page.getByRole('button', { name: /^Harsh/ })).toHaveAttribute('aria-pressed', 'true');
         await page.getByRole('button', { name: 'Assess this resume' }).click();
         await page.getByText('Validated against analysis.schema.json').waitFor();
-        await expect(page.getByRole('img', { name: 'Fit score 62 out of 100' })).toBeVisible();
-        await page.getByText('All eight keywords are on my resume').waitFor();
+        await expect(page.getByRole('img', { name: 'Fit score 92 out of 100' })).toBeVisible();
+        await page.getByText('Its one doubt is fair').waitFor();
     },
     'a HireLens drill': async (page) => {
         await page.goto('/work/hirelens#try-it');

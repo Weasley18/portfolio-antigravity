@@ -1,17 +1,40 @@
 // HireLens simulation data.
 //
-// The job description is the one HireLens ships as its own demo. The first
-// resume is Harsh's own, in the words of public/Harsh_Ringsia_Resume.pdf. The
-// other candidates are made up, each modelled on a case from the real 24-case
-// eval suite. All the assessments are written for this page. They follow the
-// real output schema (packages/shared/analysis.schema.json) and the scoring
-// rubric in apps/ml-service/inference/prompt.py, which puts a resume that only
-// weakly shows a core requirement between 40 and 64. The
-// `cites` on each item are this page's way of showing which lines an item
-// is grounded in; they are not a field in the real output.
+// The first result is real: HireLens reading Harsh's own resume against a real
+// internship posting, typed out word for word from the project's video
+// (0:24 to 0:32). The posting is a third party's text, so its requirements are
+// shortened here in our own words, and the company is not named. The resume
+// lines are an excerpt of public/Harsh_Ringsia_Resume.pdf. The run read
+// another version of that file, which is why one question mentions a retired
+// fine-tune that the current resume only lists as a skill.
+//
+// The other candidates are made up, each modelled on a case from the real
+// 24-case eval suite, against the job description HireLens ships as its own
+// demo. Their assessments are written for this page. They follow the real
+// output schema (packages/shared/analysis.schema.json) and the scoring rubric
+// in apps/ml-service/inference/prompt.py.
+//
+// The `cites` on every item, and each job line's `keyword`, are this page's
+// way of showing which lines an item rests on. They are not in the real output.
+
+export const internship = {
+    title: 'AI & Software Engineering Intern',
+    note: 'A real posting, shortened in my own words.',
+    lines: [
+        { id: 'j1', text: 'Full-time, for two to four months.', keyword: 'full-time' },
+        { id: 'j2', text: 'Build internal tools, dashboards and full-stack products that go live.', keyword: 'dashboard' },
+        { id: 'j3', text: 'Comfortable with modern web frameworks, front end and back end.', keyword: 'react' },
+        { id: 'j4', text: 'Hands-on with LLMs, RAG, agents or vector databases.', keyword: 'rag' },
+        { id: 'j5', text: 'Some exposure to data platforms, analytics or cloud infrastructure.', keyword: 'cloud' },
+        { id: 'j6', text: 'Compare tools and architectures, and say whether to build or buy.', keyword: 'architect' },
+        { id: 'j7', text: 'Has built and shipped a project, app or tool of their own.', keyword: 'shipped' },
+        { id: 'j8', text: 'Explain technical work so that other people can follow it.', keyword: 'write-up' },
+    ],
+};
 
 export const job = {
     title: 'Backend Engineer (Platform)',
+    note: 'HireLens’s own demo posting.',
     lines: [
         { id: 'j1', text: '3+ years building production backend services.', keyword: 'backend' },
         { id: 'j2', text: 'Design and build APIs in Node.js and TypeScript that other teams depend on.', keyword: 'typescript' },
@@ -27,45 +50,44 @@ export const job = {
 export const candidates = [
     {
         id: 'harsh',
+        real: true,
         name: 'Harsh',
-        blurb: 'That’s me, for real',
-        evalCase: 'Real resume, scripted assessment',
+        blurb: 'That’s me, and the result is real',
+        evalCase: 'Real run, shown in the video',
+        job: internship,
         lines: [
             { id: 'h1', text: 'B.E. in CSE (Cyber Security), R.N. Shetty Institute of Technology, 2027.' },
-            { id: 'h2', text: 'Software Engineering Intern, Firedesk (September 2025 to June 2026).' },
-            { id: 'h3', text: 'Engineered 10+ scalable RESTful APIs in Node.js, Express.js with JWT authentication and RBAC authorization across roles.' },
-            { id: 'h4', text: 'Owned PostgreSQL schema design for 10+ modules; query optimization via indexing and ORM migrations cut latency by 40%.' },
-            { id: 'h5', text: 'HireLens: a Fastify API, BullMQ asynchronous job queues and a FastAPI RAG service behind a reverse proxy. Jobs have timeouts and retries.' },
-            { id: 'h6', text: 'SecPipe: provisioned AWS (IAM, ECR, S3) and Kubernetes via Terraform, with Loki logging, Prometheus alerting, Grafana monitoring.' },
-            { id: 'h7', text: 'Backend & APIs: Node.js, Express.js, Fastify, FastAPI, Flask. Languages: Python, Java, TypeScript/JavaScript, C, SQL.' },
-            { id: 'h8', text: 'Delivered GitHub and competitive coding workshops as invited speaker, mentoring 200+ batchmates and juniors.' },
+            { id: 'h2', text: 'Firedesk: built React interfaces for 5+ modules in Agile/Scrum sprints, driving cross-functional collaboration through stakeholder demos.' },
+            { id: 'h3', text: 'Firedesk: owned PostgreSQL schema design for 10+ modules; query optimization via indexing and ORM migrations cut latency by 40%.' },
+            { id: 'h4', text: 'Freelance: designed, built and shipped 2 responsive client websites end-to-end with HTML, CSS and JavaScript.' },
+            { id: 'h5', text: 'HireLens stack: Python, FastAPI, Fastify, BullMQ, Redis, pgvector, Zod, Docker Compose, Caddy (TLS), Oracle Cloud, Playwright.' },
+            { id: 'h6', text: 'HireLens: architected microservices behind a reverse proxy: a Fastify API, BullMQ asynchronous job queues and a FastAPI RAG service.' },
+            { id: 'h7', text: 'HireLens: made jobs fault-tolerant with timeouts, retries and idempotent pgvector ingestion.' },
+            { id: 'h8', text: 'HireLens: passed 21/24 eval cases over 120 runs, resisted every prompt-injection test, and shipped with 117 unit and integration tests in CI.' },
+            { id: 'h9', text: 'SecPipe: provisioned AWS (IAM, ECR, S3) and Kubernetes via Terraform, in one CI/CD gate that caught 13/14 planted OWASP Top 10 flaws.' },
+            { id: 'h10', text: 'Presented a startup idea to 6 angel investors; delivered GitHub and competitive coding workshops, mentoring 200+ batchmates and juniors.' },
+            { id: 'h11', text: 'AI/ML & LLM Engineering: LangGraph, LangChain, RAG, pgvector, LLM Evals, QLoRA, OpenAI/Gemini APIs.' },
         ],
-        retrieved: [
-            'Engineering competency expectations by level: Reading a resume for level, not years',
-            'PostgreSQL and relational data modelling: Indexing and query plans',
-            'Docker, Kubernetes and container operations: Kubernetes core objects',
-            'Cloud, AWS and operations: Infrastructure as code',
-        ],
-        note: 'All eight keywords are on my resume, so a keyword screen waves me through. This job wants 3+ years, and I have a ten-month internship. I would rather you saw that here than found out later.',
+        note: 'Its one doubt is fair. My resume never says whether I can work full-time for two to four months, so it asks instead of guessing.',
         analysis: {
-            fitScore: 62,
-            verdict: 'Evidence for most of the stack, from PostgreSQL to Terraform and queues, but a ten-month internship where the job asks for 3+ years in production.',
+            fitScore: 92,
+            verdict: 'Strong match across full-stack engineering, applied LLMs, cloud and shipping projects; full-time availability for the internship is not stated.',
             gaps: [
-                { skill: 'Years in production', severity: 'severe', note: 'The JD needs 3+ years building production services; the resume shows a ten-month internship and personal projects.', cites: { jd: ['j1'], resume: ['h2'] } },
-                { skill: 'Kubernetes in production', severity: 'moderate', note: 'The JD needs 2+ years running services on Kubernetes; the resume shows a cluster provisioned for one project.', cites: { jd: ['j4'], resume: ['h6'] } },
-                { skill: 'Live migrations', severity: 'minor', note: 'The resume mentions ORM migrations, but not whether any of them ran against a live table.', cites: { jd: ['j3'], resume: ['h4'] } },
+                { skill: 'Full-time availability', severity: 'moderate', note: 'The role requires full-time availability for 2–4 months, but the resume does not state the candidate’s availability.', cites: { jd: ['j1'], resume: [] } },
             ],
             strengths: [
-                { text: 'Owned PostgreSQL schemas for 10+ modules, and cut latency by 40% with indexing and migrations', cites: { jd: ['j3', 'j6'], resume: ['h4'] } },
-                { text: '10+ REST APIs in Node.js with JWT authentication and role-based access', cites: { jd: ['j2'], resume: ['h3'] } },
-                { text: 'AWS and Kubernetes provisioned through Terraform, with alerting and monitoring', cites: { jd: ['j5'], resume: ['h6'] } },
-                { text: 'Runs LLM work on BullMQ queues, with timeouts and retries', cites: { jd: ['j7'], resume: ['h5'] } },
-                { text: 'Has mentored 200+ students through workshops', cites: { jd: ['j8'], resume: ['h8'] } },
+                { text: 'Built HireLens with Fastify, FastAPI, BullMQ, Redis and pgvector; evaluated it across 120 runs and 24 cases.', cites: { jd: ['j4', 'j7'], resume: ['h5', 'h6', 'h8'] } },
+                { text: 'Added 117 CI tests and prompt-injection checks to HireLens, with timeouts, retries and idempotent ingestion.', cites: { jd: ['j4'], resume: ['h7', 'h8'] } },
+                { text: 'Built SecPipe with GitHub Actions, AWS and Terraform; caught 13 of 14 planted OWASP Top 10 flaws.', cites: { jd: ['j5', 'j7'], resume: ['h9'] } },
+                { text: 'Shipped full-stack products and client websites, including React modules at Firedesk and two freelance sites.', cites: { jd: ['j2', 'j3', 'j7'], resume: ['h2', 'h4'] } },
+                { text: 'Optimized PostgreSQL queries through indexing and migrations, cutting latency by 40%.', cites: { jd: ['j3'], resume: ['h3'] } },
+                { text: 'Presented to six angel investors and led workshops for 200+ peers, supporting clear technical communication.', cites: { jd: ['j8'], resume: ['h10'] } },
             ],
             interviewQuestions: [
-                { question: 'You cut query latency by 40% at Firedesk. Pick one query: what did its plan look like before the index, and after?', targets: 'PostgreSQL / query plans', difficulty: 'mid', cites: { jd: ['j3', 'j6'], resume: ['h4'] } },
-                { question: 'You have built a Kubernetes cluster for a project. What would worry you about running it for real users for two years?', targets: 'Kubernetes (gap probe)', difficulty: 'mid', cites: { jd: ['j4'], resume: ['h6'] } },
-                { question: 'A HireLens worker dies halfway through a job. What happens to that job, and how do you avoid paying for it twice?', targets: 'Job queues / failure handling', difficulty: 'mid', cites: { jd: ['j7'], resume: ['h5'] } },
+                { question: 'In HireLens, what retrieval and chunking choices did you make, what alternatives did you reject, and how did you measure answer quality across the 120 runs?', targets: 'HireLens RAG and evaluation', difficulty: 'junior', cites: { jd: ['j4'], resume: ['h6', 'h8'] } },
+                { question: 'You retired the QLoRA Qwen2.5-3B fine-tune for a hosted model. What did the evals show, and how did you compare quality, cost and latency?', targets: 'HireLens build-versus-buy decision', difficulty: 'junior', cites: { jd: ['j6'], resume: ['h11'] } },
+                { question: 'For SecPipe, what ran between a merge and deployment, what could block a deploy, and how would you roll back a release?', targets: 'SecPipe CI/CD and rollback', difficulty: 'junior', cites: { jd: ['j5'], resume: ['h9'] } },
+                { question: 'You report 40% lower PostgreSQL query latency at Firedesk. What query or workload did you optimize, how did you identify the bottleneck, and how did you verify the result?', targets: 'Firedesk PostgreSQL optimization', difficulty: 'junior', cites: { jd: ['j3'], resume: ['h3'] } },
             ],
         },
     },
@@ -200,7 +222,9 @@ export const skillAliases = {
     AWS: ['aws'],
     'CI/CD': ['github actions'],
     Python: ['python'],
+    FastAPI: ['fastapi'],
     React: ['react'],
+    LLMs: ['llm', 'rag'],
     Mentoring: ['mentor'],
     Performance: ['latency', 'p95'],
 };

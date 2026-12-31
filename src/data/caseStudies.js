@@ -90,7 +90,7 @@ export const caseStudies = {
         },
 
         simulation: "hirelens",
-        simIntro: "Screen my own resume, or a made-up candidate, through the same stages HireLens runs. The assessment streams in field by field, and every claim points at the resume line behind it. Then try to break the pipeline, and run the eval harness yourself.",
+        simIntro: "Replay the run where HireLens scored my own resume 92 out of 100 for a real internship, or screen a made-up candidate through the same stages. The assessment streams in field by field, and every claim points at the resume line behind it. Then try to break the pipeline, and run the eval harness yourself.",
 
         incidents: [
             {

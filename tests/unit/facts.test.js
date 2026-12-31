@@ -27,14 +27,17 @@ describe('FinSaathi says what its repo says', () => {
 
 describe('the HireLens simulation', () => {
     const schema = { verdict: 240, note: 240, strength: 120 };
-    test('starts with my own resume, and says the assessment is scripted', () => {
+    test('starts with my own resume and its real result', () => {
         expect(candidates[0]).toMatchObject({ id: 'harsh', name: 'Harsh' });
-        expect(candidates[0].evalCase).toMatch(/scripted/i);
+        expect(candidates[0]).toMatchObject({ real: true, analysis: { fitScore: 92 } });
+        expect(candidates.filter((c) => c.real)).toHaveLength(1);
+        // What it retrieved isn't in the video, so the page must not make it up
+        expect(candidates[0].retrieved).toBeUndefined();
         expect(JSON.stringify(candidates)).not.toMatch(/ronak/i);
     });
     test('every citation exists, and every answer fits the real schema and rule', () => {
-        const jd = job.lines.map((l) => l.id);
-        candidates.forEach(({ id, lines, analysis: a }) => {
+        candidates.forEach(({ id, lines, job: posting, analysis: a }) => {
+            const jd = (posting ?? job).lines.map((l) => l.id);
             const own = lines.map((l) => l.id);
             [...a.gaps, ...a.strengths, ...a.interviewQuestions].forEach(({ cites }) => {
                 cites.jd.forEach((c) => expect(jd, id).toContain(c));
@@ -45,12 +48,6 @@ describe('the HireLens simulation', () => {
             a.strengths.forEach((s) => expect(s.text.length, id).toBeLessThanOrEqual(schema.strength));
             expect(consistencyIssues(a).issues, id).toEqual([]);
         });
-    });
-    test('my score is in the band the rubric gives a weakly shown core requirement', () => {
-        const { fitScore, gaps } = candidates[0].analysis;
-        expect(gaps.some((g) => g.severity === 'severe')).toBe(true);
-        expect(fitScore).toBeGreaterThanOrEqual(40);
-        expect(fitScore).toBeLessThanOrEqual(64);
     });
     test('no em dashes in what visitors read', () => {
         const page = readFileSync('src/simulations/HireLensSim.jsx', 'utf8');

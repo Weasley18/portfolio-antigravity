@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { AlertTriangle, Braces, Check, FileText, Play, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import usePlayback from '../usePlayback';
 import { Eyebrow } from '../SimFrame';
-import { candidates, consistencyIssues, fieldOrder, job, pipeline, skillAliases } from './data';
+import { candidates, consistencyIssues, fieldOrder, job as demoJob, pipeline, skillAliases } from './data';
 
 const STAGE_GAP = 480;
 const FIELD_GAP = 520;
@@ -109,6 +109,7 @@ export default function ScreenPanel() {
 
     const candidate = candidates.find((c) => c.id === candidateId);
     const a = candidate.analysis;
+    const job = candidate.job ?? demoJob;
     const text = textOf(candidate);
     const skills = extractSkills(text);
     const keywordHits = job.lines.filter((l) => text.toLowerCase().includes(l.keyword));
@@ -153,7 +154,7 @@ export default function ScreenPanel() {
             {/* Documents */}
             <div className="flex min-w-0 flex-col gap-4">
                 <fieldset>
-                    <legend className="mb-2 text-[15px] font-bold text-text-secondary">Pick a resume (mine is real, the rest are made up)</legend>
+                    <legend className="mb-2 text-[15px] font-bold text-text-secondary">Pick a resume. Mine is real, and so is its result.</legend>
                     <div className="grid grid-cols-2 gap-2">
                         {candidates.map((c) => (
                             <button
@@ -183,8 +184,9 @@ export default function ScreenPanel() {
 
                 <div className="rounded-xl border border-border bg-bg-elevated p-4">
                     <p className="mb-2 flex items-center gap-2 text-[15px] font-bold">
-                        <FileText size={15} aria-hidden="true" /> Job description · {job.title}
+                        <FileText size={15} aria-hidden="true" /> {job.title}
                     </p>
+                    <p className="mb-2 text-[15px] text-text-secondary">{job.note}</p>
                     <ol className="flex list-none flex-col gap-0.5 p-0">
                         {job.lines.map((l) => (
                             <DocLine key={l.id} line={l} lit={lit(l.id)} />
@@ -212,7 +214,7 @@ export default function ScreenPanel() {
                         const state = stage > i ? 'done' : stage === i ? 'active' : 'idle';
                         let detail = null;
                         if (state !== 'idle') {
-                            if (p.id === 'browser') detail = `${text.length.toLocaleString()} characters of text sent. The PDF stays on the device.`;
+                            if (p.id === 'browser' && !candidate.real) detail = `${text.length.toLocaleString()} characters of text sent. The PDF stays on the device.`;
                             if (p.id === 'api') detail = 'Access token kept in memory only. The documents expire in 15 minutes.';
                             if (p.id === 'queue') detail = 'Job picked up. First attempt, 60 seconds to spend.';
                             if (p.id === 'skills')
@@ -225,7 +227,7 @@ export default function ScreenPanel() {
                                         ))}
                                     </span>
                                 );
-                            if (p.id === 'rag')
+                            if (p.id === 'rag' && candidate.retrieved)
                                 detail = (
                                     <ul className="flex list-none flex-col gap-0.5 p-0">
                                         {candidate.retrieved.map((r) => (
