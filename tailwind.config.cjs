@@ -20,7 +20,7 @@ module.exports = {
         extend: {
             fontFamily: {
                 sans: ['"Onest Variable"', 'Onest', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
-                display: ['"Unbounded Variable"', 'Unbounded', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+                display: ['"Mona Sans Variable"', '"Mona Sans"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
                 mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
             },
             colors: {
@@ -53,6 +53,8 @@ module.exports = {
                     coolSoft: 'var(--accent-tint)',
                 },
                 tint: 'var(--tint)',
+                'accent-tint': 'var(--accent-tint)',
+                'ok-tint': 'var(--ok-tint)',
                 ok: token('--ok'),
                 warn: token('--warn'),
                 sage: token('--ok'),

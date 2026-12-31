@@ -17,7 +17,7 @@ export const failures = {
                     { at: 'rag', text: 'The LLM provider answers 503.', tone: 'bad' },
                     { at: 'queue', text: 'BullMQ waits 5 seconds and retries once.', tone: 'warn' },
                     { at: 'rag', text: 'Still 503, so the job fails.', tone: 'bad' },
-                    { at: 'redis', text: 'The résumé and job description are deleted straight away.' },
+                    { at: 'redis', text: 'The resume and job description are deleted straight away.' },
                 ],
                 outcome: { tone: 'warn', title: 'A clean failure', body: 'You see an error, not a spinner that never ends. The log keeps the reason and the time, never the documents.' },
             },

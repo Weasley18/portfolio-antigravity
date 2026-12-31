@@ -8,7 +8,10 @@ const Tally = ({ slug, className = '' }) => {
     const [, , w, h] = tally.shape.box;
     return (
         <figure className={`max-w-4xl ${className}`}>
-            <Swarm shape={tally.shape} className="-ml-[4%] w-full" style={{ aspectRatio: `${w} / ${h}`, maxWidth: `${Math.round((13 * w) / h)}rem` }} />
+            <div style={{ maxWidth: `${Math.round((13 * w) / h)}rem` }}>
+                {/* Wider than the column by the room the dots leave, so the first square lines up with the text */}
+                <Swarm shape={tally.shape} className="-ml-[4.35%] w-[108.7%]" style={{ aspectRatio: `${w} / ${h}` }} />
+            </div>
             <figcaption className="mt-5 max-w-prose leading-relaxed text-muted">{tally.text}</figcaption>
         </figure>
     );

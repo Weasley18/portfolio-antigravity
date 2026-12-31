@@ -127,7 +127,7 @@ export function createShootout(canvas, { onResult, reduced }) {
         ctx.roundRect(-19, -20, 38, 50, 9);
         ctx.fill();
         ctx.fillStyle = LINE;
-        ctx.font = '600 20px "Archivo Variable", sans-serif';
+        ctx.font = '700 expanded 20px "Mona Sans Variable", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('1', 0, 12);
         ctx.fillStyle = SKIN;

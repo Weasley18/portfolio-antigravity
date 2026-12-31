@@ -2,14 +2,12 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Github, PlayCircle } from 'lucide-react';
 import { buttonClass } from '../../lib/buttonClass';
 import { shapes } from '../../lib/swarm/shapes';
-import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import Swarm from '../ui/Swarm';
 import StickerTag from '../ui/StickerTag';
 
 /** The dots arrive with the visitor, as the project's own shape. */
-const CaseStudyHero = ({ slug, title, tagline, role, timeline, tags = [], links = {}, illustration }) => {
-    const reduced = usePrefersReducedMotion();
-    return (
+const CaseStudyHero = ({ slug, title, tagline, role, timeline, tags = [], links = {}, onWatch, illustration }) => (
+
         <header className="pb-8">
             <Link to="/work" className="mb-6 inline-flex min-h-[44px] items-center gap-2 font-bold underline-offset-4 hover:underline">
                 <ArrowLeft size={18} aria-hidden="true" />
@@ -40,7 +38,7 @@ const CaseStudyHero = ({ slug, title, tagline, role, timeline, tags = [], links 
                         </div>
                     </dl>
 
-                    {(links.github || links.demo || links.video) && (
+                    {(links.github || links.demo || onWatch) && (
                         <div className="flex flex-wrap gap-3">
                             {links.demo && (
                                 <a href={links.demo} target="_blank" rel="noreferrer" className={buttonClass('solid')}>
@@ -48,14 +46,10 @@ const CaseStudyHero = ({ slug, title, tagline, role, timeline, tags = [], links 
                                     Live demo
                                 </a>
                             )}
-                            {links.video && (
-                                <button
-                                    type="button"
-                                    onClick={() => document.getElementById('watch')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' })}
-                                    className={buttonClass(links.demo ? 'outline' : 'solid')}
-                                >
+                            {onWatch && (
+                                <button type="button" onClick={onWatch} className={buttonClass(links.demo ? 'outline' : 'solid')}>
                                     <PlayCircle size={17} aria-hidden="true" />
-                                    Watch the demo
+                                    Watch the video
                                 </button>
                             )}
                             {links.github && (
@@ -70,7 +64,6 @@ const CaseStudyHero = ({ slug, title, tagline, role, timeline, tags = [], links 
                 <div className="w-full min-w-0">{illustration}</div>
             </div>
         </header>
-    );
-};
+);
 
 export default CaseStudyHero;

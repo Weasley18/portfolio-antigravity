@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useParams, useLocation } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
 import { caseStudies, projects } from '../data';
@@ -6,6 +6,7 @@ import { failures } from '../data/failures';
 import { depthStore } from '../lib/stores';
 import { shortForm } from '../lib/shortForm';
 import useHydrated from '../lib/useHydrated';
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import NotFound from './NotFound';
 import DepthControl from '../components/case-study/DepthControl';
 import PillLink from '../components/ui/PillLink';
@@ -39,7 +40,7 @@ const SIMS = {
 
 // One suggestion at the end of a case study, picked to follow from it
 const NEXT_STEP = {
-    hirelens: { text: 'HireLens checks a résumé against a job. You can check me against yours.', to: '/fit', label: 'Do I fit your role?' },
+    hirelens: { text: 'HireLens checks a resume against a job. You can check me against yours.', to: '/fit', label: 'Do I fit your role?' },
     'the-docket': { text: 'I put myself on trial in the same format. You are the jury.', to: '/trial', label: 'Open the court' },
 };
 
@@ -72,7 +73,7 @@ const renderHero = (hero) => {
             return <ArchitectureDiagram rows={hero.rows} />;
         case 'phone':
             return (
-                <PhoneFrame>
+                <PhoneFrame title="DHENU">
                     {hero.messages.map((message, i) => (
                         <ChatBubble key={i} {...message} />
                     ))}
@@ -99,6 +100,13 @@ const Study = ({ slug, study }) => {
     const { hash } = useLocation();
     const hydrated = useHydrated();
     const depth = useSyncExternalStore(depthStore.subscribe, depthStore.get, depthStore.getServer);
+    const reduced = usePrefersReducedMotion();
+    const [watching, setWatching] = useState(false);
+    const screen = useRef(null);
+    const watch = () => {
+        setWatching(true);
+        screen.current.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    };
 
     // A link to a section that this depth hides opens the depth that shows it
     useEffect(() => {
@@ -140,24 +148,32 @@ const Study = ({ slug, study }) => {
                 timeline={study.timeline}
                 tags={study.tags}
                 links={study.links}
+                onWatch={study.video && watch}
                 illustration={renderHero(study.hero)}
             />
 
-            {/* Jump bar */}
-            <div className="sticky top-16 z-20 -mx-4 flex flex-col gap-x-6 gap-y-1 border-y-[3px] border-ink bg-bg px-4 py-2 sm:-mx-6 sm:px-6 md:-mx-10 md:px-10 lg:flex-row lg:items-center lg:justify-between print:hidden">
-                <nav aria-label="On this page" className="-mx-1 flex gap-1 overflow-x-auto [scrollbar-width:none]">
-                    {sections.map((sec) => (
-                        <a key={sec.id} href={`#${sec.id}`} className="group flex min-h-[44px] shrink-0 items-center px-2.5 font-semibold hover:text-accent">
-                            <span className="decoration-2 underline-offset-4 group-hover:underline">{sec.label}</span>
-                        </a>
-                    ))}
-                </nav>
+            {/* How much to read, and where to jump. On small screens only the links stay in view. */}
+            <div className="mb-3 mt-8 lg:hidden print:hidden">
                 <DepthControl depth={depth} />
+            </div>
+            <div className="bleed sticky top-16 z-20 border-y-[3px] border-ink bg-bg print:hidden">
+                <div className="mx-auto flex max-w-[82rem] items-center justify-between gap-x-6 px-4 py-1 sm:px-6 md:px-10 lg:py-2">
+                    <nav aria-label="On this page" className="-mx-2.5 flex gap-1 overflow-x-auto [scrollbar-width:none]">
+                        {sections.map((sec) => (
+                            <a key={sec.id} href={`#${sec.id}`} className="group flex min-h-[44px] shrink-0 items-center px-2.5 font-semibold hover:text-accent">
+                                <span className="decoration-2 underline-offset-4 group-hover:underline">{sec.label}</span>
+                            </a>
+                        ))}
+                    </nav>
+                    <div className="hidden lg:block">
+                        <DepthControl depth={depth} />
+                    </div>
+                </div>
             </div>
 
             {/* Overview: problem + stats, video beside it */}
             <CaseStudySection id="overview" title="Overview">
-                <div className={`grid gap-6 lg:gap-10 ${study.video ? 'lg:grid-cols-2' : ''} items-start`}>
+                <div className={study.video ? 'grid items-start gap-6 lg:grid-cols-2 lg:gap-12' : ''}>
                     <div className={study.video ? '' : 'grid gap-x-14 lg:grid-cols-[1fr_1.25fr]'}>
                         {study.villain && (
                             <p className="mb-6 title-section">
@@ -165,18 +181,18 @@ const Study = ({ slug, study }) => {
                                 {study.villain}
                             </p>
                         )}
-                        <p data-min="5min" className="mb-8 max-w-prose leading-relaxed text-muted">
+                        <p data-min="5min" className="max-w-prose leading-relaxed text-muted">
                             {study.problem}
                         </p>
-                        <div className={study.video ? '' : 'lg:col-span-2'}>
-                            <ResultsGrid results={study.results} compact />
-                        </div>
                     </div>
                     {study.video && (
-                        <div id="watch" data-min="5min" className="scroll-mt-40 lg:sticky lg:top-36 print:hidden">
-                            <ProjectVideo video={study.video} title={study.title} />
+                        <div id="watch" ref={screen} className="print:hidden">
+                            <ProjectVideo video={study.video} playing={watching} onPlay={() => setWatching(true)} />
                         </div>
                     )}
+                </div>
+                <div className="mt-8 md:mt-10">
+                    <ResultsGrid results={study.results} compact />
                 </div>
                 <Tally slug={slug} className="mt-12 md:mt-16" />
             </CaseStudySection>
@@ -198,7 +214,7 @@ const Study = ({ slug, study }) => {
                 <CaseStudySection id="architecture" min="5min" title="Architecture" aside={study.exploded ? 'Each row is one tier. The request comes in at the top.' : null}>
                     {(() => {
                         const diagram = study.exploded ? (
-                            <LayerStack parts={study.exploded.parts} caption={study.exploded.caption} failures={failures[slug]} />
+                            <LayerStack tiers={study.exploded.tiers} caption={study.exploded.caption} failures={failures[slug]} />
                         ) : (
                             diagramRows && <ArchitectureDiagram rows={diagramRows} />
                         );
@@ -287,7 +303,7 @@ const Study = ({ slug, study }) => {
 
             <CaseStudySection id="lessons" title="Lessons">
                 <div className="grid lg:grid-cols-[1.4fr_1fr] gap-8 items-start">
-                    {study.lessons ? (
+                    {study.lessons?.length > 1 ? (
                         <ol className="space-y-4">
                             {study.lessons.map((l, i) => (
                                 <li key={i} data-min={i === 0 ? undefined : '5min'} className="flex gap-4">
@@ -297,7 +313,7 @@ const Study = ({ slug, study }) => {
                             ))}
                         </ol>
                     ) : (
-                        study.annotation && <AnnotationText>{study.annotation.text}</AnnotationText>
+                        (study.lessons || study.annotation) && <AnnotationText>{study.lessons?.[0] ?? study.annotation.text}</AnnotationText>
                     )}
                     {study.stack && (
                         <div data-min="5min" className="rounded-xl bg-card p-5">

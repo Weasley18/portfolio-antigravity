@@ -53,7 +53,7 @@ describe('palette', () => {
     test('finds pages, projects, skills and actions', () => {
         expect(searchPalette('secpipe')[0].label).toBe('SecPipe');
         expect(searchPalette('redis')[0].label).toBe('Redis');
-        expect(searchPalette('cv')[0].label).toBe('Open résumé');
+        expect(searchPalette('cv')[0].label).toBe('Open resume');
         expect(searchPalette('dark')[0].label).toBe('Switch theme');
     });
     test('skills stay out of the empty list', () => {

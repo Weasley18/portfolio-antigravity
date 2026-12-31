@@ -48,7 +48,7 @@ Set `CHROME_PATH` to use a browser Playwright didn't install.
 - **Words the fit check understands:** `src/lib/fit/dictionary.js`.
 - **The trial script:** `src/data/trial.js`. Tests check that every factual line cites evidence.
 - **Link-preview images:** run `npm run og` after changing a tagline, and commit `public/og`.
-- **A demo video on the site itself:** put it in `public/videos/` under the name in the case study's `video.file`.
+- **A project video:** add it to `src/data/videos.js`, with a thumbnail in `public/videos/`. To play it from the site instead of Google Drive, put the MP4 next to its thumbnail under the name in `file`.
 
 ## How the swarm works
 

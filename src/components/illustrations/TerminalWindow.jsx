@@ -11,13 +11,13 @@ const TONE_CLASSES = {
  * cursor on the final line. Used as RedRetail's hero.
  */
 const TerminalWindow = ({ title, lines = [] }) => (
-    <div className="rounded-lg border border-case-line bg-case text-case-ink overflow-hidden">
+    <div className="overflow-hidden bg-case text-case-ink">
         <div className="flex items-center gap-2 px-4 py-3 border-b border-case-line">
             <span className="font-mono text-xs text-case-muted truncate">{title}</span>
         </div>
-        <pre tabIndex={0} role="region" aria-label={title} className="px-4 md:px-5 py-4 overflow-x-auto text-[13px] md:text-sm leading-relaxed font-mono">
+        <pre className="whitespace-pre-wrap break-words px-4 py-4 font-mono text-[13px] leading-relaxed md:px-5 md:text-sm">
             {lines.map((line, i) => (
-                <div key={i} className={TONE_CLASSES[line.tone] || TONE_CLASSES.plain}>
+                <div key={i} className={`pl-[4ch] -indent-[4ch] ${TONE_CLASSES[line.tone] || TONE_CLASSES.plain}`}>
                     {line.text || " "}
                     {i === lines.length - 1 && (
                         <span className="blinking-cursor text-white">▍</span>

@@ -18,7 +18,7 @@ const Experience = () => {
                 <CareerTabs />
             </PageHeader>
 
-            {/* The tab row's rule doubles as the ledger's top rule */}
+            {/* The tab row’s rule doubles as the ledger’s top rule */}
             <Timeline items={experience} topRule={false} />
 
             <section id="education" className="scroll-mt-10 pt-14 md:pt-16">

@@ -121,7 +121,7 @@ export default function Courtroom() {
 
             <div className="flex border-b border-border bg-card">
                 <Bench side="prosecution" speaking={last?.by === 'prosecution'} />
-                <Swarm shape={TILT[verdict ? state.verdict : last?.by] ?? TILT.level} want={phase !== 'charge'} className="my-3 h-14 w-24 shrink-0 self-center md:h-20 md:w-36" />
+                <Swarm shape={TILT[verdict ? state.verdict : last?.by] ?? TILT.level} auto={phase !== 'charge'} want={phase !== 'charge'} grain={34} className="my-3 h-14 w-24 shrink-0 self-center md:h-20 md:w-36" />
                 <Bench side="defence" speaking={last?.by === 'defence'} />
             </div>
 

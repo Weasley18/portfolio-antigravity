@@ -15,13 +15,13 @@ export default function HireLensSim() {
     return (
         <SimFrame
             title="HireLens, step by step"
-            label="SCRIPTED REPLAY · REAL PIPELINE AND EVAL RESULTS"
+            label="Scripted replay, real pipeline and eval results"
             tabs={tabs}
             active={tab}
             onTab={setTab}
             footer={
                 <>
-                    The first resume is my own. The other three are made up. All four assessments are written for this page, following the real schema and scoring rubric. The pipeline, failure handling and
+                    The first resume is my own. The other three are made up. All four assessments are written for this page, following the real schema and scoring rubric, and the job asks for three years of experience I don’t have. In the video above, the real HireLens scores this resume 92 against an internship. The pipeline, failure handling and
                     eval numbers come from the HireLens repo. Try the real thing at{' '}
                     <a href="https://thehirelens.netlify.app" target="_blank" rel="noreferrer" className="font-bold text-text-primary">
                         thehirelens.netlify.app

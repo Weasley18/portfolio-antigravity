@@ -56,7 +56,7 @@ export default function LinePanel() {
                     )}
                 </div>
                 <div ref={list} role="log" aria-label="Transcript" tabIndex={0} className="h-72 overflow-y-auto rounded-lg border border-border bg-bg-elevated p-5 text-lg leading-relaxed">
-                    {!state.spoken && <p className="text-base text-text-secondary">The transcript appears here. Dark text is saved. Grey text is still a guess.</p>}
+                    {!state.spoken && <p className="text-base text-text-secondary">The transcript appears here. Solid text is saved. Faint text is still a guess.</p>}
                     {state.items.map((item) =>
                         item.gap ? (
                             <p key={item.id} className="my-2 rounded-md bg-accent-tint px-3 py-2 font-mono text-sm text-accent">
@@ -95,8 +95,8 @@ export default function LinePanel() {
                 </div>
                 <div>
                     <Eyebrow>Audio waiting in the browser</Eyebrow>
-                    <div className="h-3 overflow-hidden rounded-full bg-bg-elevated" role="meter" aria-label="Audio waiting in the browser, in seconds" aria-valuemin={0} aria-valuemax={KEEP} aria-valuenow={Math.round(Math.min(held, KEEP))}>
-                        <div className={`h-full rounded-full ${held >= KEEP ? 'bg-accent' : 'bg-link'}`} style={{ width: `${Math.min(100, (held / KEEP) * 100)}%` }} />
+                    <div className="h-4 overflow-hidden border-2 border-ink" role="meter" aria-label="Audio waiting in the browser, in seconds" aria-valuemin={0} aria-valuemax={KEEP} aria-valuenow={Math.round(Math.min(held, KEEP))}>
+                        <div className={`h-full ${held >= KEEP ? 'bg-accent' : 'bg-link'}`} style={{ width: `${Math.min(100, (held / KEEP) * 100)}%` }} />
                     </div>
                     <p className="mt-2 text-sm text-text-secondary">
                         <span className="tnum">{Math.round(Math.min(held, KEEP))} s</span> not saved yet. It can hold {KEEP} s, counted from the last saved sentence.

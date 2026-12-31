@@ -9,20 +9,20 @@ import Swarm from '../ui/Swarm';
 
 const STEP_TEXT = { bad: 'text-accent', warn: 'text-warn', good: 'text-ok' };
 const STEP_MS = 950;
+// Three side by side don't fit on a phone
+const ACROSS = { 1: '', 2: 'grid-cols-2', 3: 'sm:grid-cols-3' };
 
 /**
- * A layered architecture diagram: the request enters at the top layer and
- * each row below is one tier of the system. Built from a case study's
- * `exploded.parts` (grouped by `stage`, top stage first).
+ * A layered architecture diagram: the request enters at the top and each row
+ * is one tier of the system. Built from a case study's `exploded.tiers`.
  *
  * Parts with an entry in `failures` can be broken. The steps then light up
  * the part they happen in. The dots are the request: they travel to that part,
  * fly apart where it fails, and end as a tick or a warning. With reduced motion
  * the whole list shows at once.
  */
-const LayerStack = ({ parts = [], caption, failures = {} }) => {
+const LayerStack = ({ tiers = [], caption, failures = {} }) => {
     const reduced = usePrefersReducedMotion();
-    const stages = [...new Set(parts.map((p) => p.stage))].sort((a, b) => a - b);
     const breakable = Object.keys(failures).length > 0;
     const [picked, setPicked] = useState(null); // part id
     const [mode, setMode] = useState(null); // failure
@@ -74,20 +74,17 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
     return (
         <figure className="relative mt-16 border-t-[3px] border-ink bg-card p-4 pt-8 md:mt-20 md:p-6 md:pt-10">
             <div ref={request} className="pointer-events-none absolute -top-12 right-4 z-10 h-20 w-20 md:-top-14 md:right-6 md:h-24 md:w-24">
-                <Swarm shape={shape} want={Boolean(mode)} className="h-full" />
+                <Swarm shape={shape} want={Boolean(mode)} grain={18} className="h-full" />
             </div>
             <ol ref={list} className="flex flex-col gap-3">
-                {stages.map((stage, i) => {
-                    const row = parts.filter((p) => p.stage === stage).sort((a, b) => a.pos[0] - b.pos[0]);
-                    return (
+                {tiers.map((row, i) => (
                         <motion.li
-                            key={stage}
+                            key={i}
                             initial={reduced ? false : { opacity: 0, y: 8 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-40px' }}
                             transition={{ duration: 0.35, ease: EASE_OUT, delay: i * 0.08 }}
-                            className="grid gap-2"
-                            style={{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}
+                            className={`grid gap-2 ${ACROSS[row.length]}`}
                         >
                             {row.map((part) => {
                                 const can = Boolean(failures[part.id]);
@@ -117,15 +114,14 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                                 );
                             })}
                         </motion.li>
-                    );
-                })}
+                ))}
             </ol>
 
             {breakable && (
                 <div ref={panel} className="js-only mt-5" aria-live="polite">
                     {!picked && (
-                        <p className="flex items-center gap-2 text-muted">
-                            <Zap size={14} aria-hidden="true" className="shrink-0" /> Press a part with this mark to break it. The dots are the request, so watch where they go.
+                        <p className="flex gap-2 text-muted">
+                            <Zap size={15} aria-hidden="true" className="mt-[0.3em] shrink-0" /> Press a part with this mark to break it. The dots are the request, so watch where they go.
                         </p>
                     )}
                     {picked && (
@@ -175,7 +171,7 @@ const LayerStack = ({ parts = [], caption, failures = {} }) => {
                     )}
                 </div>
             )}
-            {caption && <figcaption className="mt-4 text-[15px] text-muted">{caption}. Request path runs top to bottom.</figcaption>}
+            {caption && <figcaption className="sr-only">{caption}</figcaption>}
         </figure>
     );
 };

@@ -10,7 +10,7 @@ const CAREER_PAGES = [
 const CareerTabs = ({ className = '' }) => {
     const { pathname } = useLocation();
     return (
-        <nav aria-label="Career pages" className={`-m-1 flex max-w-full gap-2 overflow-x-auto p-1 ${className}`}>
+        <nav aria-label="Career pages" className={`flex max-w-full gap-1.5 sm:gap-2 ${className}`}>
             {CAREER_PAGES.map((p) => {
                 const on = pathname.startsWith(p.to);
                 return (
@@ -18,7 +18,7 @@ const CareerTabs = ({ className = '' }) => {
                         key={p.to}
                         to={p.to}
                         aria-current={on ? 'page' : undefined}
-                        className={`press ${on ? 'press-solid' : ''} inline-flex h-11 shrink-0 items-center px-4 font-semibold`}
+                        className={`press ${on ? 'press-solid' : ''} inline-flex h-11 flex-auto items-center justify-center px-1 text-[clamp(0.75rem,3.75vw,1rem)] font-semibold sm:flex-none sm:px-4`}
                     >
                         {p.label}
                     </Link>

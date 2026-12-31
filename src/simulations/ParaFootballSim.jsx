@@ -140,7 +140,7 @@ function Board() {
                     </div>
                     <table className="w-full text-left text-sm">
                         <thead>
-                            <tr className="font-mono text-[11px] uppercase text-text-secondary">
+                            <tr className="text-sm font-semibold text-text-secondary">
                                 <th className="py-1 font-bold"> </th>
                                 {TEAMS.map((t, i) => (
                                     <th key={t.name} className="py-1 font-bold">
@@ -193,7 +193,7 @@ function RealGame({ url }) {
                 {loaded ? (
                     <iframe src={url} title="Para Football, a 3D Kolkata street football game" className="absolute inset-0 h-full w-full" allow="autoplay; fullscreen; gamepad" />
                 ) : (
-                    <div className="halftone-accent absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
+                    <div className="absolute bg-case inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
                         <p className="font-display text-4xl font-extrabold text-white" style={{ textShadow: '4px 4px 0 #111' }}>
                             Para Football
                         </p>
@@ -216,7 +216,7 @@ export default function ParaFootballSim({ mission }) {
     return (
         <SimFrame
             title="Watch the CPU think"
-            label="REAL TIERS AND RULES · TOP-DOWN PORT"
+            label="Real tiers and rules, seen from above"
             tabs={tabs}
             active={tab}
             onTab={setTab}

@@ -20,7 +20,7 @@ describe('FinSaathi says what its repo says', () => {
         expect(copy).not.toMatch(/bullmq|\bmcp\b|background jobs|12 indian/i);
     });
     test('failures point at parts that are in the diagram', () => {
-        const parts = caseStudies.finsaathi.exploded.parts.map((p) => p.id);
+        const parts = caseStudies.finsaathi.exploded.tiers.flat().map((p) => p.id);
         Object.entries(failures.finsaathi).forEach(([id, list]) => [id, ...list.flatMap((f) => f.steps.map((s) => s.at))].forEach((at) => expect(parts).toContain(at)));
     });
 });

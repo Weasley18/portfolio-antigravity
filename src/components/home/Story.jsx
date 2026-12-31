@@ -20,7 +20,11 @@ const Story = () => {
         const wide = window.matchMedia('(min-width: 1024px)').matches;
         const watch = new IntersectionObserver((seen) => seen.forEach((e) => e.isIntersecting && setActive(Number(e.target.dataset.i))), { rootMargin: wide ? '-48% 0px -48% 0px' : '-68% 0px -28% 0px' });
         list.current.querySelectorAll('li').forEach((li) => watch.observe(li));
-        return () => watch.disconnect();
+        // Above the list the first project is next, however far the visitor jumped.
+        // The margin counts everything already scrolled past as seen.
+        const above = new IntersectionObserver(([e]) => !e.isIntersecting && setActive(0), { rootMargin: '1000000px 0px 0px 0px' });
+        above.observe(list.current);
+        return () => [watch, above].forEach((w) => w.disconnect());
     }, []);
 
     return (

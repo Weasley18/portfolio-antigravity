@@ -15,7 +15,7 @@ export default function UnmaadSim() {
     return (
         <SimFrame
             title="Run the season again"
-            label="SAMPLE DATA · REAL ENGINE OUTPUT"
+            label="Sample data, real engine output"
             tabs={tabs}
             active={tab}
             onTab={setTab}

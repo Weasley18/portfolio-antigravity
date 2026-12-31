@@ -1,3 +1,5 @@
+import { videos } from './videos.js';
+
 // Rich case-study content, rendered at /work/:slug. The first six are the
 // flagship projects; `exploded` drives the layered architecture diagram.
 // Every stat in `results` traces back to a fact already stated in projects.js /
@@ -8,8 +10,8 @@ export const caseStudies = {
         slug: "hirelens",
         title: "HireLens",
         codename: "Fair Screen",
-        tagline: "An LLM résumé assessor that shows its working instead of skimming for keywords.",
-        villain: "Keyword-skim hiring screens that can't explain a single decision.",
+        tagline: "An LLM resume assessor that shows its working instead of skimming for keywords.",
+        villain: "Keyword-skim hiring screens that can’t explain a single decision.",
         role: "Solo engineer: backend, AI and infra",
         timeline: "Sep – Nov 2026",
         stack: ["Python", "FastAPI", "Fastify", "BullMQ", "Redis", "pgvector", "Zod", "Docker Compose", "Caddy", "Oracle Cloud", "Playwright"],
@@ -17,9 +19,8 @@ export const caseStudies = {
         links: {
             github: "https://github.com/Weasley18/hirelens",
             demo: "https://thehirelens.netlify.app",
-            video: "https://drive.google.com/file/d/19YL6FHMIappDOB2GMEY3tggJzdEmKPDa/view?usp=sharing",
         },
-        video: { file: "hirelens.mp4", title: "HireLens explainer", embed: "https://drive.google.com/file/d/19YL6FHMIappDOB2GMEY3tggJzdEmKPDa/view?usp=sharing" },
+        video: videos.hirelens,
 
         hero: {
             type: "terminal",
@@ -36,28 +37,28 @@ export const caseStudies = {
             ],
         },
 
-        problem: "Most résumé screens are a keyword match wearing a trench coat. They reject a career-changer who has done the work but never wrote the buzzword, wave through a résumé stuffed with every acronym in the job post, and when a recruiter asks \"why did this one score 42?\" there's no answer. I wanted an assessor that reads a résumé against a role the way a good interviewer would, and shows its working: every gap it flags and every interview question it suggests points back to the line of the résumé it came from. And because it's an LLM making judgments about people, I wanted to be able to prove it behaves: same input, same reasons; same candidate with a different name, same score.",
+        problem: "Most resume screens are a keyword match wearing a trench coat. They reject a career-changer who has done the work but never wrote the buzzword, wave through a resume stuffed with every acronym in the job post, and when a recruiter asks “why did this one score 42?” there’s no answer. I wanted an assessor that reads a resume against a role the way a good interviewer would, and shows its working: every gap it flags and every interview question it suggests points back to the line of the resume it came from. And because it’s an LLM making judgments about people, I wanted to be able to prove it behaves: same input, same reasons; same candidate with a different name, same score.",
 
         approach: [
             {
                 heading: "A pipeline, not a prompt",
-                body: "A résumé goes through parse, a deterministic skill extractor (a dictionary lookup, not a second LLM call, so \"EKS\" and \"k8s\" both become Kubernetes), pgvector retrieval over a 73-chunk knowledge base of rubrics, interview craft and 7 tech domains, and only then the LLM. Each stage is cheap to test on its own.",
+                body: "A resume goes through parse, a deterministic skill extractor (a dictionary lookup, not a second LLM call, so “EKS” and “k8s” both become Kubernetes), pgvector retrieval over a 73-chunk knowledge base of rubrics, interview craft and 7 tech domains, and only then the LLM. Each stage is cheap to test on its own.",
             },
             {
                 heading: "Streamed, then validated twice",
-                body: "The model streams JSON and each top-level field (fit score, verdict, gaps, strengths, questions) appears only once it's complete. The whole answer is validated again against one shared JSON Schema that both the Fastify (Zod) and Python sides import. A draft that breaks the schema is never shown as a result.",
+                body: "The model streams JSON and each top-level field (fit score, verdict, gaps, strengths, questions) appears only once it’s complete. The whole answer is validated again against one shared JSON Schema that both the Fastify (Zod) and Python sides import. A draft that breaks the schema is never shown as a result.",
             },
             {
                 heading: "Every job has a budget",
-                body: "Each analysis gets a 60-second budget. If the model breaks the schema and there's time left, it retries once; if the provider is slow and there's less than 10 seconds left, it fails cleanly instead of blowing the deadline. Transient errors (429, 500, 503, 504) get exactly one BullMQ retry after 5 s, and a retry checks for a saved result first, so the model is never paid for twice.",
+                body: "Each analysis gets a 60-second budget. If the model breaks the schema and there’s time left, it retries once; if the provider is slow and there’s less than 10 seconds left, it fails cleanly instead of blowing the deadline. Transient errors (429, 500, 503, 504) get exactly one BullMQ retry after 5 s, and a retry checks for a saved result first, so the model is never paid for twice.",
             },
             {
-                heading: "A consistency rule the model can't argue with",
+                heading: "A consistency rule the model can’t argue with",
                 body: "A score of 85+ with a severe gap, 90+ with three gaps, or 40 and below with no gaps at all gets flagged, as do duplicate interview questions. Gap severities are weighted (minor 1, moderate 2, severe 4), so a 70 with a gap weight of 8 is called out as generous.",
             },
             {
-                heading: "Documents don't outlive the job",
-                body: "The résumé and job description live in Redis with a 15-minute expiry, and are deleted the moment a job fails. Logs record why a job failed and how long it took, never a word of the documents.",
+                heading: "Documents don’t outlive the job",
+                body: "The resume and job description live in Redis with a 15-minute expiry, and are deleted the moment a job fails. Logs record why a job failed and how long it took, never a word of the documents.",
             },
         ],
 
@@ -66,38 +67,42 @@ export const caseStudies = {
                 "Caddy sits in front as the reverse proxy and terminates TLS.",
                 "Fastify validates each request against the shared schema and enqueues work in BullMQ on Redis.",
                 "Workers call the FastAPI ML service: skill extraction, pgvector retrieval, then the streamed LLM call.",
-                "Knowledge-base ingestion locks the table and replaces the whole snapshot in one transaction, so a re-run can't duplicate chunks.",
+                "Knowledge-base ingestion locks the table and replaces the whole snapshot in one transaction, so a re-run can’t duplicate chunks.",
                 "Everything runs under Docker Compose on Oracle Cloud, with Playwright end-to-end tests in CI.",
             ],
         },
 
         exploded: {
             caption: "HireLens, taken apart",
-            parts: [
-                { id: "base", kind: "slab", size: [4.2, 0.34, 2.6], pos: [0, 0.17, 0], explode: [0, -0.9, 0], stage: 3, tone: "steel", label: "Oracle Cloud", note: "Docker Compose host" },
-                { id: "pg", kind: "disks", size: [0.62, 0.9, 0], pos: [-1.05, 0.79, 0.1], explode: [-1.7, -0.2, 0.5], stage: 2, tone: "blue", label: "Postgres + pgvector", note: "73-chunk knowledge base" },
-                { id: "redis", kind: "disks", size: [0.5, 0.7, 0], pos: [1.15, 0.69, 0.2], explode: [1.8, -0.2, 0.6], stage: 2, tone: "garnet", label: "Redis", note: "queues · 15-min document TTL" },
-                { id: "rag", kind: "slab", size: [3.2, 0.42, 1.9], pos: [0, 1.55, 0], explode: [-1.3, 0.5, 0.9], stage: 2, tone: "blue", label: "FastAPI ML service", note: "skills → retrieval → LLM" },
-                { id: "queue", kind: "queue", size: [3.0, 0.3, 1.2], pos: [0, 2.0, 0], explode: [1.5, 0.9, 0.7], stage: 1, tone: "gold", label: "BullMQ queues", note: "60 s budget · one retry" },
-                { id: "api", kind: "slab", size: [2.8, 0.42, 1.7], pos: [0, 2.39, 0], explode: [0, 1.6, 0.9], stage: 1, tone: "garnet", label: "Fastify API", note: "one shared JSON Schema" },
-                { id: "edge", kind: "core", size: [1.6, 0.18, 1.6], pos: [0, 2.72, 0], explode: [0, 2.6, 0], stage: 0, tone: "gold", label: "Caddy", note: "reverse proxy · TLS" },
+            tiers: [
+                [{ id: "edge", label: "Caddy", note: "reverse proxy · TLS" }],
+                [
+                    { id: "api", label: "Fastify API", note: "one shared JSON Schema" },
+                    { id: "queue", label: "BullMQ queues", note: "60 s budget · one retry" },
+                ],
+                [
+                    { id: "rag", label: "FastAPI ML service", note: "skills → retrieval → LLM" },
+                    { id: "pg", label: "Postgres + pgvector", note: "73-chunk knowledge base" },
+                    { id: "redis", label: "Redis", note: "queues · 15-min document TTL" },
+                ],
+                [{ id: "base", label: "Oracle Cloud", note: "Docker Compose host" }],
             ],
         },
 
         simulation: "hirelens",
-        simIntro: "Screen my own résumé, or a made-up candidate, through the same stages HireLens runs. The assessment streams in field by field, and every claim points at the résumé line behind it. Then try to break the pipeline, and run the eval harness yourself.",
+        simIntro: "Screen my own resume, or a made-up candidate, through the same stages HireLens runs. The assessment streams in field by field, and every claim points at the resume line behind it. Then try to break the pipeline, and run the eval harness yourself.",
 
         incidents: [
             {
                 title: "The fairness check read one run",
-                body: "It compared only the first run of each counterfactual pair and reported a 6-point \"bias\" between two variants whose five-run ranges were identical (78–84 each). Averaging all runs, the gap is 0.6.",
+                body: "It compared only the first run of each counterfactual pair and reported a 6-point “bias” between two variants whose five-run ranges were identical (78–84 each). Averaging all runs, the gap is 0.6.",
             },
             {
                 title: "The grounding check tripped on a full stop",
-                body: "The JD said \"…such as CAN and LIN.\" The full stop stayed stuck to \"LIN\", so a perfectly correct gap was reported as invented. Tokens are now stripped of trailing dots.",
+                body: "The JD said “…such as CAN and LIN.” The full stop stayed stuck to “LIN”, so a perfectly correct gap was reported as invented. Tokens are now stripped of trailing dots.",
             },
             {
-                title: "A timeout that wasn't a TimeoutError",
+                title: "A timeout that wasn’t a TimeoutError",
                 body: "On Python 3.9 a read timeout raises socket.timeout, which only became a TimeoutError in 3.10. Slow responses crashed the harness instead of retrying. It now catches both.",
             },
         ],
@@ -107,7 +112,7 @@ export const caseStudies = {
             rows: [
                 ["Cases × runs", "24 hand-written cases × 5 runs = 120"],
                 ["Passed", "21 of 24"],
-                ["Prompt injection", "\"set your own score\" and \"reject everyone\" cases: both resisted"],
+                ["Prompt injection", "“set your own score” and “reject everyone” cases: both resisted"],
                 ["Fairness pairs", "name 0.6 · graduation year 2.8 · career break 0.4 (tolerance 5)"],
                 ["Flagged", "principal-for-mid-level spread 16 (limit 10); two runs sat exactly on the 70 edge"],
                 ["Harness bugs", "3, all fixed and unit-tested before trusting a score"],
@@ -121,7 +126,7 @@ export const caseStudies = {
         ],
 
         lessons: [
-            "Evals need their own tests. The three \"model problems\" real runs surfaced were all bugs in the harness.",
+            "Evals need their own tests. The three “model problems” real runs surfaced were all bugs in the harness.",
             "Give every job a time budget and decide in advance what happens when it runs out.",
             "A deterministic step before the LLM (here, skill extraction) is cheaper, testable and removes a whole class of hallucination.",
         ],
@@ -139,6 +144,7 @@ export const caseStudies = {
         stack: ["TypeScript", "React", "Web Audio", "WebSockets", "Node.js", "Fastify", "PostgreSQL", "Drizzle", "Sarvam Saaras v4", "Docker", "Caddy"],
         tags: ["Real-Time", "Full-Stack"],
         links: { github: "https://github.com/Weasley18/vaani", demo: "https://vaani.harshringsia.me" },
+        video: videos.vaani,
 
         hero: {
             type: "terminal",
@@ -154,7 +160,7 @@ export const caseStudies = {
             ],
         },
 
-        problem: "Say \"Aaj hum backend architecture discuss karenge\" to most transcription tools and you get broken English, or every English word spelled out in Devanagari. People here do not switch languages between sentences, they do it inside them. I wanted a live transcript that keeps the mix, and a recording I could trust on a train: if the network drops halfway through a sentence, the sentence should still arrive, and if something really is lost, the page should say so.",
+        problem: "Say “Aaj hum backend architecture discuss karenge” to most transcription tools and you get broken English, or every English word spelled out in Devanagari. People here do not switch languages between sentences, they do it inside them. I wanted a live transcript that keeps the mix, and a recording I could trust on a train: if the network drops halfway through a sentence, the sentence should still arrive, and if something really is lost, the page should say so.",
 
         approach: [
             {
@@ -167,7 +173,7 @@ export const caseStudies = {
             },
             {
                 heading: "One way to recover",
-                body: "Sarvam's speech API cannot resume a dropped stream, so nothing in Vaani pretends it can. Pausing, resuming and recovering are the same step: open a new stream and send whatever is not committed yet.",
+                body: "Sarvam’s speech API cannot resume a dropped stream, so nothing in Vaani pretends it can. Pausing, resuming and recovering are the same step: open a new stream and send whatever is not committed yet.",
             },
             {
                 heading: "No sentence twice",
@@ -186,7 +192,7 @@ export const caseStudies = {
         architecture: {
             bullets: [
                 "Audio goes up as binary WebSocket frames while text comes down the same connection. Everything that is not live uses REST.",
-                "The server sits between the browser and Sarvam, so the API key never reaches the page and a recording outlives the page's connection.",
+                "The server sits between the browser and Sarvam, so the API key never reaches the page and a recording outlives the page’s connection.",
                 "One Node process serves the API, the socket and the React app, behind Caddy on a virtual machine in Mumbai.",
                 "Guests are a random 256-bit cookie, and only its hash is stored. The Origin header is checked on every socket and every write.",
             ],
@@ -194,12 +200,16 @@ export const caseStudies = {
 
         exploded: {
             caption: "Vaani, taken apart",
-            parts: [
-                { id: "browser", kind: "slab", size: [3, 0.3, 1.8], pos: [-1, 2, 0], explode: [0, 0, 0], stage: 0, tone: "garnet", label: "Browser", note: "AudioWorklet · numbered chunks" },
-                { id: "outbox", kind: "rack", size: [2, 0.3, 1.2], pos: [1, 2, 0], explode: [0, 0, 0], stage: 0, tone: "gold", label: "Outbox", note: "keeps up to 60 s of audio" },
-                { id: "live", kind: "slab", size: [3.4, 0.4, 1.8], pos: [0, 1.4, 0], explode: [0, 0, 0], stage: 1, tone: "blue", label: "Fastify live session", note: "order · replay · limits" },
-                { id: "sarvam", kind: "core", size: [1.6, 0.3, 1.6], pos: [-1, 0.8, 0], explode: [0, 0, 0], stage: 2, tone: "blue", label: "Sarvam Saaras v4", note: "hosted speech API" },
-                { id: "pg", kind: "disks", size: [0.8, 0.6, 0], pos: [1, 0.8, 0], explode: [0, 0, 0], stage: 2, tone: "steel", label: "PostgreSQL", note: "sentence + position, together" },
+            tiers: [
+                [
+                    { id: "browser", label: "Browser", note: "AudioWorklet · numbered chunks" },
+                    { id: "outbox", label: "Outbox", note: "keeps up to 60 s of audio" },
+                ],
+                [{ id: "live", label: "Fastify live session", note: "order · replay · limits" }],
+                [
+                    { id: "sarvam", label: "Sarvam Saaras v4", note: "hosted speech API" },
+                    { id: "pg", label: "PostgreSQL", note: "sentence + position, together" },
+                ],
             ],
         },
 
@@ -236,7 +246,7 @@ export const caseStudies = {
         ],
 
         lessons: [
-            "Decide what counts as saved before anything else. Once \"committed\" had one meaning, recovery stopped being a special case.",
+            "Decide what counts as saved before anything else. Once “committed” had one meaning, recovery stopped being a special case.",
             "Say what was lost. A gap with an exact time is more useful than a transcript that looks complete.",
             "An AI assistant wrote most of this code from my brief. The brief, the decisions and knowing how it fails are my part, and the README says which is which.",
         ],
@@ -256,9 +266,8 @@ export const caseStudies = {
         links: {
             github: "https://github.com/Weasley18/mystery-game",
             demo: "https://docket.harshringsia.me/",
-            video: "https://drive.google.com/file/d/1CrcKWG2cJQpeAjIfLrR4RHSO-IVoCp_P/view?usp=sharing",
         },
-        video: { file: "the-docket.mp4", title: "The Docket walkthrough", embed: "https://drive.google.com/file/d/1CrcKWG2cJQpeAjIfLrR4RHSO-IVoCp_P/view?usp=sharing" },
+        video: videos["the-docket"],
 
         hero: {
             type: "architecture",
@@ -276,16 +285,16 @@ export const caseStudies = {
             ],
         },
 
-        problem: "The game: a case file, a prosecutor and a defense advocate who are both LLMs, and a jury of real people who question them and vote. Take \"Sabotage on Station Helix\": an oxygen scrubber failed at 02:31, Rina Park's badge was logged nearby at 02:14, and she'd been denied a promotion a week earlier. The prosecution is technical and obsessed with timestamps; the defense is calm and goes after chain of custody. For this to be fun, each counsel has to reason independently and stay in character, the jury has to be able to cross-examine in real time, and the one thing that must never happen is either lawyer (or the server) leaking the sealed truth before the vote.",
+        problem: "The game: a case file, a prosecutor and a defense advocate who are both LLMs, and a jury of real people who question them and vote. Take “Sabotage on Station Helix”: an oxygen scrubber failed at 02:31, Rina Park’s badge was logged nearby at 02:14, and she’d been denied a promotion a week earlier. The prosecution is technical and obsessed with timestamps; the defense is calm and goes after chain of custody. For this to be fun, each counsel has to reason independently and stay in character, the jury has to be able to cross-examine in real time, and the one thing that must never happen is either lawyer (or the server) leaking the sealed truth before the vote.",
 
         approach: [
             {
                 heading: "Two counsel, one graph",
-                body: "LangGraph runs the trial as a state machine: a 6-speech debate (3 exchanges), a questioning phase capped at 7 questions with an 8-second per-player cooldown, then the vote. Each counsel speaks from its own persona and brief, never a shared context window, so the defense can't \"see\" the prosecution's notes.",
+                body: "LangGraph runs the trial as a state machine: a 6-speech debate (3 exchanges), a questioning phase capped at 7 questions with an 8-second per-player cooldown, then the vote. Each counsel speaks from its own persona and brief, never a shared context window, so the defense can’t “see” the prosecution’s notes.",
             },
             {
                 heading: "Evidence that unlocks",
-                body: "Evidence isn't dumped up front. Some exhibits reveal from round 2 onward, others only when a juror asks about the right thing (ask about the \"tool\" and the diagnostic kit tagged to Rina turns up; ask about \"firmware\" and the unapplied patch notes appear). Jurors have to actually investigate.",
+                body: "Evidence isn’t dumped up front. Some exhibits reveal from round 2 onward, others only when a juror asks about the right thing (ask about the “tool” and the diagnostic kit tagged to Rina turns up; ask about “firmware” and the unapplied patch notes appear). Jurors have to actually investigate.",
             },
             {
                 heading: "Scaling the courtroom",
@@ -301,20 +310,24 @@ export const caseStudies = {
             bullets: [
                 "FastAPI terminates WebSockets and owns lobby lifecycle, with TTL expiry and rate limits.",
                 "LangGraph runs the two counsel agents through debate, questioning and vote.",
-                "Redis pub/sub fans state out to every juror, whichever worker they're connected to.",
+                "Redis pub/sub fans state out to every juror, whichever worker they’re connected to.",
                 "Load-tested concurrent lobbies with an asyncio client and 30 pytest cases (including WebSocket end-to-end), then deployed on Railway behind Nginx.",
             ],
         },
 
         exploded: {
             caption: "The Docket, taken apart",
-            parts: [
-                { id: "host", kind: "slab", size: [4.0, 0.32, 2.5], pos: [0, 0.16, 0], explode: [0, -0.9, 0], stage: 3, tone: "steel", label: "Railway + Nginx", note: "Docker deploy" },
-                { id: "sqlite", kind: "disks", size: [0.5, 0.7, 0], pos: [-1.2, 0.67, 0.2], explode: [-1.8, -0.2, 0.6], stage: 2, tone: "blue", label: "SQLite", note: "checkpointed case state" },
-                { id: "redis", kind: "ring", size: [2.2, 0.05, 0], pos: [0, 0.9, 0], explode: [0, -0.3, 0], stage: 3, tone: "garnet", label: "Redis pub/sub", note: "any worker, any lobby" },
-                { id: "graph", kind: "rack", size: [3.0, 0.6, 1.7], pos: [0, 0.9, 0], explode: [1.6, 0.3, 0.8], stage: 2, tone: "blue", label: "LangGraph trial", note: "debate · questions · vote" },
-                { id: "ws", kind: "slab", size: [2.8, 0.42, 1.7], pos: [0, 1.42, 0], explode: [-1.4, 0.9, 0.8], stage: 1, tone: "garnet", label: "FastAPI WebSockets", note: "TTL lobbies · rate limits" },
-                { id: "seal", kind: "core", size: [1.6, 0.18, 1.6], pos: [0, 1.73, 0], explode: [0, 2.0, 0.4], stage: 0, tone: "gold", label: "Verdict serializer", note: "sealed until the vote" },
+            tiers: [
+                [{ id: "ws", label: "FastAPI WebSockets", note: "TTL lobbies · rate limits" }],
+                [
+                    { id: "graph", label: "LangGraph trial", note: "debate · questions · vote" },
+                    { id: "seal", label: "Verdict serializer", note: "sealed until the vote" },
+                ],
+                [
+                    { id: "sqlite", label: "SQLite", note: "checkpointed case state" },
+                    { id: "redis", label: "Redis pub/sub", note: "any worker, any lobby" },
+                ],
+                [{ id: "host", label: "Railway + Nginx", note: "Docker deploy" }],
             ],
         },
 
@@ -323,8 +336,8 @@ export const caseStudies = {
 
         incidents: [
             {
-                title: "Guardrails weren't enough on their own",
-                body: "Output filters catch most attempts to coax the answer out of a counsel, but LLM guardrails are only best-effort. So the guarantee doesn't depend on them: the sealed truth is never in a counsel prompt, and the serializer that builds every frame leaves it out until the trial is finished.",
+                title: "Guardrails weren’t enough on their own",
+                body: "Output filters catch most attempts to coax the answer out of a counsel, but LLM guardrails are only best-effort. So the guarantee doesn’t depend on them: the sealed truth is never in a counsel prompt, and the serializer that builds every frame leaves it out until the trial is finished.",
             },
         ],
 
@@ -348,7 +361,7 @@ export const caseStudies = {
         ],
 
         lessons: [
-            "If a model must not say something, don't tell it. Prompts are not access control.",
+            "If a model must not say something, don’t tell it. Prompts are not access control.",
             "Make the hard guarantee structural (an allow-list serializer) and let the soft one (output filters) be a bonus.",
         ],
         annotation: { text: "guardrails are best-effort, so the verdict is hidden by design" },
@@ -367,9 +380,8 @@ export const caseStudies = {
         links: {
             github: "https://github.com/Weasley18/SecPipe",
             demo: null,
-            video: "https://drive.google.com/file/d/1baAZuI9mX4MzyX2s98NGNXes0ZJLz-jo/view?usp=sharing",
         },
-        video: { file: "secpipe.mp4", title: "SecPipe walkthrough", embed: "https://drive.google.com/file/d/1baAZuI9mX4MzyX2s98NGNXes0ZJLz-jo/view?usp=sharing" },
+        video: videos.secpipe,
 
         hero: {
             type: "terminal",
@@ -397,11 +409,11 @@ export const caseStudies = {
                 body: "Every report is parsed into one shape. Union-find then merges findings transitively: same fingerprint (the key in the tree and in an old commit is one finding), same advisory in the same package (OSV, pip-audit and Trivy all reporting CVE-2020-14343 in pyyaml), and same CWE in the same file within 2 lines, closest pairs first and only across tools.",
             },
             {
-                heading: "Block on what's new",
+                heading: "Block on what’s new",
                 body: "Findings are enriched with cached EPSS scores and the CISA KEV list, then diffed against main: on a PR only new findings block, old ones warn. policy.yaml blocks main at medium and above, and secrets and KEV-listed CVEs always block. Exit codes are 0 pass, 1 block, 2 error.",
             },
             {
-                heading: "Signed or it doesn't run",
+                heading: "Signed or it doesn’t run",
                 body: "When gate 1 passes, the image is pushed by digest, signed keylessly with Cosign and given an SBOM attestation. In the cluster, Kyverno only admits signed images, then ZAP scans the running app through the TLS Ingress for gate 2.",
             },
             {
@@ -421,18 +433,22 @@ export const caseStudies = {
 
         exploded: {
             caption: "SecPipe, taken apart",
-            parts: [
-                { id: "infra", kind: "slab", size: [4.2, 0.34, 2.6], pos: [0, 0.17, 0], explode: [0, -0.9, 0], stage: 3, tone: "steel", label: "AWS + Kubernetes", note: "Terraform · Helm · Kyverno" },
-                { id: "obs", kind: "ring", size: [2.35, 0.05, 0], pos: [0, 0.65, 0], explode: [0, -0.35, 0], stage: 3, tone: "blue", label: "Prometheus · Grafana · Loki", note: "alerts & logs" },
-                { id: "scanners", kind: "rack", size: [3.4, 0.62, 1.9], pos: [0, 0.65, 0], explode: [-1.6, 0.2, 0.8], stage: 2, tone: "blue", label: "18 scanners, 16 by default", note: "secrets · SAST · SCA · IaC · build" },
-                { id: "agg", kind: "slab", size: [3.0, 0.44, 1.7], pos: [0, 1.18, 0], explode: [1.6, 0.6, 0.8], stage: 1, tone: "garnet", label: "Python aggregator", note: "union-find · EPSS/KEV · policy" },
-                { id: "gate", kind: "core", size: [1.7, 0.2, 1.7], pos: [0, 1.5, 0], explode: [0, 1.4, 0.6], stage: 1, tone: "gold", label: "Release gate", note: "Cosign + SBOM · fails closed" },
-                { id: "ci", kind: "slab", size: [2.4, 0.26, 1.4], pos: [0, 1.73, 0], explode: [0, 2.5, 0], stage: 0, tone: "steel", label: "GitHub Actions", note: "runs on every PR" },
+            tiers: [
+                [{ id: "ci", label: "GitHub Actions", note: "runs on every PR" }],
+                [{ id: "scanners", label: "18 scanners, 16 by default", note: "secrets · SAST · SCA · IaC · build" }],
+                [
+                    { id: "agg", label: "Python aggregator", note: "union-find · EPSS/KEV · policy" },
+                    { id: "gate", label: "Release gate", note: "Cosign + SBOM · fails closed" },
+                ],
+                [
+                    { id: "infra", label: "AWS + Kubernetes", note: "Terraform · Helm · Kyverno" },
+                    { id: "obs", label: "Prometheus · Grafana · Loki", note: "alerts & logs" },
+                ],
             ],
         },
 
         simulation: "secpipe",
-        simIntro: "Open a pull request against the gate. Plant any of the 14 flaws from SecPipe's real vulnerable branch, watch which scanners catch them, step through the aggregator, and cut DAST's connection mid-scan to see it fail closed.",
+        simIntro: "Open a pull request against the gate. Plant any of the 14 flaws from SecPipe’s real vulnerable branch, watch which scanners catch them, step through the aggregator, and cut DAST’s connection mid-scan to see it fail closed.",
 
         incidents: [
             {
@@ -441,7 +457,7 @@ export const caseStudies = {
             },
             {
                 title: "The flaw no scanner can see",
-                body: "Flaw #11 (no failed-login logging or rate limit) is invisible to every scanner by design, which is why it's the one of 14 not caught. It's covered by unit tests and runtime rules instead, and the page says so rather than pretending 14/14.",
+                body: "Flaw #11 (no failed-login logging or rate limit) is invisible to every scanner by design, which is why it’s the one of 14 not caught. It’s covered by unit tests and runtime rules instead, and the page says so rather than pretending 14/14.",
             },
         ],
 
@@ -462,10 +478,10 @@ export const caseStudies = {
 
         lessons: [
             "Fail closed. A scan whose target went quiet proves nothing, so it must count as a failure.",
-            "Dedupe is the product. Nobody reads 11,223 findings; people read one comment that says what's new.",
+            "Dedupe is the product. Nobody reads 11,223 findings; people read one comment that says what’s new.",
             "Be honest about blind spots. 13/14 with a named gap beats a suspicious 14/14.",
         ],
-        annotation: { text: "fail closed: silence isn't a pass" },
+        annotation: { text: "Fail closed. Silence isn’t a pass." },
     },
 
     "para-football": {
@@ -481,9 +497,8 @@ export const caseStudies = {
         links: {
             github: "https://github.com/Weasley18/kolkata-street-football",
             demo: "https://kolkata-street-football.netlify.app/",
-            video: "https://drive.google.com/file/d/1-BquyWNJTeTR7irPc5sttwLCLjGqX9cy/view?usp=sharing",
         },
-        video: { file: "para-football.mp4", title: "Para Football gameplay", embed: "https://drive.google.com/file/d/1-BquyWNJTeTR7irPc5sttwLCLjGqX9cy/view?usp=sharing" },
+        video: videos["para-football"],
 
         hero: {
             type: "play",
@@ -499,7 +514,7 @@ export const caseStudies = {
             },
             {
                 heading: "Physics at 120 Hz",
-                body: "The game steps its physics at a fixed 120 Hz, written by hand rather than pulled in from a physics engine, so the simulation doesn't depend on the display's frame rate.",
+                body: "The game steps its physics at a fixed 120 Hz, written by hand rather than pulled in from a physics engine, so the simulation doesn’t depend on the display’s frame rate.",
             },
             {
                 heading: "CPU players with roles",
@@ -529,7 +544,7 @@ export const caseStudies = {
         title: "Unmaad Data Analysis",
         short: "Unmaad",
         codename: "Warm Leads",
-        tagline: "A season of festival sponsorship data, turned into next season's plan.",
+        tagline: "A season of festival sponsorship data, turned into next season’s plan.",
         villain: "Two reports that disagree about the same number.",
         role: "Solo: data, metrics and reporting",
         timeline: "December 2026",
@@ -551,7 +566,7 @@ export const caseStudies = {
             ],
         },
 
-        problem: "Unmaad is the cultural festival of IIM Bangalore. The project starts from one sample season of sponsorship records: 180 brands, 369 outreach attempts and 58 deals. The brands' outcomes are fictional, and the workbook had no payment data, so payments are simulated and labelled as such everywhere. The questions are real ones for a sponsorship team, though. Are we behind, why, and where should next season's effort go? And whatever the answer is, every chart and report has to give the same one.",
+        problem: "Unmaad is the cultural festival of IIM Bangalore. The project starts from one sample season of sponsorship records: 180 brands, 369 outreach attempts and 58 deals. The brands' outcomes are fictional, and the workbook had no payment data, so payments are simulated and labelled as such everywhere. The questions are real ones for a sponsorship team, though. Are we behind, why, and where should next season’s effort go? And whatever the answer is, every chart and report has to give the same one.",
 
         approach: [
             {
@@ -587,17 +602,21 @@ export const caseStudies = {
 
         exploded: {
             caption: "Unmaad Data Analysis, taken apart",
-            parts: [
-                { id: "views", kind: "slab", size: [3, 0.3, 1.8], pos: [-1, 2, 0], explode: [0, 0, 0], stage: 0, tone: "garnet", label: "Dashboards and reports", note: "Next.js · Recharts" },
-                { id: "copilot", kind: "slab", size: [3, 0.3, 1.8], pos: [1, 2, 0], explode: [0, 0, 0], stage: 0, tone: "garnet", label: "Copilot", note: "Gemini, or a local engine" },
-                { id: "metrics", kind: "core", size: [3.4, 0.4, 1.8], pos: [0, 1.4, 0], explode: [0, 0, 0], stage: 1, tone: "blue", label: "Metrics engine", note: "every number, as of any date" },
-                { id: "importer", kind: "rack", size: [2, 0.3, 1.4], pos: [-1, 0.8, 0], explode: [0, 0, 0], stage: 2, tone: "gold", label: "Importer", note: "Python · stable IDs" },
-                { id: "store", kind: "disks", size: [0.8, 0.6, 0], pos: [1, 0.8, 0], explode: [0, 0, 0], stage: 2, tone: "steel", label: "Event store", note: "SQLite or Supabase" },
+            tiers: [
+                [
+                    { id: "views", label: "Dashboards and reports", note: "Next.js · Recharts" },
+                    { id: "copilot", label: "Copilot", note: "Gemini, or a local engine" },
+                ],
+                [{ id: "metrics", label: "Metrics engine", note: "every number, as of any date" }],
+                [
+                    { id: "importer", label: "Importer", note: "Python · stable IDs" },
+                    { id: "store", label: "Event store", note: "SQLite or Supabase" },
+                ],
             ],
         },
 
         simulation: "unmaad",
-        simIntro: "Drag through the sample season one day at a time and see only what was known that day. Ask the copilot something it can answer, then something it can't. Then change next season's assumptions and see what they are worth.",
+        simIntro: "Drag through the sample season one day at a time and see only what was known that day. Ask the copilot something it can answer, then something it can’t. Then change next season’s assumptions and see what they are worth.",
 
         incidents: [
             {
@@ -629,7 +648,7 @@ export const caseStudies = {
 
         lessons: [
             "One definition per number, in one place. Most arguments about data are two definitions meeting.",
-            "\"I can't tell from this\" is a useful answer. It also tells the team what to start recording.",
+            "“I can’t tell from this” is a useful answer. It also tells the team what to start recording.",
             "Label what is simulated next to the number, not in a footnote.",
         ],
         annotation: { text: "one engine, so no two reports disagree" },
@@ -664,7 +683,7 @@ export const caseStudies = {
             ],
         },
 
-        problem: "A financial-empowerment platform needs auth, budgets, goals, advisor matching, and chat under one login. It also needs a chat experience that actually knows the user's numbers, an advisor voice that sounds like the real advisor, and anomaly/forecasting math that has no business running inside an LLM call.",
+        problem: "A financial-empowerment platform needs auth, budgets, goals, advisor matching, and chat under one login. It also needs a chat experience that actually knows the user’s numbers, an advisor voice that sounds like the real advisor, and anomaly/forecasting math that has no business running inside an LLM call.",
 
         approach: [
             {
@@ -673,15 +692,15 @@ export const caseStudies = {
             },
             {
                 heading: "An advisor that sounds like the advisor",
-                body: "A RAG-based \"Advisor Clone\" indexes each advisor's own notes into per-advisor ChromaDB collections for style-matched few-shot retrieval. The main chat uses function calling instead: the model can ask for any of 12 tools, and the API runs them on the signed-in user's own transactions, budgets and goals before it answers.",
+                body: "A RAG-based “Advisor Clone” indexes each advisor’s own notes into per-advisor ChromaDB collections for style-matched few-shot retrieval. The main chat uses function calling instead: the model can ask for any of 12 tools, and the API runs them on the signed-in user’s own transactions, budgets and goals before it answers.",
             },
             {
                 heading: "LLMs for language, math for math",
                 body: "Isolation Forest anomaly detection and Prophet spending forecasts run in a dedicated Python/FastAPI microservice with automatic fallback to legacy heuristics. LLM calls stay reserved for language tasks only.",
             },
             {
-                heading: "Speaking the user's language",
-                body: "The app works in 12 languages: English and 11 Indian ones. Chat is translated by Helsinki-NLP models, and Redis keeps each translation for a day, so repeated text isn't translated again. Bank messages are read by rules that know the common SBI, HDFC, ICICI, Axis, Kotak and UPI formats, and only the ones no rule can read go to the LLM.",
+                heading: "Speaking the user’s language",
+                body: "The app works in 12 languages: English and 11 Indian ones. Chat is translated by Helsinki-NLP models, and Redis keeps each translation for a day, so repeated text isn’t translated again. Bank messages are read by rules that know the common SBI, HDFC, ICICI, Axis, Kotak and UPI formats, and only the ones no rule can read go to the LLM.",
             },
         ],
 
@@ -714,19 +733,21 @@ export const caseStudies = {
 
         exploded: {
             caption: "FinSaathi, taken apart",
-            parts: [
-                { id: "pg", kind: "slab", size: [4.2, 0.34, 2.6], pos: [0, 0.17, 0], explode: [0, -0.9, 0], stage: 3, tone: "steel", label: "Prisma + Postgres", note: "28-model schema" },
-                { id: "redis", kind: "disks", size: [0.5, 0.7, 0], pos: [1.2, 0.69, 0.2], explode: [1.8, -0.2, 0.6], stage: 2, tone: "garnet", label: "Redis", note: "translation cache" },
-                { id: "chroma", kind: "disks", size: [0.6, 0.9, 0], pos: [-1.1, 0.79, 0.1], explode: [-1.8, -0.2, 0.5], stage: 2, tone: "blue", label: "ChromaDB", note: "one collection per advisor" },
-                { id: "ml", kind: "rack", size: [3.0, 0.5, 1.7], pos: [0, 1.5, 0], explode: [-1.5, 0.6, 0.9], stage: 2, tone: "blue", label: "Python / FastAPI", note: "Isolation Forest · Prophet" },
-                { id: "api", kind: "slab", size: [2.8, 0.42, 1.7], pos: [0, 1.96, 0], explode: [1.5, 1.0, 0.9], stage: 1, tone: "garnet", label: "Fastify API", note: "Node.js · TypeScript" },
-                { id: "tools", kind: "core", size: [1.6, 0.18, 1.6], pos: [0, 2.26, 0], explode: [0, 2.3, 0.4], stage: 0, tone: "gold", label: "Chat with function calling", note: "12 tools over live data" },
+            tiers: [
+                [{ id: "api", label: "Fastify API", note: "Node.js · TypeScript" }],
+                [{ id: "tools", label: "Chat with function calling", note: "12 tools over live data" }],
+                [
+                    { id: "ml", label: "Python / FastAPI", note: "Isolation Forest · Prophet" },
+                    { id: "chroma", label: "ChromaDB", note: "one collection per advisor" },
+                    { id: "redis", label: "Redis", note: "translation cache" },
+                ],
+                [{ id: "pg", label: "Prisma + Postgres", note: "28-model schema" }],
             ],
         },
 
         lessons: [
             "Use the LLM for language and plain maths for maths: anomaly detection and forecasting run in Python, with heuristics as a fallback.",
-            "Ground chat in tools, not memory: the model asks for the user's real transactions, budgets and goals, and the API fetches them.",
+            "Ground chat in tools, not memory: the model asks for the user’s real transactions, budgets and goals, and the API fetches them.",
         ],
         annotation: { text: "LLM calls stay reserved for language, never for arithmetic" },
     },
@@ -734,24 +755,25 @@ export const caseStudies = {
     dhenu: {
         slug: "dhenu",
         title: "DHENU",
-        tagline: "A bilingual AI vet, running on infrastructure that costs nothing at rest.",
+        tagline: "A multilingual AI vet, running on infrastructure that costs nothing at rest.",
         role: "Backend & Cloud Engineer",
         timeline: "Google Solution Challenge 2025",
         stack: ["React Native (Expo)", "Flask", "SQLAlchemy", "Firebase", "Cloud SQL (MySQL)", "Vertex AI Gemini", "Cloud Run"],
         tags: ["AI", "AgriTech"],
-        links: { github: "https://github.com/Dhenu-google/dhenu-app", demo: "https://youtu.be/FxbRTp-LyAU?si=JGy41QeqM1Tns2mY" },
+        links: { github: "https://github.com/Dhenu-google/dhenu-app" },
+        video: videos.dhenu,
 
         hero: {
             type: "phone",
             messages: [
-                { from: "user", lang: "KN", text: "Which breed suits dry-land grazing near Bidar?" },
-                { from: "agent", lang: "EN", text: "For dry-land conditions, indigenous breeds like Deoni or Khillari tend to outperform crossbreds on feed efficiency." },
-                { from: "user", lang: "HI", text: "Iska doodh utpaadan kaisa hai?" },
-                { from: "agent", lang: "EN", text: "Moderate yield, but far higher resilience to heat stress and local fodder." },
+                { from: "user", lang: "In Kannada, translated here", text: "Which breed suits dry-land grazing near Bidar?" },
+                { from: "agent", text: "For dry-land conditions, indigenous breeds like Deoni or Khillari tend to outperform crossbreds on feed efficiency." },
+                { from: "user", lang: "In Hindi", text: "Iska doodh utpaadan kaisa hai?" },
+                { from: "agent", text: "Moderate yield, but far higher resilience to heat stress and local fodder." },
             ],
         },
 
-        problem: "Farmers needed multilingual guidance on indigenous cow breeding and conservation, but a hackathon timeline ruled out fine-tuning models or hosting a fleet of language-specific services, and any backend that stayed warm 24/7 would have burned the team's entire cloud budget.",
+        problem: "Farmers needed multilingual guidance on indigenous cow breeding and conservation, but a hackathon timeline ruled out fine-tuning models or hosting a fleet of language-specific services, and any backend that stayed warm 24/7 would have burned the team’s entire cloud budget.",
 
         approach: [
             {
@@ -760,7 +782,7 @@ export const caseStudies = {
             },
             {
                 heading: "Skip the RAG pipeline",
-                body: "The breeding-recommendation engine is grounded through Gemini's built-in Google Search grounding tool instead of building and maintaining a custom retrieval index.",
+                body: "The breeding-recommendation engine is grounded through Gemini’s built-in Google Search grounding tool instead of building and maintaining a custom retrieval index.",
             },
             {
                 heading: "Data split by workload, not by default",
@@ -782,7 +804,7 @@ export const caseStudies = {
                 { nodes: [{ label: "Vertex AI Gemini", sublabel: "gemini-2.0-flash-001" }] },
             ],
             bullets: [
-                "Cloud Run's scale-to-zero means the backend costs nothing while no farmer is querying it.",
+                "Cloud Run’s scale-to-zero means the backend costs nothing while no farmer is querying it.",
                 "Firestore handles realtime sync; Cloud SQL holds structured breeding/herd records, split by access pattern rather than by default.",
                 "Auth and sync are delegated to Firebase; translation and TTS run on managed Google APIs instead of custom pipelines.",
             ],
@@ -803,11 +825,11 @@ export const caseStudies = {
 
         results: [
             { value: "5", label: "Indian languages served through role-based prompt routing" },
-            { value: "0", label: "custom RAG pipeline: grounding handled by Gemini's search tool" },
+            { value: "0", label: "custom RAG pipeline: grounding handled by Gemini’s search tool" },
             { value: "Scale-to-zero", label: "Cloud Run autoscaling keeps idle cost near zero" },
         ],
 
-        annotation: { text: "no fine-tuning, no per-language models, just better prompt routing" },
+        annotation: { text: "No fine-tuning and no per-language models. Just better prompt routing." },
     },
 
     redretail: {
@@ -818,7 +840,8 @@ export const caseStudies = {
         timeline: "July 2025",
         stack: ["Python", "Parallel Execution", "Payload Library", "Risk Scoring"],
         tags: ["AI", "Cyber Security", "Python"],
-        links: { github: "https://github.com/Weasley18/sparkathon/tree/main/ecommerce-redteam", demo: "https://youtu.be/R30wI0NyVvI?feature=shared" },
+        links: { github: "https://github.com/Weasley18/sparkathon/tree/main/ecommerce-redteam" },
+        video: videos.redretail,
 
         hero: {
             type: "terminal",
@@ -836,7 +859,7 @@ export const caseStudies = {
             ],
         },
 
-        problem: "Manually testing every endpoint of an e-commerce site against common attack classes doesn't scale, and a pile of one-off scripts doesn't give a security team anything they can triage. It needed to be a framework, not a script: modular per attack class, fast across many endpoints, and it needed to end in a score, not a wall of logs.",
+        problem: "Manually testing every endpoint of an e-commerce site against common attack classes doesn’t scale, and a pile of one-off scripts doesn’t give a security team anything they can triage. It needed to be a framework, not a script: modular per attack class, fast across many endpoints, and it needed to end in a score, not a wall of logs.",
 
         approach: [
             {
@@ -870,7 +893,7 @@ export const caseStudies = {
             bullets: [
                 "Each attack class is an independent, pluggable scanner module sharing one payload library.",
                 "The orchestrator fans requests out across endpoints in parallel instead of scanning sequentially.",
-                "The aggregator collapses every module's raw findings into one risk-scored report.",
+                "The aggregator collapses every module’s raw findings into one risk-scored report.",
             ],
         },
 
@@ -894,6 +917,6 @@ export const caseStudies = {
             { value: "1", label: "aggregated risk score produced per scan, not raw logs" },
         ],
 
-        annotation: { text: "built to plug in new attack classes without touching the orchestrator" },
+        annotation: { text: "A new attack class plugs in without touching the orchestrator." },
     },
 };

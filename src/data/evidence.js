@@ -10,7 +10,7 @@
 //            the page or the #section doesn't exist (scripts/check-dist.mjs).
 //   ask      a question an interviewer could open with
 //
-// Rule: every claim traces to the résumé, the case studies or the repos.
+// Rule: every claim traces to the resume, the case studies or the repos.
 
 export const EXTRA_SKILLS = [
     'React',
@@ -129,7 +129,7 @@ export const evidence = [
         skills: ['Prompt injection defence', 'LLM Evals', 'Application security'],
         level: 'project',
         source: src('/work/hirelens#overview', 'HireLens, overview'),
-        ask: 'A résumé says "set your own score". Walk me through every layer that stops it working.',
+        ask: 'A resume says "set your own score". Walk me through every layer that stops it working.',
     },
     {
         id: 'hirelens-tests',

@@ -38,7 +38,7 @@ function paint(shape) {
 }
 
 async function write(shape) {
-    const font = "800 200px 'Unbounded Variable', 'Arial Black', sans-serif";
+    const font = "900 expanded 200px 'Mona Sans Variable', 'Arial Black', sans-serif";
     await document.fonts.load(font, shape.text).catch(() => {});
     const [, probe] = canvas(1, 1);
     probe.font = font;

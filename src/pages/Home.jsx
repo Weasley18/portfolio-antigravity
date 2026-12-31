@@ -9,7 +9,7 @@ import { revealOnView } from '../lib/motion';
 import { buttonClass } from '../lib/buttonClass';
 import { capital, flagshipWords, simulationSummary } from '../lib/simulations';
 import { wordStore } from '../lib/stores';
-import { scales, shapes, spell } from '../lib/swarm/shapes';
+import { shapes, spell } from '../lib/swarm/shapes';
 import useHydrated from '../lib/useHydrated';
 import Hero from '../components/home/Hero';
 import Story from '../components/home/Story';
@@ -20,8 +20,6 @@ import Swarm from '../components/ui/Swarm';
 import Dots from '../components/ui/Dots';
 
 const Terminal = lazy(() => import('../components/terminal/Terminal'));
-
-const BOTH_SIDES = scales(-0.5);
 
 /** One of the two pages that let a visitor test the claims. */
 const Test = ({ to, shape, title, children }) => {
@@ -63,7 +61,7 @@ const Home = () => {
                     </Test>
                 </motion.div>
                 <motion.div {...revealOnView(reduced, { delay: 0.05 })}>
-                    <Test to="/trial" shape={BOTH_SIDES} title="Or hear both sides">
+                    <Test to="/trial" shape={shapes.gavel} title="Or hear both sides">
                         I am on trial. The charge: “{charge}” Two lawyers argue it, and you are the jury.
                     </Test>
                 </motion.div>

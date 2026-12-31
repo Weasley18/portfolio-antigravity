@@ -127,11 +127,35 @@ export const shapes = {
         ],
     },
 
+    dhenu: {
+        key: 'dhenu',
+        box: [250, 16, 500, 440],
+        deep: 0.08,
+        ops: [{ d: `${rect(254, 20, 492, 330)}M330 340V450L450 340Z` }, { d: [390, 500, 610].map((x) => ring(x, 186, 34)).join(''), cut: true }, { d: ring(500, 186, 22), tone: 'mark' }],
+    },
+    redretail: {
+        key: 'redretail',
+        box: [280, 16, 440, 440],
+        deep: 0.07,
+        ops: [{ d: ring(500, 236, 150), w: 34 }, { d: 'M500 20V150M500 322V452M284 236H414M586 236H716', w: 34, cap: 'butt' }, { d: ring(500, 236, 34), tone: 'mark' }],
+    },
     graph: {
         key: 'graph',
         box: [34, 4, 802, 432],
         deep: 0.03,
         ops: [{ d: EDGES.map(([a, b]) => `M${NODES[a].join(' ')}L${NODES[b].join(' ')}`).join(''), w: 9 }, { d: NODES.map(([x, y], i) => ring(x, y, i % 3 ? 26 : 34)).join('') }, { d: ring(540, 230, 30), tone: 'mark' }],
+    },
+    gavel: {
+        key: 'gavel',
+        box: [212, 12, 600, 440],
+        deep: 0.09,
+        ops: [
+            { d: 'M396 204L786 38', w: 40 },
+            { d: 'M339 78L444 326', w: 132, cap: 'butt' },
+            { d: 'M249 93L401 29M382 374L534 310', w: 30, cap: 'butt' },
+            { d: 'M340 80L444 324', w: 132, cap: 'butt' },
+            { d: rect(250, 410, 330, 40) },
+        ],
     },
     trophy: {
         key: 'trophy',

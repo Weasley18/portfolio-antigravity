@@ -17,7 +17,10 @@ export default function AskPanel() {
             <div>
                 <p className="mb-4 leading-relaxed">Before it answers, the model asks for tools, and the API runs them on your own data. The numbers in the reply come from those results, not from the model’s memory.</p>
                 <p className="mb-4 ml-auto w-fit max-w-[22rem] rounded-lg bg-primary px-4 py-3 text-on-primary">{question}</p>
-                <div className="min-h-[13rem]" aria-live="polite">
+                <button type="button" className="btn-primary mb-4" onClick={() => (done ? (reset(), setFocus(null)) : run())} disabled={running}>
+                    {done ? <RotateCcw size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />} {done ? 'Start over' : 'Ask'}
+                </button>
+                <div className="@4xl:min-h-[13rem]" aria-live="polite">
                     {said.length > 0 && (
                         <div className="rounded-lg border border-border bg-bg-elevated p-4 leading-relaxed">
                             {said.map((s, i) => (
@@ -36,9 +39,6 @@ export default function AskPanel() {
                     )}
                     {done && <p className="mt-3 text-sm text-text-secondary">Pick a sentence to see which tool result it came from.</p>}
                 </div>
-                <button type="button" className="btn-primary" onClick={() => (done ? (reset(), setFocus(null)) : run())} disabled={running}>
-                    {done ? <RotateCcw size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />} {done ? 'Start over' : 'Ask'}
-                </button>
             </div>
             <div>
                 <Eyebrow>Tools the model asked for</Eyebrow>

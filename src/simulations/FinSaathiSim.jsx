@@ -15,7 +15,7 @@ export default function FinSaathiSim() {
     return (
         <SimFrame
             title="Ask about your money"
-            label="MADE-UP MONEY · REAL RULES AND RESULTS"
+            label="Made-up money, real rules and results"
             tabs={tabs}
             active={tab}
             onTab={setTab}

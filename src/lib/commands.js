@@ -151,7 +151,7 @@ export const COMMANDS = [
         complete: () => ['light', 'dark'],
         run: ([t]) => (t === 'light' || t === 'dark' ? { lines: [line(`theme set to ${t}`, 'pass')], action: { theme: t } } : { lines: [line('theme light, or theme dark', 'warn')] }),
     },
-    { name: 'resume', summary: 'open my résumé (PDF)', run: () => ({ lines: [line('opening the résumé', 'pass')], action: { open: personalInfo.resumeUrl } }) },
+    { name: 'resume', summary: 'open my resume (PDF)', run: () => ({ lines: [line('opening my resume', 'pass')], action: { open: personalInfo.resumeUrl } }) },
     { name: 'email', summary: 'copy my email address', run: () => ({ lines: [line(personalInfo.email, 'pass')], action: { copy: personalInfo.email } }) },
     { name: 'clear', summary: 'clear the screen', run: () => ({ lines: [], action: { clear: true } }) },
     {
@@ -207,7 +207,7 @@ export function completion(input) {
 export const paletteItems = [
     ...PAGES.map((p) => ({ id: `page-${p.name}`, group: 'Pages', label: p.label, hint: p.hint, keywords: [p.name, ...(p.aliases ?? [])].join(' '), action: { go: p.to } })),
     ...PROJECTS.map((p) => ({ id: `project-${p.name}`, group: 'Projects', label: p.label, hint: p.hint, keywords: p.aliases.join(' '), action: { go: p.to } })),
-    { id: 'act-resume', group: 'Actions', label: 'Open résumé', hint: 'PDF', keywords: 'resume cv pdf download', action: { open: personalInfo.resumeUrl } },
+    { id: 'act-resume', group: 'Actions', label: 'Open resume', hint: 'PDF', keywords: 'resume cv pdf download', action: { open: personalInfo.resumeUrl } },
     { id: 'act-email', group: 'Actions', label: 'Copy email address', hint: personalInfo.email, keywords: 'email contact hire', action: { copy: personalInfo.email } },
     { id: 'act-theme', group: 'Actions', label: 'Switch theme', hint: 'Light or dark', keywords: 'dark light mode colour', action: { theme: 'toggle' } },
     { id: 'act-github', group: 'Actions', label: 'Open GitHub', hint: 'github.com/Weasley18', keywords: 'code source repo', action: { open: personalInfo.github } },

@@ -303,7 +303,7 @@ test('the game downloads only when asked for, and plays by keyboard', async ({ p
     await page.goto('/play');
     await page.waitForLoadState('networkidle');
     expect(scripts.some((s) => /Shootout/.test(s))).toBe(false);
-    await page.getByRole('button', { name: /take a penalty/i }).click();
+    await page.getByRole('button', { name: /kick off/i }).click();
     await page.getByRole('application').focus();
     for (let i = 5; i > 0; i -= 1) {
         await page.keyboard.press('Space');
@@ -333,5 +333,32 @@ test.describe('deploy proof', () => {
         await expect(page.getByText(/gate passed/)).toHaveCount(0);
         await page.goto('/contact');
         await expect(page.getByText(/gate passed/)).toHaveCount(0);
+    });
+});
+
+test.describe('videos', () => {
+    test.beforeEach(({ context }) => context.route(/drive\.google\.com|youtube/, (route) => route.fulfill({ contentType: 'text/html', body: 'player' })));
+
+    test('a case study shows a thumbnail, and loads the player when asked', async ({ page }) => {
+        const outside = [];
+        page.on('request', (r) => /google|youtube/.test(r.url()) && outside.push(r.url()));
+        await page.goto('/work/vaani');
+        const poster = page.locator('#watch img');
+        await poster.scrollIntoViewIfNeeded();
+        await expect.poll(() => poster.evaluate((img) => img.complete && img.naturalWidth)).toBeGreaterThan(900);
+        expect(outside).toEqual([]);
+        await page.getByRole('button', { name: 'Watch the video' }).click();
+        await expect(page.locator('iframe[title="Vaani explainer"]')).toBeFocused();
+        await expect(page.locator('iframe[title="Vaani explainer"]')).toBeInViewport();
+    });
+
+    test('the projects page plays them in a dialog that gives the keyboard back', async ({ page }) => {
+        await page.goto('/work');
+        const play = page.getByRole('button', { name: /RedRetail demo/ });
+        await play.click();
+        await expect(page.getByRole('dialog', { name: 'RedRetail demo' }).locator('iframe')).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+        await expect(play).toBeFocused();
     });
 });

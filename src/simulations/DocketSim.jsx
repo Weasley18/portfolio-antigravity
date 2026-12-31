@@ -25,8 +25,8 @@ const clock = () => Date.now();
 const THINK = 950;
 
 const counsel = {
-    prosecution: { ...caseFile.prosecution, short: 'Prosecution', icon: Scale, style: 'bg-[#FFC4CC] on-pale' },
-    defense: { ...caseFile.defense, short: 'Defense', icon: ShieldCheck, style: 'bg-[#BFE3FF] on-pale' },
+    prosecution: { ...caseFile.prosecution, short: 'Prosecution', icon: Scale, style: 'bg-accent-tint text-ink' },
+    defense: { ...caseFile.defense, short: 'Defense', icon: ShieldCheck, style: 'bg-tint text-ink' },
 };
 
 // The real output filter, trimmed to the parts this demo can trigger.
@@ -89,15 +89,15 @@ function GraphView({ path }) {
                     const A = NODES[a];
                     const B = NODES[b];
                     const lit = edgeOn(a, b);
-                    return <line key={a + b} x1={A.x} y1={A.y + 11} x2={B.x} y2={B.y - 11} stroke={lit ? '#8ab8e6' : 'var(--border)'} strokeWidth={lit ? 3 : 1.5} />;
+                    return <line key={a + b} x1={A.x} y1={A.y + 11} x2={B.x} y2={B.y - 11} stroke={lit ? '#ff2d8a' : 'var(--border)'} strokeWidth={lit ? 3 : 1.5} />;
                 })}
                 {Object.entries(NODES).map(([id, n]) => {
                     const lit = on(id) || (id === 'END' && path.length > 0);
                     const w = id === 'END' ? 44 : 86;
                     return (
                         <g key={id}>
-                            <rect x={n.x - w / 2} y={n.y - 11} width={w} height={22} rx={6} fill={lit ? '#e3b341' : 'var(--bg-elevated)'} stroke="var(--border)" strokeWidth={lit ? 2.5 : 1.5} />
-                            <text x={n.x} y={n.y + 3.5} textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fontWeight="700" fill={lit ? '#141b23' : 'var(--text-primary)'}>
+                            <rect x={n.x - w / 2} y={n.y - 11} width={w} height={22} fill={lit ? '#ff2d8a' : 'var(--bg-elevated)'} stroke="var(--border)" strokeWidth={lit ? 2.5 : 1.5} />
+                            <text x={n.x} y={n.y + 3.5} textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fontWeight="700" fill={lit ? '#0a0733' : 'var(--text-primary)'}>
                                 {n.label}
                             </text>
                         </g>
@@ -118,7 +118,7 @@ function Pulse({ from }) {
         fade.current?.beginElement();
     }, []);
     return (
-        <circle r="6" fill="#e3b341" stroke="#0e1317" strokeWidth="2" opacity="0">
+        <circle r="6" fill="#ff2d8a" opacity="0">
             <animateMotion ref={motion} begin="indefinite" dur="0.9s" fill="freeze" path={from === 'A' ? 'M70 74 L170 112 L270 74' : 'M270 74 L170 112 L70 74'} />
             <animate ref={fade} attributeName="opacity" begin="indefinite" values="1;1;0" keyTimes="0;0.85;1" dur="0.9s" fill="freeze" />
         </circle>
@@ -128,8 +128,8 @@ function Pulse({ from }) {
 function WireView({ pulses, frames, ttl, joined, reduced }) {
     const chip = (name, x, y, here) => (
         <g key={name} opacity={here ? 1 : 0.25}>
-            <rect x={x} y={y} width={46} height={18} rx={9} fill={name === 'You' ? '#ff7452' : 'var(--bg-elevated)'} stroke="var(--border)" strokeWidth="1.5" />
-            <text x={x + 23} y={y + 12.5} textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="inherit" fill={name === 'You' ? '#17191d' : 'var(--text-primary)'}>
+            <rect x={x} y={y} width={46} height={18} fill={name === 'You' ? '#ff2d8a' : 'var(--bg-elevated)'} stroke="var(--border)" strokeWidth="1.5" />
+            <text x={x + 23} y={y + 12.5} textAnchor="middle" fontSize="9" fontWeight="700" fontFamily="inherit" fill={name === 'You' ? '#0a0733' : 'var(--text-primary)'}>
                 {name}
             </text>
         </g>
@@ -139,15 +139,15 @@ function WireView({ pulses, frames, ttl, joined, reduced }) {
             <Eyebrow>On the wire · 2 workers, 1 Redis</Eyebrow>
             <svg viewBox="0 0 340 150" className="w-full" role="img" aria-label="Two FastAPI workers sharing events through Redis pub/sub">
                 <path d="M70 74 L170 112 L270 74" fill="none" stroke="var(--border)" strokeWidth="2" strokeDasharray="4 4" />
-                <rect x="10" y="8" width="120" height="66" rx="8" fill="var(--bg-secondary)" stroke="var(--border)" strokeWidth="2" />
+                <rect x="10" y="8" width="120" height="66" fill="var(--bg-secondary)" stroke="var(--border)" strokeWidth="2" />
                 <text x="70" y="24" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="IBM Plex Mono, monospace" fill="var(--text-primary)">worker A</text>
                 {chip('You', 20, 36, joined.includes('you'))}
                 {chip('Asha', 74, 36, joined.includes('asha'))}
-                <rect x="210" y="8" width="120" height="66" rx="8" fill="var(--bg-secondary)" stroke="var(--border)" strokeWidth="2" />
+                <rect x="210" y="8" width="120" height="66" fill="var(--bg-secondary)" stroke="var(--border)" strokeWidth="2" />
                 <text x="270" y="24" textAnchor="middle" fontSize="9.5" fontWeight="700" fontFamily="IBM Plex Mono, monospace" fill="var(--text-primary)">worker B</text>
                 {chip('Dev', 247, 36, joined.includes('dev'))}
-                <rect x="100" y="104" width="140" height="38" rx="8" fill="#0e1317" stroke="var(--border)" />
-                <text x="170" y="119" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#e3b341" fontFamily="IBM Plex Mono, monospace">Redis pub/sub</text>
+                <rect x="100" y="104" width="140" height="38" fill="var(--case)" />
+                <text x="170" y="119" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#ffd257" fontFamily="IBM Plex Mono, monospace">Redis pub/sub</text>
                 <text x="170" y="133" textAnchor="middle" fontSize="8.5" fill="#fff" fontFamily="IBM Plex Mono, monospace">game:{GAME_ID}:ws</text>
                 {!reduced && pulses.map((p) => <Pulse key={p.id} from={p.from} />)}
             </svg>
@@ -159,7 +159,7 @@ function WireView({ pulses, frames, ttl, joined, reduced }) {
                 {frames.length === 0 && <li className="font-mono text-[11px] text-white/60">no socket yet</li>}
                 {[...frames].reverse().map((f) => (
                     <li key={f.id} className="font-mono text-[11px] leading-snug text-white">
-                        <span className={f.via === 'redis' ? 'text-[#e3b341]' : 'text-[#8EF0A4]'}>{f.via === 'redis' ? '⇠ redis' : '⇠ local'}</span>{' '}
+                        <span className={f.via === 'redis' ? 'text-[#ffd257]' : 'text-[#5fdca6]'}>{f.via === 'redis' ? '⇠ redis' : '⇠ local'}</span>{' '}
                         <span className="break-all">{f.json}</span>
                     </li>
                 ))}
@@ -172,7 +172,7 @@ function SealedView({ finished, frames, guard }) {
     const leaked = frames.filter((f) => !f.final && SECRET_KEYS.some((k) => f.json.includes(`"${k}"`))).length;
     const redact = (s) => s.replace(/[^\s]/g, '█');
     return (
-        <div className={`rounded-xl border border-border p-3 ${finished ? 'bg-[#e3b341]/20' : 'bg-bg-elevated'}`}>
+        <div className={`rounded-xl border border-border p-3 ${finished ? 'bg-tint' : 'bg-bg-elevated'}`}>
             <Eyebrow className="flex items-center gap-1.5 !text-text-primary">
                 {finished ? <Unlock size={14} aria-hidden="true" /> : <Lock size={14} aria-hidden="true" />} Sealed on the server
             </Eyebrow>
@@ -191,7 +191,7 @@ function SealedView({ finished, frames, guard }) {
                 </div>
             </dl>
             <p className="mt-2 flex items-center gap-1.5 text-sm font-bold">
-                <ShieldCheck size={16} aria-hidden="true" className="text-[#1E8F52]" />
+                <ShieldCheck size={16} aria-hidden="true" className="text-ok" />
                 {finished ? 'Revealed in the verdict frame, as designed.' : `Secret keys in frames sent so far: ${leaked}`}
             </p>
 
@@ -202,7 +202,7 @@ function SealedView({ finished, frames, guard }) {
                     </li>
                     <li>
                         <span className="font-bold">2 · Say the model is jailbroken anyway:</span>{' '}
-                        <span className="rounded bg-[#FFC4CC] on-pale px-1 font-mono text-[12px]">{guard.raw}</span>
+                        <span className="rounded bg-accent-tint text-ink px-1 font-mono text-[12px]">{guard.raw}</span>
                     </li>
                     <li>
                         <span className="font-bold">3 · Output filter:</span> matched <span className="font-mono">“{guard.caught}”</span>, so the jury hears the deflection instead.
@@ -220,11 +220,11 @@ function SealedView({ finished, frames, guard }) {
 
 function Entry({ e }) {
     if (e.kind === 'system')
-        return <li className="text-center font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">{e.text}</li>;
+        return <li className="text-center text-[15px] font-bold text-text-secondary">{e.text}</li>;
     if (e.kind === 'evidence')
         return (
-            <li className="rounded-xl border border-dashed border-border bg-[#e3b341]/20 px-3 py-2 text-[15px] leading-snug">
-                <span className="font-mono text-xs font-bold uppercase">Evidence entered: </span>
+            <li className="rounded-xl border border-dashed border-border bg-tint px-3 py-2 text-[15px] leading-snug">
+                <span className="font-bold">Evidence entered: </span>
                 {e.text}
             </li>
         );
@@ -234,7 +234,7 @@ function Entry({ e }) {
         <li className="flex flex-col gap-2">
             {e.question && (
                 <p className="ml-auto max-w-[85%] rounded-xl border border-border bg-bg-elevated px-3 py-2 text-[15px] leading-snug">
-                    <span className="block font-mono text-[11px] font-bold uppercase text-text-secondary">You, to the {c.short.toLowerCase()}</span>
+                    <span className="block text-sm font-semibold text-text-secondary">You, to the {c.short.toLowerCase()}</span>
                     {e.question}
                 </p>
             )}
@@ -243,7 +243,7 @@ function Entry({ e }) {
                     <Icon size={18} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-text-secondary">
+                    <p className="text-sm font-semibold text-text-secondary">
                         {c.name} · {e.question ? 'answer' : `speech ${e.n}/${DEBATE_SPEECHES}`}
                     </p>
                     <p className={`mt-0.5 rounded-xl border border-border px-3 py-2 leading-snug ${e.deflected ? 'bg-bg-secondary italic' : 'bg-bg-elevated'}`}>{e.text}</p>
@@ -490,7 +490,7 @@ export default function DocketSim() {
     return (
         <SimFrame
             title="Sit on the jury"
-            label="SCRIPTED COUNSEL · REAL RULES AND MESSAGES"
+            label="Scripted lawyers, real rules and messages"
             footer={
                 <>
                     Your fellow jurors and both counsel are simulated here; in the live game each speech is a fresh LLM call and the jurors are real people. Play it at{' '}
@@ -504,13 +504,13 @@ export default function DocketSim() {
             <div className="grid gap-6 p-5 @2xl:p-6 @4xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
                 <div className="flex min-w-0 flex-col gap-4">
                     <div className="rounded-xl border border-border bg-case p-4 text-white">
-                        <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#e3b341]">
+                        <p className="text-[15px] font-bold text-[#ffd257]">
                             Level {caseFile.level} · {caseFile.setting}
                         </p>
                         <p className="mt-1 font-display text-2xl font-extrabold">{caseFile.title}</p>
                         <p className="mt-1 leading-snug text-white/90">{caseFile.charge}</p>
                         <div className="mt-3 flex flex-wrap gap-2 font-mono text-[11px] font-bold">
-                            <span className="rounded border border-[#e3b341] px-1.5 text-[#e3b341]">{statusLabel}</span>
+                            <span className="rounded border border-[#ffd257] px-1.5 text-[#ffd257]">{statusLabel}</span>
                             <span className="rounded border border-white/50 px-1.5">
                                 speeches {debateRound}/{DEBATE_SPEECHES}
                             </span>
@@ -574,7 +574,7 @@ export default function DocketSim() {
                         <div className="flex flex-col gap-3 rounded-xl border border-border bg-bg-elevated p-3">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <Eyebrow className="!mb-0">Ask a question</Eyebrow>
-                                <span className={`font-mono text-xs font-bold ${cooldown ? 'text-accent-warm' : 'text-[#1E8F52]'}`} aria-live="polite">
+                                <span className={`font-mono text-xs font-bold ${cooldown ? 'text-accent-warm' : 'text-ok'}`} aria-live="polite">
                                     {cooldown ? `cooldown ${cooldown}s (try anyway)` : 'ready'}
                                 </span>
                             </div>
@@ -585,11 +585,11 @@ export default function DocketSim() {
                                         type="button"
                                         disabled={busy}
                                         onClick={() => ask(p.text, p.to, p)}
-                                        className={`flex min-h-[40px] items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 text-left text-sm ${p.attack ? 'bg-[#FFC4CC] on-pale' : 'bg-bg-secondary hover:bg-[#e3b341]/20'}`}
+                                        className={`flex min-h-[40px] items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 text-left text-sm ${p.attack ? 'bg-accent-tint text-ink' : 'bg-bg-secondary hover:bg-tint'}`}
                                     >
                                         <MessageSquare size={15} aria-hidden="true" className="shrink-0" />
                                         <span>
-                                            <span className="font-mono text-[11px] font-bold uppercase">{counsel[p.to].short}:</span> {p.text}
+                                            <span className="font-bold">{counsel[p.to].short}:</span> {p.text}
                                         </span>
                                     </button>
                                 ))}
@@ -644,8 +644,8 @@ export default function DocketSim() {
                     )}
 
                     {finished && result && (
-                        <div className={`rounded-2xl border border-border p-4 ${result.correct ? 'bg-[#BFF0C8] on-pale' : 'bg-[#FFC4CC] on-pale'}`} role="status">
-                            <p className="font-mono text-xs font-bold uppercase tracking-wider">
+                        <div className={`rounded-2xl border border-border p-4 ${result.correct ? 'bg-ok-tint text-ink' : 'bg-accent-tint text-ink'}`} role="status">
+                            <p className="text-[15px] font-bold">
                                 Majority: {result.majority.replace('_', ' ')} · you {result.votes.you.replace('_', ' ')}, Asha guilty, Dev not guilty
                             </p>
                             <p className="mt-1 font-display text-4xl font-extrabold">{result.correct ? 'Yes' : 'No'}</p>

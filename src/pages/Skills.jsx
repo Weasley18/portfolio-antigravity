@@ -52,7 +52,7 @@ const Inspector = ({ skill }) => {
                 </>
             ) : (
                 <p className="text-sm leading-relaxed text-muted">
-                    I have studied this, but nothing on this site proves it yet. Ask me about it, and don&apos;t take it as read.
+                    I have studied this, but nothing on this site proves it yet. Ask me about it, and don’t take it as read.
                 </p>
             )}
         </div>

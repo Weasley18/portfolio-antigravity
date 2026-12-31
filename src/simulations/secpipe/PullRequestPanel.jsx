@@ -26,9 +26,9 @@ function timeline(block) {
 function Box({ state, title, sub, children }) {
     const style = {
         idle: 'border-border bg-bg-elevated text-text-secondary',
-        running: 'border-border bg-[#e3b341] text-[#17191d] animate-pulse',
-        pass: 'border-border bg-[#BFF0C8] on-pale',
-        found: 'border-border bg-[#FFC4CC] on-pale',
+        running: 'border-border bg-[#ff2d8a] text-[#0a0733] animate-pulse',
+        pass: 'border-border bg-ok-tint text-ink',
+        found: 'border-border bg-accent-tint text-ink',
         block: 'border-border bg-case text-white',
         skipped: 'border-dashed border-border bg-bg-elevated text-text-secondary line-through decoration-2',
     }[state];
@@ -82,7 +82,7 @@ export default function PullRequestPanel() {
                             type="button"
                             aria-pressed={preset === id}
                             onClick={() => reset(set)}
-                            className={`min-h-[44px] rounded-xl border border-border px-3 font-mono text-sm font-bold ${preset === id ? 'bg-blau text-white text-white' : 'bg-bg-elevated hover:bg-bg-secondary'}`}
+                            className={`min-h-[44px] rounded-xl border border-border px-3 font-mono text-sm font-bold ${preset === id ? 'bg-blau text-white' : 'bg-bg-elevated hover:bg-bg-secondary'}`}
                         >
                             {label}
                         </button>
@@ -90,7 +90,7 @@ export default function PullRequestPanel() {
                 </div>
 
                 <fieldset>
-                    <legend className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-text-secondary">Planted flaws in this PR · {selected.length}/14</legend>
+                    <legend className="mb-2 text-[15px] font-bold text-text-secondary">Planted flaws in this PR · {selected.length}/14</legend>
                     <ul className="grid list-none gap-1 p-0 @lg:grid-cols-2 @4xl:grid-cols-1">
                         {flaws.map((f) => (
                             <li key={f.n}>
@@ -105,7 +105,7 @@ export default function PullRequestPanel() {
                 </fieldset>
 
                 <div className="rounded-xl border border-border bg-case p-3 text-white">
-                    <p className="mb-2 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#e3b341]">
+                    <p className="mb-2 flex items-center gap-2 text-[15px] font-bold text-[#ffd257]">
                         <GitPullRequest size={15} aria-hidden="true" /> {preset === 'main' ? 'main: nothing planted' : 'The diff'}
                     </p>
                     <pre tabIndex={0} role="region" aria-label="The diff" className="max-h-48 overflow-auto whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed">
@@ -173,7 +173,7 @@ export default function PullRequestPanel() {
 
                 {done && (
                     <div className="rounded-2xl border border-border bg-bg-elevated" role="status">
-                        <div className={`flex items-center gap-2 rounded-t-xl border-b border-border px-4 py-2 font-bold ${r.block ? 'bg-[#FFC4CC] on-pale' : 'bg-[#BFF0C8] on-pale'}`}>
+                        <div className={`flex items-center gap-2 rounded-t-xl border-b border-border px-4 py-2 font-bold ${r.block ? 'bg-accent-tint text-ink' : 'bg-ok-tint text-ink'}`}>
                             {r.block ? <Ban size={18} aria-hidden="true" /> : <ShieldCheck size={18} aria-hidden="true" />}
                             secpipe-bot: {r.block ? 'merge blocked' : 'all checks passed'}
                         </div>
@@ -181,7 +181,7 @@ export default function PullRequestPanel() {
                             {r.atGate1.map((f) => (
                                 <p key={f.n}>
                                     <span className="font-mono font-bold">#{f.n}</span> {f.label}
-                                    {f.severity && <span className="ml-1 rounded border border-border bg-[#e3b341] text-[#17191d] px-1 font-mono text-[10px] font-bold uppercase">{f.severity}</span>}
+                                    {f.severity && <span className="ml-1 rounded border border-border bg-[#ffd257] text-[#0a0733] px-1 font-mono text-[10px] font-bold uppercase">{f.severity}</span>}
                                     <span className="block text-xs text-text-secondary">
                                         {f.tools.join(' · ')}
                                         {f.policy ? ` · ${f.policy}` : ''}

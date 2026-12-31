@@ -27,11 +27,11 @@ const PAGES = {
 };
 
 const STUDY_TITLES = {
-    hirelens: `HireLens: an LLM résumé assessor that shows its working · ${NAME}`,
+    hirelens: `HireLens: an LLM resume assessor that shows its working · ${NAME}`,
     'the-docket': `The Docket: two AI lawyers, one human jury · ${NAME}`,
     secpipe: `SecPipe: one security gate for every pull request · ${NAME}`,
     vaani: `Vaani: live speech-to-text for mixed Hindi and English · ${NAME}`,
-    unmaad: `Unmaad: a festival's sponsor data, turned into a plan · ${NAME}`,
+    unmaad: `Unmaad: a festival’s sponsor data, turned into a plan · ${NAME}`,
     finsaathi: `FinSaathi: one backend, three AI systems · ${NAME}`,
 };
 

@@ -13,7 +13,7 @@ const Side = ({ study, label }) => {
             onPointerLeave={() => setNear(false)}
             className="press press-lg flex h-full items-center gap-6 pt-6 md:gap-8"
         >
-            <Swarm shape={shapes[study.slug] ?? shapes.graph} auto={false} want={near} className="swarm-waits h-24 w-28 shrink-0 md:h-32 md:w-44" />
+            <Swarm shape={shapes[study.slug] ?? shapes.graph} auto={false} want={near} grain={26} className="swarm-waits h-24 w-28 shrink-0 md:h-32 md:w-44" />
             <span className="min-w-0">
                 <span className="block font-semibold">{label}</span>
                 <span className="title-name mt-1.5 block text-xl md:text-2xl">{caseStudies[study.slug]?.short ?? study.title}</span>

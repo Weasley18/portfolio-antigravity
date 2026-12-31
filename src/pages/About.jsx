@@ -39,13 +39,13 @@ const About = () => {
                     </h1>
                     <div className="space-y-4 text-lg leading-relaxed text-muted">
                         <p>
-                            I&apos;m a final-year Computer Science (Cyber Security) student at RNSIT, Bengaluru, and I mostly build
+                            I’m a final-year Computer Science (Cyber Security) student at RNSIT, Bengaluru, and I mostly build
                             backend systems and AI tools. At Firedesk I shipped 10+ REST APIs with JWT and role-based access, owned
                             PostgreSQL schemas for 10+ modules (cutting query latency by 40%), and built the shared component library
                             that halved feature build time.
                         </p>
                         <p>
-                            On my own I&apos;ve built an LLM résumé assessor with a tested eval harness, a live transcriber for mixed Hindi and
+                            On my own I’ve built an LLM resume assessor with a tested eval harness, a live transcriber for mixed Hindi and
                             English, a multiplayer AI courtroom, and a DevSecOps gate that fails closed. And, out of Kolkata para nostalgia, a street football game in three.js.
                         </p>
                     </div>

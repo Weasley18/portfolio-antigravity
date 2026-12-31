@@ -37,7 +37,7 @@ export function startSwarm(canvas) {
     let goal = null; // the sample they are making
     let goalKey = '';
     let shown = false; // have they appeared yet
-    let centre = { x: 0, y: 0, k: 1, w: 0 };
+    let centre = { x: 0, y: 0, k: 1, kz: 1, w: 0 };
     let scrolled = window.scrollY;
     let pageChanged = false;
     let pinned = false;
@@ -115,7 +115,7 @@ export function startSwarm(canvas) {
         for (let i = 0; i < N; i++) {
             X[i] = centre.x + goal.x[i] * centre.k;
             Y[i] = centre.y + goal.y[i] * centre.k;
-            Z[i] = goal.z[i] * centre.k;
+            Z[i] = goal.z[i] * centre.kz;
             U[i] = V[i] = W[i] = 0;
         }
         shown = true;
@@ -154,7 +154,9 @@ export function startSwarm(canvas) {
         const r = at.el.getBoundingClientRect();
         if (!r.width) return;
         const k = Math.min((r.width * FIT) / goal.w, (r.height * FIT) / goal.h);
-        centre = { x: r.left + r.width / 2, y: r.top + r.height / 2 + window.scrollY, k, w: r.width };
+        // A word is hard to read through its own back when the letters are small
+        const kz = goal.w > goal.h * 2.6 && r.width < 520 ? k * 0.4 : k;
+        centre = { x: r.left + r.width / 2, y: r.top + r.height / 2 + window.scrollY, k, kz, w: r.width };
     }
 
     const shift = (by) => {
@@ -162,7 +164,7 @@ export function startSwarm(canvas) {
     };
 
     function step(now) {
-        const { x: cx, y: cy, k } = centre;
+        const { x: cx, y: cy, k, kz } = centre;
         const push = pointer && !calm.matches && now - pointer.t < 1200;
         const mx = pointer ? pointer.x : 0;
         const my = pointer ? pointer.y + window.scrollY : 0;
@@ -185,7 +187,7 @@ export function startSwarm(canvas) {
                 const gy = wave ? goal.y[i] * waveAt(goal.x[i], goal.w, now) : goal.y[i];
                 U[i] += (cx + goal.x[i] * k - X[i]) * pace[i];
                 V[i] += (cy + gy * k - Y[i]) * pace[i];
-                W[i] += (goal.z[i] * k - Z[i]) * pace[i];
+                W[i] += (goal.z[i] * kz - Z[i]) * pace[i];
             }
             if (kick) {
                 const a = random() * 6.283;

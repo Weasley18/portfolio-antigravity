@@ -6,7 +6,7 @@ export const sampleJobs = [
         label: 'Backend intern',
         text: `Backend Engineering Intern
 
-What you'll do
+What you’ll do
 - Build and document REST APIs in Node.js and TypeScript
 - Design PostgreSQL schemas and tune slow queries
 - Add background jobs on a Redis-backed queue

@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ExternalLink, Github, ArrowRight, PlayCircle } from 'lucide-react';
+import { ExternalLink, Github, ArrowRight, Presentation } from 'lucide-react';
 import { projects, caseStudies } from '../data';
+import { videos } from '../data/videos';
 import { capital, flagshipWords, simulationSummary } from '../lib/simulations';
 import ProjectCard from '../components/ui/ProjectCard';
 import { tally } from '../lib/swarm/shapes';
@@ -12,6 +13,7 @@ import SectionHeading from '../components/ui/SectionHeading';
 import PageHeader from '../components/ui/PageHeader';
 import StickerTag from '../components/ui/StickerTag';
 import VideoModal from '../components/ui/VideoModal';
+import VideoPoster from '../components/ui/VideoPoster';
 
 const flagshipProjects = projects.filter((p) => p.isFlagship);
 const otherProjects = projects.filter((p) => !p.isFlagship);
@@ -22,15 +24,20 @@ const COUNT = tally('work', [{ n: projects.length, pale: otherProjects.length }]
 const linkClass =
     'inline-flex min-h-[40px] items-center gap-1.5 font-bold underline decoration-2 decoration-current/30 underline-offset-4 hover:decoration-current';
 
-const ProjectRow = ({ project, index, reduced, onVideo }) => (
+const ProjectRow = ({ project, index, reduced, onOpen }) => {
+    const video = videos[project.slug];
+    return (
     <motion.li {...revealOnView(reduced, { delay: index * 0.03 })} className="flex flex-col border-t-[3px] border-ink py-7">
         <div className="flex h-full flex-col">
-            <div className="mb-1 flex items-baseline justify-between gap-4">
-                <h3 className="title-item !text-[1.35rem]">{project.title}</h3>
-                <p className="shrink-0 text-muted tnum">{project.date}</p>
+            <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-4">
+                <h3 className="title-item !text-[1.4rem]">{project.title}</h3>
+                <p className="text-muted tnum">{project.date}</p>
             </div>
             <p className="text-muted">{project.subtitle}</p>
-            <p className="mt-2 leading-relaxed text-muted">{project.description[0]}</p>
+            <div className={video ? 'mt-3 grid items-start gap-x-6 gap-y-4 sm:grid-cols-[1fr_11rem] md:grid-cols-1 xl:grid-cols-[1fr_12.5rem]' : 'mt-2'}>
+                <p className="leading-relaxed text-muted">{project.description[0]}</p>
+                {video && <VideoPoster video={video} onPlay={() => onOpen(video)} small className="sm:order-none order-first md:order-first xl:order-none" />}
+            </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
                 {project.tags.map((tag) => (
                     <StickerTag key={tag}>{tag}</StickerTag>
@@ -42,9 +49,9 @@ const ProjectRow = ({ project, index, reduced, onVideo }) => (
                         Case study <ArrowRight size={16} aria-hidden="true" />
                     </Link>
                 )}
-                {project.videoPdfLink && (
-                    <button type="button" onClick={() => onVideo(project)} className={linkClass}>
-                        <PlayCircle size={16} aria-hidden="true" /> Demo video
+                {project.slidesLink && (
+                    <button type="button" aria-haspopup="dialog" onClick={() => onOpen({ title: `${project.title} slides`, link: project.slidesLink })} className={linkClass}>
+                        <Presentation size={16} aria-hidden="true" /> Slides
                     </button>
                 )}
                 {project.githubRepoLink && (
@@ -60,11 +67,12 @@ const ProjectRow = ({ project, index, reduced, onVideo }) => (
             </div>
         </div>
     </motion.li>
-);
+    );
+};
 
 const Work = () => {
     const reduced = usePrefersReducedMotion();
-    const [video, setVideo] = useState(null);
+    const [open, setOpen] = useState(null); // a video, or slides
 
     return (
         <div>
@@ -86,14 +94,12 @@ const Work = () => {
                 <SectionHeading title="Other builds" />
                 <ul className="grid gap-x-14 md:grid-cols-2">
                     {otherProjects.map((project, index) => (
-                        <ProjectRow key={project.title} project={project} index={index} reduced={reduced} onVideo={setVideo} />
+                        <ProjectRow key={project.title} project={project} index={index} reduced={reduced} onOpen={setOpen} />
                     ))}
                 </ul>
             </section>
 
-            <AnimatePresence>
-                {video && <VideoModal link={video.videoPdfLink} title={`${video.title} demo`} onClose={() => setVideo(null)} />}
-            </AnimatePresence>
+            {open && <VideoModal video={open} onClose={() => setOpen(null)} />}
         </div>
     );
 };

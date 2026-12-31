@@ -12,15 +12,15 @@ const font = async (id) => `url(data:font/woff2;base64,${(await readFile(require
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const css = `
-@font-face { font-family: Unbounded; font-weight: 200 900; src: ${await font('@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2')}; }
+@font-face { font-family: Mona; font-weight: 200 900; font-stretch: 75% 125%; src: ${await font('@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2')}; }
 @font-face { font-family: Onest; font-weight: 100 900; src: ${await font('@fontsource-variable/onest/files/onest-latin-wght-normal.woff2')}; }
 * { box-sizing: border-box; margin: 0; }
 body { width: 1200px; height: 630px; overflow: hidden; background: #e6e8ff; color: #1a12d8; font: 500 30px/1.35 Onest, sans-serif; }
 canvas { position: absolute; inset: 0; width: 1200px; height: 630px; }
 main { position: absolute; left: 60px; right: 60px; bottom: 108px; }
-h1 { font: 800 74px/1 Unbounded; letter-spacing: -.055em; white-space: nowrap; }
+h1 { font: 850 expanded 80px/1 Mona; letter-spacing: -.035em; white-space: nowrap; }
 p { margin-top: 18px; max-width: 980px; text-wrap: balance; }
-.home p { font: 500 36px/1.24 Unbounded; letter-spacing: -.035em; }
+.home p { font: 600 expanded 38px/1.24 Mona; letter-spacing: -.02em; }
 footer { position: absolute; left: 60px; right: 60px; bottom: 34px; padding-top: 16px; border-top: 4px solid; display: flex; justify-content: space-between; font-size: 25px; font-weight: 600; }`;
 
 const card = ({ title, body, label }) => `<!doctype html><style>${css}</style><body class="${title ? '' : 'home'}"><canvas width="2400" height="1260"></canvas><main>${title ? `<h1>${esc(title)}</h1>` : ''}<p>${esc(body)}</p></main><footer><span>${esc(label)}</span><span>harshringsia.me</span></footer>`;

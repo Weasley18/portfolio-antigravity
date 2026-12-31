@@ -75,7 +75,7 @@ function dedupe(findings, upto) {
         .map((k) => groups[k]);
 }
 
-const sevStyle = { critical: 'bg-garnet text-white text-white', high: 'bg-[#FFC4CC] on-pale', medium: 'bg-[#e3b341] text-[#17191d]', low: 'bg-bg-secondary' };
+const sevStyle = { critical: 'bg-garnet text-white', high: 'bg-accent-tint text-ink', medium: 'bg-[#ffd257] text-[#0a0733]', low: 'bg-bg-secondary' };
 
 export default function AggregatorPanel() {
     const [step, setStep] = useState(0);
@@ -103,7 +103,7 @@ export default function AggregatorPanel() {
                                 type="button"
                                 onClick={() => setStep(i)}
                                 aria-current={step === i ? 'step' : undefined}
-                                className={`w-full rounded-xl border px-3 py-2 text-left ${step === i ? 'border-border bg-[#e3b341] text-[#17191d]' : step > i ? 'border-border bg-bg-elevated' : 'border-border bg-bg-elevated text-text-secondary'}`}
+                                className={`w-full rounded-xl border px-3 py-2 text-left ${step === i ? 'border-border bg-primary text-on-primary' : step > i ? 'border-border bg-bg-elevated' : 'border-border bg-bg-elevated text-text-secondary'}`}
                             >
                                 <span className="flex items-center gap-2 font-bold">
                                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-current font-mono text-[11px]">{i + 1}</span>
@@ -127,7 +127,7 @@ export default function AggregatorPanel() {
             <div className="flex min-w-0 flex-col gap-3" aria-live="polite">
                 <div className="flex flex-wrap items-end justify-between gap-2">
                     <Eyebrow className="!mb-0">findings.json</Eyebrow>
-                    <p className="font-display text-xl leading-none tracking-wide">
+                    <p className="font-display text-xl font-extrabold leading-none tracking-[-0.02em]">
                         {rawFindings.length} raw → {groups.length} unique
                     </p>
                 </div>
@@ -169,7 +169,7 @@ export default function AggregatorPanel() {
                 </ul>
                 {decided && (
                     <div className="rounded-2xl border border-border bg-case p-4 text-white" role="status">
-                        <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#e3b341]">secpipe gate · branch main · block_at_or_above: medium</p>
+                        <p className="text-[15px] font-bold text-[#ffd257]">secpipe gate · branch main · block_at_or_above: medium</p>
                         <p className="mt-1 font-display text-3xl font-extrabold">exit 1 · blocked</p>
                         <p className="mt-1 leading-snug text-white/85">
                             {blocking.length} of {groups.length} findings block. In the real run the same rules took 11,223 raw results to 7,516 unique (−33%).

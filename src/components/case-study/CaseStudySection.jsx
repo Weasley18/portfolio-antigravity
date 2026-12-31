@@ -6,10 +6,10 @@ const CaseStudySection = ({ title, aside, children, className = '', id, min }) =
     const prefersReducedMotion = usePrefersReducedMotion();
 
     return (
-        <motion.section id={id} data-min={min} {...revealOnView(prefersReducedMotion)} className={`scroll-mt-40 pt-12 md:pt-16 lg:scroll-mt-28 ${className}`}>
-            <div className="mb-7 flex flex-wrap items-end gap-x-6 gap-y-3 md:mb-8">
+        <motion.section id={id} data-min={min} {...revealOnView(prefersReducedMotion)} className={`scroll-mt-24 pt-12 md:pt-16 ${className}`}>
+            <div className="mb-7 md:mb-8">
                 <h2 className="title-section">{title}</h2>
-                {aside && <p className="basis-full leading-snug text-muted md:ml-auto md:max-w-md md:basis-auto md:text-right">{aside}</p>}
+                {aside && <p className="mt-3 max-w-[44em] leading-relaxed text-muted">{aside}</p>}
             </div>
             {children}
         </motion.section>

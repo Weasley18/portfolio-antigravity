@@ -205,10 +205,10 @@ const Terminal = () => {
                 </span>
                 <kbd className="hidden text-[13px] text-case-muted sm:block [@media(pointer:coarse)]:hidden">press / to type</kbd>
             </form>
-            <ul className="hidden gap-2 overflow-x-auto border-t border-case-line px-4 py-2 [@media(pointer:coarse)]:flex">
+            <ul className="hidden gap-2 overflow-x-auto border-t border-case-line px-4 py-2 [scrollbar-width:none] [@media(pointer:coarse)]:flex">
                 {CHIPS.map((c) => (
-                    <li key={c}>
-                        <button type="button" onClick={() => execute(c)} className="min-h-[40px] rounded-md border border-case-line px-3 font-mono text-[13px] text-case-ink active:bg-white/[0.06]">
+                    <li key={c} className="shrink-0">
+                        <button type="button" onClick={() => execute(c)} className="min-h-[40px] whitespace-nowrap border border-case-line px-3 font-mono text-[13px] text-case-ink active:bg-white/[0.06]">
                             {c}
                         </button>
                     </li>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Mail, Phone, Linkedin, Github } from 'lucide-react';
 import { personalInfo, projects } from '../data';
@@ -17,12 +17,15 @@ const CHANNELS = [
     { Icon: Phone, label: 'Phone', shape: spell('+91'), value: personalInfo.phone, href: `tel:${personalInfo.phone.replace(/[^+\d]/g, '')}` },
 ];
 
+// On a very narrow screen an address may wrap, but only after its punctuation
+const breakable = (text) => text.split(/(?<=[/@])/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>);
+
 const Contact = () => {
     const reduced = usePrefersReducedMotion();
     const [near, setNear] = useState(null); // the channel being pointed at
 
     return (
-        <div className="grid items-start gap-10  lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
             <motion.header {...revealOnView(reduced)} className="lg:sticky lg:top-24">
                 <Swarm shape={near ?? shapes.envelope} className="mb-9 h-44 md:h-60">
                     <Dots shape={shapes.envelope} />
@@ -31,7 +34,7 @@ const Contact = () => {
                     Hiring for a backend or AI role? Email is fastest.
                 </h1>
                 <p className="mb-7 text-lg leading-relaxed text-muted">
-                    I&apos;m in {personalInfo.location} and open to internships on backend and AI teams.
+                    I’m in {personalInfo.location} and open to internships on backend and AI teams.
                 </p>
                 <ResumeButton variant="outline" />
             </motion.header>
@@ -54,7 +57,7 @@ const Contact = () => {
                                 <Icon size={24} aria-hidden="true" />
                                 <span className="min-w-0">
                                     <span className="block leading-tight">{label}</span>
-                                    <span className="block break-all title-item md:text-2xl">{value}</span>
+                                    <span className="title-item block !text-[clamp(0.85rem,3.9vw,1.5rem)] [overflow-wrap:anywhere]">{breakable(value)}</span>
                                     {note && <span className="block text-muted">{note}</span>}
                                 </span>
                                 <ArrowUpRight size={22} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

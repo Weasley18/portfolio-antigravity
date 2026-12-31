@@ -15,8 +15,8 @@ const nice = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB',
 const Bar = ({ label, value, of, tone, note }) => (
     <li className="grid grid-cols-[8.5rem_1fr_auto] items-center gap-3 py-2 text-sm">
         <span className="text-text-secondary">{label}</span>
-        <span className="h-3 overflow-hidden rounded-full bg-bg-elevated" aria-hidden="true">
-            <span className={`block h-full rounded-full ${tone}`} style={{ width: `${of ? (value / of) * 100 : 0}%` }} />
+        <span className="h-3 overflow-hidden bg-bg-elevated" aria-hidden="true">
+            <span className={`block h-full ${tone}`} style={{ width: `${of ? (value / of) * 100 : 0}%` }} />
         </span>
         <span className="min-w-[4.5rem] text-right font-medium tnum">{note ?? value}</span>
     </li>
@@ -40,7 +40,7 @@ export default function DatePanel() {
                 <input id="unmaad-date" type="range" min={0} max={season.length - 1} value={i} onChange={(e) => setI(Number(e.target.value))} aria-valuetext={nice(d.date)} className="h-11 w-full cursor-pointer accent-[var(--accent)]" />
                 <div role="group" aria-label="Jump to a date" className="mt-1 flex flex-wrap gap-2">
                     {STOPS.map((s) => (
-                        <button key={s.date} type="button" aria-pressed={s.date === d.date} onClick={() => setI(index(s.date))} className={`min-h-[40px] rounded-full border px-4 text-sm font-medium ${s.date === d.date ? 'border-transparent bg-ink text-bg' : 'border-border bg-bg-elevated hover:border-link'}`}>
+                        <button key={s.date} type="button" aria-pressed={s.date === d.date} onClick={() => setI(index(s.date))} className={`min-h-[40px] border px-4 text-sm font-medium ${s.date === d.date ? 'border-transparent bg-ink text-bg' : 'border-border bg-bg-elevated hover:border-link'}`}>
                             {s.label}
                         </button>
                     ))}

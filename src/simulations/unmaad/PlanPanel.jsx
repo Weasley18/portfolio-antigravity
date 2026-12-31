@@ -22,7 +22,7 @@ export default function PlanPanel() {
                         ['Base case', base],
                         ['Stretch case', stretch],
                     ].map(([label, preset]) => (
-                        <button key={label} type="button" aria-pressed={a === preset} onClick={() => setA(preset)} className={`min-h-[40px] rounded-full border px-4 text-sm font-medium ${a === preset ? 'border-transparent bg-ink text-bg' : 'border-border bg-bg-elevated hover:border-link'}`}>
+                        <button key={label} type="button" aria-pressed={a === preset} onClick={() => setA(preset)} className={`min-h-[40px] border px-4 text-sm font-medium ${a === preset ? 'border-transparent bg-ink text-bg' : 'border-border bg-bg-elevated hover:border-link'}`}>
                             {label}
                         </button>
                     ))}
@@ -41,7 +41,7 @@ export default function PlanPanel() {
             </div>
             <div>
                 <div aria-live="polite" className="mb-5">
-                    <p className="font-display text-4xl font-extrabold leading-none tracking-[-0.05em] tnum">{lakh(p.collected)}</p>
+                    <p className="font-display text-4xl font-extrabold leading-none tracking-[-0.03em] tnum">{lakh(p.collected)}</p>
                     <p className="mt-1 text-text-secondary">
                         collected before the 2027 festival, {change >= 0 ? `${change}% above` : `${-change}% below`} the simulated {lakh(LAST_YEAR)} of 2025
                     </p>
@@ -53,8 +53,8 @@ export default function PlanPanel() {
                             <span className="mb-1 flex justify-between gap-3">
                                 {s.label} <span className="font-medium tnum">{lakh(s.cash)}</span>
                             </span>
-                            <span className="block h-2.5 overflow-hidden rounded-full bg-bg-elevated" aria-hidden="true">
-                                <span className="block h-full rounded-full bg-link" style={{ width: `${(s.cash / most) * 100}%` }} />
+                            <span className="block h-2.5 overflow-hidden bg-bg-elevated" aria-hidden="true">
+                                <span className="block h-full bg-link" style={{ width: `${(s.cash / most) * 100}%` }} />
                             </span>
                         </li>
                     ))}

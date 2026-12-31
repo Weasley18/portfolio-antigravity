@@ -13,7 +13,7 @@ export default function VaaniSim() {
     return (
         <SimFrame
             title="Talk through a bad connection"
-            label="SCRIPTED SPEECH · REAL RECOVERY RULES"
+            label="Scripted speech, real recovery rules"
             tabs={tabs}
             active={tab}
             onTab={setTab}

@@ -4,22 +4,26 @@ const INK = { mark: 'var(--dot-mark)', pale: 'var(--dot-back)' };
 
 /**
  * A shape as a still picture made of squares. It is in the page from the start,
- * and it is what stays when the swarm is somewhere else.
+ * and it is what stays when the swarm is somewhere else. `grain` is how many
+ * squares fit along the longer side, so small pictures want fewer.
  */
-const Dots = ({ shape, className = '' }) => {
+const Dots = ({ shape, grain = 48, className = '' }) => {
     const id = `d${useId().replace(/[^\w-]/g, '')}`;
     if (!shape.ops) return null; // words and photographs only exist in the live swarm
     const [x, y, w, h] = shape.box;
-    const cell = w > h * 2.6 ? w / 170 : Math.max(w, h) / 54; // about five pixels at the sizes they are used
+    // Words run the whole width of the page, so they need fewer squares on a phone
+    const sizes = w > h * 2.6 ? [{ cell: w / 84, at: 'sm:hidden' }, { cell: w / 160, at: 'hidden sm:block' }] : [{ cell: Math.max(w, h) / grain }];
     const tones = [undefined, 'mark', 'pale'].filter((t) => shape.ops.some((op) => !op.cut && op.tone === t));
     return (
         <svg viewBox={shape.box.join(' ')} preserveAspectRatio="xMidYMid meet" aria-hidden="true" className={`dots block h-full w-full ${className}`}>
             <defs>
-                {tones.map((t, i) => (
-                    <pattern key={i} id={`${id}p${i}`} width={cell} height={cell} patternUnits="userSpaceOnUse">
-                        <rect width={cell * 0.66} height={cell * 0.66} fill={INK[t] ?? 'var(--dot-front)'} />
-                    </pattern>
-                ))}
+                {tones.map((t, i) =>
+                    sizes.map(({ cell }, s) => (
+                        <pattern key={`${i}${s}`} id={`${id}p${i}${s}`} width={cell} height={cell} patternUnits="userSpaceOnUse">
+                            <rect width={cell * 0.7} height={cell * 0.7} fill={INK[t] ?? 'var(--dot-front)'} />
+                        </pattern>
+                    ))
+                )}
                 {tones.map((t, i) => (
                     <mask key={i} id={`${id}m${i}`} maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={h}>
                         {shape.ops.map((op, j) => {
@@ -29,9 +33,9 @@ const Dots = ({ shape, className = '' }) => {
                     </mask>
                 ))}
             </defs>
-            {tones.map((t, i) => (
-                <rect key={i} x={x} y={y} width={w} height={h} fill={`url(#${id}p${i})`} mask={`url(#${id}m${i})`} />
-            ))}
+            {tones.map((t, i) =>
+                sizes.map(({ at }, s) => <rect key={`${i}${s}`} className={at} x={x} y={y} width={w} height={h} fill={`url(#${id}p${i}${s})`} mask={`url(#${id}m${i})`} />)
+            )}
         </svg>
     );
 };

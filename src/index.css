@@ -19,6 +19,7 @@
   --on-accent: #ffffff;
   --tint: rgba(26, 18, 216, 0.1);
   --accent-tint: rgba(255, 45, 138, 0.16);
+  --ok-tint: rgba(0, 150, 98, 0.17);
   --ok: #005c3c;
   --warn: #744000;
   --border: #a7aaf0;
@@ -62,6 +63,7 @@
   --on-accent: #0a0733;
   --tint: rgba(176, 176, 255, 0.16);
   --accent-tint: rgba(255, 95, 174, 0.2);
+  --ok-tint: rgba(111, 224, 174, 0.18);
   --ok: #6fe0ae;
   --warn: #ffd257;
   --border: #403b94;
@@ -80,6 +82,13 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    font-stretch: 125%; /* the wide cut of Mona Sans. The other faces have only one width. */
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font-stretch: inherit;
   }
 
   body {
@@ -110,6 +119,12 @@
 }
 
 /* Tabular figures for every number that sits in a column */
+/* Mona Sans gives its tabular figures a slashed zero and a slab 1, so titles keep the normal ones */
+:is(.font-display, .title-page, .title-section, .title-item, .title-name).tabular-nums,
+:is(.font-display, .title-page, .title-section, .title-item, .title-name):is(.tnum, :has(> .tabular-nums)),
+:is(.font-display, .title-item) .tabular-nums {
+  font-variant-numeric: lining-nums proportional-nums;
+}
 .tnum {
   font-variant-numeric: tabular-nums;
 }
@@ -152,28 +167,16 @@
 .swarm-waits > .dots { opacity: 0.6; }
 .swarm-waits[data-live] > .dots { opacity: 0; }
 
-/* Fixed pale backgrounds (verdict strips, severity tags) stay pale in dark mode, so their ink stays dark. */
-.on-pale {
-  --text: #17191d;
-  --muted: #3d434d;
-  --link: #8f1b06;
-  --border: #8b929c;
-  --card: #ffffff;
-  --surface: #eef0f3;
-  color: #17191d;
-}
-
 @layer components {
-  /* Page titles, section titles and project names. Unbounded is wide, so it is
-     set smaller and tighter than another face would be. */
+  /* Page titles, section titles and project names, in the wide cut of Mona Sans */
   .title-page, .title-section, .title-item, .title-name {
-    font-family: 'Unbounded Variable', 'IBM Plex Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-family: 'Mona Sans Variable', 'IBM Plex Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
     text-wrap: balance;
   }
-  .title-page { font-weight: 600; font-size: clamp(1.7rem, 1.1rem + 2.2vw, 3rem); line-height: 1.14; letter-spacing: -0.045em; }
-  .title-section { font-weight: 600; font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2.15rem); line-height: 1.16; letter-spacing: -0.04em; }
-  .title-item { font-weight: 600; font-size: 1.18rem; line-height: 1.25; letter-spacing: -0.03em; }
-  .title-name { font-weight: 800; line-height: 1.02; letter-spacing: -0.055em; }
+  .title-page { font-weight: 650; font-size: clamp(1.85rem, 1.2rem + 2.4vw, 3.4rem); line-height: 1.1; letter-spacing: -0.028em; }
+  .title-section { font-weight: 650; font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.35rem); line-height: 1.14; letter-spacing: -0.024em; }
+  .title-item { font-weight: 650; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.014em; }
+  .title-name { font-weight: 850; line-height: 1.02; letter-spacing: -0.035em; }
 
   /* Anything you can press */
   .press {
@@ -248,10 +251,12 @@
 .board-wrap:fullscreen { display: flex; align-items: center; justify-content: center; border: 0; border-radius: 0; background: #05031f; }
 .board-wrap:fullscreen canvas { width: min(100vw, calc(100vh * 2.2)); }
 
-/* Dark poster surface behind video and game "play" buttons */
-.halftone-accent {
-  background-color: #0d0a3c;
-}
+/* Sliders: a line, and a square to drag along it */
+input[type='range'] { appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
+input[type='range']::-webkit-slider-runnable-track { height: 4px; background: var(--text); }
+input[type='range']::-moz-range-track { height: 4px; background: var(--text); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border: 0; border-radius: 0; background: var(--accent); }
+input[type='range']::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 0; background: var(--accent); }
 
 /* Reduced motion: keep state changes, drop movement */
 @media (prefers-reduced-motion: reduce) {

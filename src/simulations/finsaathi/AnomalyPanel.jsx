@@ -31,8 +31,8 @@ export default function AnomalyPanel() {
                                 <span className="font-mono text-xs text-text-secondary tnum">{day(t.date)}</span>
                                 <span className="min-w-0">
                                     <span className="font-medium">{t.merchant}</span> <span className="text-text-secondary">{t.category}</span>
-                                    <span className="mt-1 block h-1 rounded-full bg-bg-secondary" aria-hidden="true">
-                                        <span className={`block h-full rounded-full ${hit ? 'bg-accent' : 'bg-link/60'}`} style={{ width: `${(t.amount / biggest) * 100}%` }} />
+                                    <span className="mt-1 block h-1 bg-bg-secondary" aria-hidden="true">
+                                        <span className={`block h-full ${hit ? 'bg-accent' : 'bg-link/60'}`} style={{ width: `${(t.amount / biggest) * 100}%` }} />
                                     </span>
                                 </span>
                                 <span className="text-right font-medium tnum">

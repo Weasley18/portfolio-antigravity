@@ -4,11 +4,11 @@ import { Play } from 'lucide-react';
 const Shootout = lazy(() => import('./Shootout'));
 
 /** Nothing from the game downloads until the visitor asks for it. */
-const PenaltyCard = () => {
+const PenaltyCard = ({ title, note }) => {
     const [on, setOn] = useState(false);
     if (on) {
         return (
-            <Suspense fallback={<div className="aspect-[800/560] rounded-lg bg-case" aria-busy="true" aria-label="Loading the game" />}>
+            <Suspense fallback={<div className="aspect-[800/560] bg-case" aria-busy="true" aria-label="Loading the game" />}>
                 <Shootout />
             </Suspense>
         );
@@ -17,14 +17,14 @@ const PenaltyCard = () => {
         <button
             type="button"
             onClick={() => setOn(true)}
-            className="group flex w-full items-center gap-4 rounded-xl bg-card p-5 text-left transition-colors hover:border-link/60"
+            className="press press-lg flex w-full items-center gap-5 !border-t-[3px] py-5 text-left"
         >
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary text-on-primary">
-                <Play size={18} fill="currentColor" aria-hidden="true" className="translate-x-px" />
+            <span className="grid h-14 w-14 shrink-0 place-items-center bg-[#ff2d8a] text-[#0a0733]">
+                <Play size={21} fill="currentColor" aria-hidden="true" />
             </span>
             <span>
-                <span className="block title-item transition-colors group-hover:text-link">Or take a penalty</span>
-                <span className="block text-sm text-muted">Five kicks on a Kolkata street, from the maker of Para Football.</span>
+                <span className="title-item block !text-[1.4rem]">{title}</span>
+                <span className="block text-muted">{note}</span>
             </span>
         </button>
     );

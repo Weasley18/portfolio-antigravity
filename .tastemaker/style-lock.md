@@ -20,7 +20,7 @@ Tokens are in `src/index.css`.
 - Green and amber appear only as status, next to words that say the same.
 
 ## Type
-Unbounded for titles, project names and numbers. It is wide, so it is set small and tight: about 48px at most for page titles, 84px for a project's name on its own page. Onest for everything to be read. IBM Plex Mono only for terminals, code and logs. ₹ in text comes from IBM Plex Sans, because Onest doesn't have it. No labels above headings.
+Mona Sans, in its widest cut (`font-stretch: 125%`), for titles, project names and numbers. About 54px at most for page titles, 90px for a project's name on its own page. Onest for everything to be read. IBM Plex Mono only for terminals, code and logs. ₹ in text comes from IBM Plex Sans, because Onest doesn't have it. No labels above headings.
 
 ## Shape
 - Square corners everywhere, because the dots are squares. Only true circles are round.

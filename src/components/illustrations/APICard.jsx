@@ -20,11 +20,11 @@ const APICard = ({ method = "GET", endpoint, request, response, status = 200 }) 
         </div>
         <div className="px-4 py-3 space-y-3">
             <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary mb-1">Request</p>
+                <p className="mb-1 text-[15px] font-semibold">Request</p>
                 <pre className="font-mono text-[11px] md:text-xs text-text-primary overflow-x-auto">{request}</pre>
             </div>
             <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary mb-1">Response</p>
+                <p className="mb-1 text-[15px] font-semibold">Response</p>
                 <pre className="font-mono text-[11px] md:text-xs text-sage overflow-x-auto">{response}</pre>
             </div>
         </div>

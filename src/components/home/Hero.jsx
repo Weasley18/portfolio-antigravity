@@ -18,13 +18,17 @@ const PICTURE = {
     finsaathi: 'a rupee sign',
 };
 const LINE = {
-    hirelens: 'HireLens checks a résumé against a job, and quotes the line behind every claim it makes.',
+    hirelens: 'HireLens checks a resume against a job, and quotes the line behind every claim it makes.',
     vaani: 'Vaani writes down Hindi and English the way you mix them, while you’re still talking.',
     'the-docket': 'In The Docket two AI lawyers argue the case, and human jurors decide it.',
     secpipe: 'SecPipe puts one security gate on every pull request. If a scan goes quiet, the gate stays shut.',
     unmaad: 'Unmaad takes a festival’s sample season of sponsor data and turns it into a plan.',
     finsaathi: 'FinSaathi gives money advice, and leaves the arithmetic to arithmetic.',
 };
+
+// The longest line keeps its room from the start, so nothing moves when the words change
+const LONGEST = Object.values(LINE).reduce((a, b) => (b.length > a.length ? b : a));
+const WORDS = 'max-w-[31em] font-display text-[clamp(1.25rem,0.9rem+1.25vw,1.85rem)] font-[550] leading-[1.28] tracking-[-0.016em] [grid-area:1/1]';
 
 /**
  * The first screen. The dots spell his name. Point at a project, or move to it
@@ -48,10 +52,11 @@ const Hero = () => {
 
             <div className="mt-6 flex flex-wrap items-end justify-between gap-x-14 gap-y-4">
                 <div className="grid min-w-0 flex-[1_1_32rem] items-end">
-                    <h1 className={`max-w-[23em] font-display text-[clamp(1.3rem,0.95rem+1.5vw,2.1rem)] font-medium leading-[1.24] tracking-[-0.03em] transition-opacity duration-150 [grid-area:1/1] ${slug ? 'opacity-0' : ''}`}>
+                    <span aria-hidden="true" data-line={LONGEST} className={`invisible before:content-[attr(data-line)] ${WORDS}`} />
+                    <h1 className={`transition-opacity duration-150 ${WORDS} ${slug ? 'opacity-0' : ''}`}>
                         I’m a final-year student in Bengaluru. I build AI backends that show their evidence.
                     </h1>
-                    <p id="hero-line" aria-live="polite" className="max-w-[23em] font-display text-[clamp(1.3rem,0.95rem+1.5vw,2.1rem)] font-medium leading-[1.24] tracking-[-0.03em] [grid-area:1/1]">
+                    <p id="hero-line" aria-live="polite" className={WORDS}>
                         {slug && LINE[slug]}
                     </p>
                 </div>
